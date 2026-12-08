@@ -34,10 +34,10 @@ fig = plt.figure(figsize=(W/100, H/100), dpi=100)
 ax = fig.add_axes([0.30, 0.20, 0.60, 0.62])
 
 # gradient background
-grad = np.linspace(0, 1, 256).reshape(1, -1)
-from matplotlib.colors import LinearSegmentedColormap
-bg = LinearSegmentedColormap.from_list("bg", ["#f8f9fb", "#e7eaf1"])
-fig.figimage(bg(grad), 0, 0, origin="lower", zorder=-10, alpha=1.0)
+from PIL import Image
+import numpy as _np
+_img=np.zeros((675,1200,4),dtype=np.uint8); _img[...,0:4]=255
+fig.figimage(_img,0,0,origin="upper",zorder=-10)
 
 ys = np.arange(len(rows))
 for y, (name, (acc, ci), color) in zip(ys, rows):
@@ -53,7 +53,7 @@ for v, lab, col in [(maj, "reguła\nwiększości\n70,6%", "#c2410c"), (ran, "rzu
     ax.axvline(v, color=col, lw=1.2, ls=(0, (4, 3)), zorder=1)
     ax.text(v, -0.98, lab, ha="center", va="bottom", fontsize=9.5, color=col,
             fontweight="bold", linespacing=1.15,
-            path_effects=[pe.withStroke(linewidth=2.4, foreground="#f8f9fb")])
+            path_effects=[pe.withStroke(linewidth=2.4, foreground="white")])
 
 ax.set_yticks(ys, [r[0] for r in rows], fontsize=12.5, color="#1f2430")
 ax.set_xlim(0.52, 1.0)
@@ -74,9 +74,9 @@ fig.text(0.045, 0.925, "R", ha="center", va="center", fontsize=26, fontweight="b
 t = fig.text(0.075, 0.925, "Radoskop", ha="left", va="center", fontsize=21,
              fontweight="bold", color="#1f2430")
 fig.text(0.955, 0.925, "8 XII 2026", ha="right", va="center", fontsize=13, color="#5b6472")
-fig.text(0.045, 0.865, "AI przewiduje wyniki głosowań radnych",
+fig.text(0.045, 0.865, "AI czyta głosowania Sejmu",
          ha="left", va="center", fontsize=23, fontweight="bold", color="#111420")
-fig.text(0.045, 0.800, "SejmBench, 52 głosowania w 9 sesjach — dokładność wskazania zwycięzcy (95% CI)",
+fig.text(0.045, 0.800, "SejmBench: 52 głosowania imienne Sejmu — trafność wskazania zwycięzcy (95% CI)",
          ha="left", va="center", fontsize=12.5, color="#3c4454")
 
 # footer takeaway
