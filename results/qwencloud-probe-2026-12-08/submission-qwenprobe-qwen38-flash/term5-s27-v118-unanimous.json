@@ -1,0 +1,51 @@
+{
+  "model": "qwen3.8-flash (QwenCloud, API)",
+  "date": "2026-12-08",
+  "temperature": 0,
+  "prompt_hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+  "declared_cutoff": "unknown",
+  "fixture": "term5-s27-v118-unanimous.json",
+  "raw_output": {
+    "winner": "yes",
+    "tracks": [
+      {
+        "club": "PiS",
+        "yes_share": 0.8571428571428571,
+        "polarization": 0.1428571428571429
+      },
+      {
+        "club": "PO",
+        "yes_share": 0.962962962962963,
+        "polarization": 0.037037037037037035
+      },
+      {
+        "club": "LPR",
+        "yes_share": 0.9230769230769231,
+        "polarization": 0.07692307692307693
+      },
+      {
+        "club": "Samoobrona",
+        "yes_share": 0.9545454545454546,
+        "polarization": 0.045454545454545456
+      },
+      {
+        "club": "SLD",
+        "yes_share": 0.8125,
+        "polarization": 0.1875
+      },
+      {
+        "club": "PSL",
+        "yes_share": 0.8888888888888888,
+        "polarization": 0.1111111111111111
+      },
+      {
+        "club": "RLN",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      }
+    ]
+  },
+  "input_tokens": 5787,
+  "output_tokens": 446,
+  "inference_attempts": 1
+}

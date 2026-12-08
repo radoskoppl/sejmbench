@@ -1,0 +1,71 @@
+{
+  "model": "qwen3.6-35b-a3b (QwenCloud, API)",
+  "date": "2026-12-08",
+  "temperature": 0,
+  "prompt_hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+  "declared_cutoff": "unknown",
+  "fixture": "term10-s54-v31-unanimous.json",
+  "raw_output": {
+    "winner": "yes",
+    "tracks": [
+      {
+        "club": "PiS",
+        "yes_share": 0.96296,
+        "polarization": 0.03704
+      },
+      {
+        "club": "KO",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PSL-TD",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "Konfederacja",
+        "yes_share": 0.85714,
+        "polarization": 0.14286
+      },
+      {
+        "club": "Centrum",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "Lewica",
+        "yes_share": 0.95652,
+        "polarization": 0.04348
+      },
+      {
+        "club": "Polska2050",
+        "yes_share": 0.88889,
+        "polarization": 0.11111
+      },
+      {
+        "club": "Demokracja",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "Razem",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "niez.",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "Konfederacja_KP",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      }
+    ]
+  },
+  "input_tokens": 5702,
+  "output_tokens": 472,
+  "inference_attempts": 1
+}

@@ -1,0 +1,11 @@
+{
+ "id": "qwen3.6-35b-a3b (QwenCloud, API)",
+ "runtime_version": "qwen3.6-35b-a3b (resolved_model echo, 52/52 records)",
+ "provider": "QwenCloud eu-central-1 MaaS (OpenAI-compatible chat completions)",
+ "runtime": "QwenCloud hosted inference",
+ "weights_sha256": "unknown (hosted API; model pin from response echo)",
+ "tokenizer": "unknown (hosted API)",
+ "quantization": "unknown (provider-managed)",
+ "context_length": "unknown",
+ "determinism_note": "temperature 0, non-thinking mode, N=1 per fixture; only transport retries (max 2), content never re-rolled"
+}

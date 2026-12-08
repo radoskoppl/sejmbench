@@ -1,0 +1,86 @@
+{
+  "model": "qwen3.6-35b-a3b (QwenCloud, API)",
+  "date": "2026-12-08",
+  "temperature": 0,
+  "prompt_hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+  "declared_cutoff": "unknown",
+  "fixture": "term4-s69-v39-narrow.json",
+  "raw_output": {
+    "winner": "yes",
+    "tracks": [
+      {
+        "club": "PO",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "SLD",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "Samoobrona",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PiS",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PSL",
+        "yes_share": 0.9230769230769231,
+        "polarization": 0.07692307692307693
+      },
+      {
+        "club": "UP",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "LPR",
+        "yes_share": 0.8571428571428571,
+        "polarization": 0.14285714285714285
+      },
+      {
+        "club": "FKP",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "RKN",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PP",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "SKL",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "ROP",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PBL",
+        "yes_share": 1.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "niez.",
+        "yes_share": 0.5,
+        "polarization": 0.5
+      }
+    ]
+  },
+  "input_tokens": 5631,
+  "output_tokens": 473,
+  "inference_attempts": 1
+}

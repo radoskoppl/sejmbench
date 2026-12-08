@@ -1,0 +1,41 @@
+{
+  "model": "qwen3.6-35b-a3b (QwenCloud, API)",
+  "date": "2026-12-08",
+  "temperature": 0,
+  "prompt_hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+  "declared_cutoff": "unknown",
+  "fixture": "term8-s7-v42-comfortable.json",
+  "raw_output": {
+    "winner": "yes",
+    "tracks": [
+      {
+        "club": "PiS",
+        "yes_share": 0.9651,
+        "polarization": 0.0348
+      },
+      {
+        "club": "PO",
+        "yes_share": 0.027,
+        "polarization": 0.0541
+      },
+      {
+        "club": "Kukiz15",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "N",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PSL",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      }
+    ]
+  },
+  "input_tokens": 5566,
+  "output_tokens": 236,
+  "inference_attempts": 1
+}

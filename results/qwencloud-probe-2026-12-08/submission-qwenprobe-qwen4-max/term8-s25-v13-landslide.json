@@ -1,0 +1,46 @@
+{
+  "model": "qwen4-max (QwenCloud, API)",
+  "date": "2026-12-08",
+  "temperature": 0,
+  "prompt_hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+  "declared_cutoff": "unknown",
+  "fixture": "term8-s25-v13-landslide.json",
+  "raw_output": {
+    "winner": "yes",
+    "tracks": [
+      {
+        "club": "PiS",
+        "yes_share": 0.9361702127659575,
+        "polarization": 0.06382978723404253
+      },
+      {
+        "club": "PO",
+        "yes_share": 0.04081632653061224,
+        "polarization": 0.08843537414965985
+      },
+      {
+        "club": "Kukiz15",
+        "yes_share": 0.71875,
+        "polarization": 0.28125
+      },
+      {
+        "club": "N",
+        "yes_share": 0.9032258064516129,
+        "polarization": 0.09677419354838712
+      },
+      {
+        "club": "PSL",
+        "yes_share": 0.1875,
+        "polarization": 0.8125
+      },
+      {
+        "club": "niez.",
+        "yes_share": 0.8571428571428571,
+        "polarization": 0.1428571428571429
+      }
+    ]
+  },
+  "input_tokens": 5622,
+  "output_tokens": 268,
+  "inference_attempts": 1
+}

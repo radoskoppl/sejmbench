@@ -1,0 +1,41 @@
+{
+  "model": "qwen3.6-35b-a3b (QwenCloud, API)",
+  "date": "2026-12-08",
+  "temperature": 0,
+  "prompt_hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+  "declared_cutoff": "unknown",
+  "fixture": "term9-s21-v117-narrow.json",
+  "raw_output": {
+    "winner": "yes",
+    "tracks": [
+      {
+        "club": "PiS",
+        "yes_share": 0.9821,
+        "polarization": 0.0357
+      },
+      {
+        "club": "KO",
+        "yes_share": 0.0465,
+        "polarization": 0.093
+      },
+      {
+        "club": "Lewica",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "PSL-Kukiz15",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      },
+      {
+        "club": "Konfederacja",
+        "yes_share": 0.0,
+        "polarization": 0.0
+      }
+    ]
+  },
+  "input_tokens": 5684,
+  "output_tokens": 241,
+  "inference_attempts": 1
+}
