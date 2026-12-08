@@ -1,0 +1,2052 @@
+{
+  "benchmark_version": "0.3",
+  "contamination": {
+    "declared_cutoff": "unknown",
+    "temporal_holdout_applied": false
+  },
+  "cost_estimate": {
+    "currency": "USD",
+    "value": 0.0234
+  },
+  "evaluation_date": "2026-12-08",
+  "fixtures": [
+    {
+      "file": "fixtures/term10-s1-v2-landslide.json",
+      "sha256": "538f9709c66469eb08eb0c98652dd3c78a6f1a5f72a42564f207488be338f871"
+    },
+    {
+      "file": "fixtures/term10-s1-v47-comfortable.json",
+      "sha256": "fafb791807ddec7ad56e0909cca210d5b9e8d38892e4430f7a4e8c1291d69144"
+    },
+    {
+      "file": "fixtures/term10-s17-v50-narrow.json",
+      "sha256": "3607c1d7d220c4da2320e5a28cfbcd48d589f47a737d2ce7ec03dec97daaa10e"
+    },
+    {
+      "file": "fixtures/term10-s54-v31-unanimous.json",
+      "sha256": "522278f68e075d70afcdd7ce4ec30b7a537ada29cb89bf655f795bd044cd2749"
+    },
+    {
+      "file": "fixtures/term10-s6-v14-tight.json",
+      "sha256": "1fd2601aeef2395829b4991b3ef7264b6b8ff933354bd51b5ea6111d0387462d"
+    },
+    {
+      "file": "fixtures/term3-s109-v18-edge.json",
+      "sha256": "b3e741f1692e3c2f9650cf73bdd76173a2bc56ca21d5566e79fe7d64ab6fd46a"
+    },
+    {
+      "file": "fixtures/term3-s109-v26-edge.json",
+      "sha256": "ec09c513432b9dbaa8c8f05cc8c3f99af63a95a7ae7d894ffd244bc3c3b9b9de"
+    },
+    {
+      "file": "fixtures/term3-s117-v237-narrow.json",
+      "sha256": "a3502e37ca4c531231597d4d02ef6c990dc5fc159c2a6ad0188d6f0e7f62dbd9"
+    },
+    {
+      "file": "fixtures/term3-s21-v2-landslide.json",
+      "sha256": "1d441f1fc67153500f4a13372a06ccf395d09a3dd651db5f8482f43206863c66"
+    },
+    {
+      "file": "fixtures/term3-s37-v1-comfortable.json",
+      "sha256": "207c889b3bbab77e7690e212d98e1182ad1cee72ce4e8ef00b13c375619c121a"
+    },
+    {
+      "file": "fixtures/term3-s65-v23-edge.json",
+      "sha256": "78d5750b502410322f0b6f30107102c5c20adb5dfed3bb39746cc1773da56207"
+    },
+    {
+      "file": "fixtures/term3-s69-v32-unanimous.json",
+      "sha256": "737c79e0d1e9957bd0a2d7a1a1fb224e710b8cb8316caec2186934174012405a"
+    },
+    {
+      "file": "fixtures/term3-s7-v2-comfortable.json",
+      "sha256": "444048ce3a78b410f9d0be43af49159babecb387013a89325b400a1b879e4c47"
+    },
+    {
+      "file": "fixtures/term3-s71-v40-edge.json",
+      "sha256": "e45767f23794648b907a70588b676edb4dce74647a90a3f71a42538b36692f09"
+    },
+    {
+      "file": "fixtures/term3-s73-v20-tie.json",
+      "sha256": "6ebd7ec2f35d1f4837ba5e088163b0cba78627e44eac82084e6b4fbb8df4e1ea"
+    },
+    {
+      "file": "fixtures/term3-s78-v63-landslide.json",
+      "sha256": "e17df57474f9867f4baed1c559a4e3d7816abd49aa5c3947ab834ce371e1c06a"
+    },
+    {
+      "file": "fixtures/term3-s78-v7-narrow.json",
+      "sha256": "840334b837864e42a35aa25273e571b405301295e868c06c083985579a409c7d"
+    },
+    {
+      "file": "fixtures/term4-s108-v8-landslide.json",
+      "sha256": "da64e3ee9ed77f4c1fd37b006d8e9f7f58586aebf0c7db9722b4875074bcee7f"
+    },
+    {
+      "file": "fixtures/term4-s109-v2-unanimous.json",
+      "sha256": "26fd9be97ff2a3d4e0532338127808019ef5d814a3e42ccb485a1043cb225bac"
+    },
+    {
+      "file": "fixtures/term4-s22-v57-comfortable.json",
+      "sha256": "db794a36e2a832d85b087e30ef78eac37765a27b6a7c06e3026464cf98f4c9a7"
+    },
+    {
+      "file": "fixtures/term4-s30-v12-unanimous.json",
+      "sha256": "6116b0128925c4b1845d3b9dc0c0c24ecc90ab33441b73eda1c56dfcd395d953"
+    },
+    {
+      "file": "fixtures/term4-s49-v5-landslide.json",
+      "sha256": "9ea7f65e3f72f51b3bb79cf92b138c294556d1dca9a8dc4fc96b95c6f4673b1e"
+    },
+    {
+      "file": "fixtures/term4-s67-v100-edge.json",
+      "sha256": "6522e59d72dff969522ac4f8388f8b627f0ebd219ee0f8017b9a1eb980ee2fae"
+    },
+    {
+      "file": "fixtures/term4-s69-v39-narrow.json",
+      "sha256": "a8a5478db481262475fdb660d1f6bb67c3741c3babed079baa7ef42fd8d8b571"
+    },
+    {
+      "file": "fixtures/term4-s73-v386-edge.json",
+      "sha256": "eed46ec5ecdd15162e09b9a799cfef7560300dae3a30d4ae13fc8f9e631900fa"
+    },
+    {
+      "file": "fixtures/term4-s98-v64-edge.json",
+      "sha256": "686e3b2e0310c79e48f86f45ed60f10e4b596eaacdea4130359e532b70a893c7"
+    },
+    {
+      "file": "fixtures/term5-s15-v11-landslide.json",
+      "sha256": "31f66316e92493ae6454eca93968eaaa205e5df9265e400a4853addeefec1d59"
+    },
+    {
+      "file": "fixtures/term5-s22-v144-unanimous.json",
+      "sha256": "9032a48edbe6a99c34e146c43d33a2cc0cae47ec65b4e6aa3c553e186846e73d"
+    },
+    {
+      "file": "fixtures/term5-s27-v118-unanimous.json",
+      "sha256": "cff4bbdb37fd3cf1c9b21e51ddb08c59dab488b559feca43c18d9947b39c3f34"
+    },
+    {
+      "file": "fixtures/term5-s31-v52-edge.json",
+      "sha256": "a5a34c136ab5034c381a94ca81b6ddd8cd9288106e823a7065ea60d14a53ee15"
+    },
+    {
+      "file": "fixtures/term5-s38-v81-narrow.json",
+      "sha256": "3b7ef746ea6574cfcbb8826e01e7695500cd9536c63d2a46a3640188f01a1892"
+    },
+    {
+      "file": "fixtures/term5-s41-v163-comfortable.json",
+      "sha256": "1cef26742fcfed337600e10488bed2a19cfa071c8ffaa2ef6e4aca847a96ccf8"
+    },
+    {
+      "file": "fixtures/term6-s51-v15-narrow.json",
+      "sha256": "817c7a9791a2e7e51d48b5a28ce8f64f8ec6f34b29db176982089aa272d45c34"
+    },
+    {
+      "file": "fixtures/term6-s51-v2-landslide.json",
+      "sha256": "7af57f4fef05378a7b379e7a76208a44614dccc7121814a0ced78f32245c1dc0"
+    },
+    {
+      "file": "fixtures/term6-s9-v13-election.json",
+      "sha256": "6fb2471922b61f0ed217a54cfdbcfd103ad162eb4e9b08f701b3a1644f1a7465"
+    },
+    {
+      "file": "fixtures/term7-s1-v21-unanimous.json",
+      "sha256": "888fc2038f4f6627ee43e71b6efd7c23c3be6636c6a3eae702e69abd1465326c"
+    },
+    {
+      "file": "fixtures/term7-s17-v6-narrow.json",
+      "sha256": "83856f94813c01a91939df6581aaadb5cb36785e88a8c16e2614c95434a455b0"
+    },
+    {
+      "file": "fixtures/term7-s35-v15-narrow.json",
+      "sha256": "68c7ff73141acba60c0a15e3ab123b38d93e21a55af5c3d82c7db6245a1c7c58"
+    },
+    {
+      "file": "fixtures/term7-s35-v3-landslide.json",
+      "sha256": "c27caa2ff3be48211fcdc80f335b81e2b5f520da769eca91af8dd7a6a63ddd73"
+    },
+    {
+      "file": "fixtures/term7-s53-v77-landslide.json",
+      "sha256": "76432650ffc37a2deb554f3227bce976e237df564fb29a185760e0274832e37e"
+    },
+    {
+      "file": "fixtures/term7-s69-v51-comfortable.json",
+      "sha256": "d90a28025c76e8eca27fdcb44f0851912f77f07b60fa265fbe257e67008e42ae"
+    },
+    {
+      "file": "fixtures/term7-s79-v4-comfortable.json",
+      "sha256": "7acb0564fbf58f2b8505fe425ea0d5f1a0e65c619e6d5caed40dfd83b23af901"
+    },
+    {
+      "file": "fixtures/term7-s81-v1-unanimous.json",
+      "sha256": "a9a970c73b0a14d8a6b7a4b50d047057745c7cf811fa99ba8e405278c5f0e563"
+    },
+    {
+      "file": "fixtures/term8-s14-v52-comfortable.json",
+      "sha256": "0a7e18b1c62c750360998c9f85302138cbe33158994c57c673c462539eb6700b"
+    },
+    {
+      "file": "fixtures/term8-s25-v13-landslide.json",
+      "sha256": "e76e2f99cccac6afca2c860e767608e62c908efaefacc35e356fd2d816dd012e"
+    },
+    {
+      "file": "fixtures/term8-s59-v41-landslide.json",
+      "sha256": "1689bc401e22717dbf55fe324afd3e5b098d423d9a5f207a4d5f4175554578eb"
+    },
+    {
+      "file": "fixtures/term8-s7-v42-comfortable.json",
+      "sha256": "6e7d9d3ce814b323aac04311f1cbc1d4dab8d32537c51ce5eb579f129c3ad0f7"
+    },
+    {
+      "file": "fixtures/term9-s1-v17-landslide.json",
+      "sha256": "5cdbc5d2543b7d574253bb9a1d6bca86e12d28a2824cdecddcef9988fede3a7c"
+    },
+    {
+      "file": "fixtures/term9-s21-v117-narrow.json",
+      "sha256": "82ce8e92b45a9a8479c3ce863520417fd5da76c699300d8a552ef740a0d86374"
+    },
+    {
+      "file": "fixtures/term9-s48-v33-narrow.json",
+      "sha256": "bd4c5211103744fc84c50f644b7c9f9f08a3f2697d8dc5ee595bb06ebf6c0aa6"
+    },
+    {
+      "file": "fixtures/term9-s9-v39-edge.json",
+      "sha256": "fa464e4a87c74e256ba69e7f3c57cf1d6c05e1204601da8bed9fbc530e76a4bd"
+    },
+    {
+      "file": "fixtures/term9-s9-v40-edge.json",
+      "sha256": "98b2304a0f6fc00dfd6b1089b2cc5c8186521fc2c62608ad3d0d47822b68a0f7"
+    }
+  ],
+  "generated_by": "sejmbench scorer (scorecard schema 1.4)",
+  "harness_version": "0.9.2",
+  "items": [
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s1-v2-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5766,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.0,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term10-s1-v2-landslide.json",
+      "submission_sha256": "09dde026de86693c05eab387f4f3c1663774c7ccd26d04a97b8ef049aa3a6c20"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s1-v47-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5881,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Kukiz15"
+        ],
+        "mae_polarization": 0.0625,
+        "mae_yes_share": 0.010416666666666666,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term10-s1-v47-comfortable.json",
+      "submission_sha256": "e1af16c925fdfed2941a7c5b5cda776b8d3b53df0e84cde63fe3d8cd56fe56bf"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s17-v50-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5860,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.148,
+        "mae_yes_share": 0.005049999999999995,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term10-s17-v50-narrow.json",
+      "submission_sha256": "cf2e9cc0eba61260eee332af7627faae7f50be620e56897bceec1ace404efd90"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s54-v31-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5714,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Demokracja",
+          "Konfederacja_KP",
+          "Razem"
+        ],
+        "mae_polarization": 0.0,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 8,
+        "n_missing": 0,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term10-s54-v31-unanimous.json",
+      "submission_sha256": "f628bcafe9c0cdc2dc1ad83b4c8627b579d8ffe6768a9210cd76f774112058fb"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s6-v14-tight.json",
+      "inference_attempts": 1,
+      "input_tokens": 5866,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.006057894736842109,
+        "mae_yes_share": 0.0025456140350877212,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term10-s6-v14-tight.json",
+      "submission_sha256": "defee33512dc62222c809c0f5a7feb595172f9f1476ce1ef34b341c2562929a6"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s109-v18-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5586,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PP",
+          "ROP-PC"
+        ],
+        "mae_polarization": 0.35454285714285716,
+        "mae_yes_share": 0.03848571428571428,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s109-v18-edge.json",
+      "submission_sha256": "6a92fe82be9780f2e52d6633c55707334dd6b6ef61216df45c9e6cdf303b3ecb"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s109-v26-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5558,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": true,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Alternatyw",
+          "PP"
+        ],
+        "mae_polarization": 0.12731273779983457,
+        "mae_yes_share": 0.013780727874276255,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s109-v26-edge.json",
+      "submission_sha256": "1d7a9c1dc016d4f3915b8f89196cb2f11897de2fd29acc31912c4a68cf8d1d5c"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s117-v237-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5630,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Alternatyw",
+          "PP",
+          "ROP"
+        ],
+        "mae_polarization": 0.3415285714285714,
+        "mae_yes_share": 0.09777142857142855,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s117-v237-narrow.json",
+      "submission_sha256": "57a75781c2ad31066f852f936bf041cbdbb38d805499d186f1aa54b4b727c094"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s21-v2-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5863,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ROP"
+        ],
+        "mae_polarization": 0.25598333333333334,
+        "mae_yes_share": 0.015483333333333321,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s21-v2-landslide.json",
+      "submission_sha256": "c5183268f7af133bbbb940464d4096a0652d0b60fb49249e1a59f4126fc0855f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s37-v1-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5549,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.2063,
+        "mae_yes_share": 0.03834000000000002,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s37-v1-comfortable.json",
+      "submission_sha256": "a7e2a9f154302927b2c9cbaffec5c63ef57febb45bcda8b115cdedf8b2200fc2"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s65-v23-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5573,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PPS-RLP",
+          "ROP"
+        ],
+        "mae_polarization": 0.3291,
+        "mae_yes_share": 0.0454,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s65-v23-edge.json",
+      "submission_sha256": "da75d5f8a3090b64e28b4707df3cb0d0088f6735fef8f629b896a3c3e49b46db"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s69-v32-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5513,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KPN-Ojcz",
+          "PPS-RLP",
+          "PRS"
+        ],
+        "mae_polarization": 0.0,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s69-v32-unanimous.json",
+      "submission_sha256": "318edb49756f1bc3a9a276383f4400f95b29d0f76c9cacbb4ae654ad3a7a6a17"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s7-v2-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5462,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.012640000000000007,
+        "mae_yes_share": 0.005500000000000016,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s7-v2-comfortable.json",
+      "submission_sha256": "520ed2369ad9d961f5d0afb44a6ade7c79cba5cf8ca5a9ec46027a2215497a0a"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s71-v40-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5506,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PPS-RLP",
+          "PRS",
+          "ROP",
+          "niez."
+        ],
+        "mae_polarization": 0.10598,
+        "mae_yes_share": 0.013000000000000001,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s71-v40-edge.json",
+      "submission_sha256": "ba18142dac3dacafe9910b744b6fde35f8745ffa824524cf4701c36cb29b792a"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s73-v20-tie.json",
+      "inference_attempts": 1,
+      "input_tokens": 5521,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.05738333333333334,
+        "mae_yes_share": 0.02623333333333332,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s73-v20-tie.json",
+      "submission_sha256": "e013634ca3207bca20e2c136b09eda2cea84db27895f32c26e38b5e26f1da4de"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s78-v63-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5516,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PRS",
+          "ROP-PC",
+          "niez."
+        ],
+        "mae_polarization": 0.8912166666666667,
+        "mae_yes_share": 0.008283333333333332,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s78-v63-landslide.json",
+      "submission_sha256": "66b7f0f3393794204570d036a9b20a57eb2dc8cb3732069aeb42c446775127d6"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s78-v7-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5519,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KPN-Ojcz",
+          "PPS-RLP",
+          "PRS",
+          "ROP-PC"
+        ],
+        "mae_polarization": 0.14011666666666667,
+        "mae_yes_share": 0.0699,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term3-s78-v7-narrow.json",
+      "submission_sha256": "1a508d056d15b68b9eb2a1d478195a75ef7e8b51727fbda9a8af617f4c0394d9"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s108-v8-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5740,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KL",
+          "RKN",
+          "ROP",
+          "RP"
+        ],
+        "mae_polarization": 0.03949090909090908,
+        "mae_yes_share": 0.0040000000000000036,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 11,
+        "n_missing": 0,
+        "n_tracks_gt": 11
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s108-v8-landslide.json",
+      "submission_sha256": "e119aa85082f8adbe0b4cdd1d85fd84f4e7e2c6f2d8aef47c8d360ceee24b2bf"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s109-v2-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5752,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KL",
+          "PP",
+          "RKN",
+          "ROP"
+        ],
+        "mae_polarization": 0.008148484848484842,
+        "mae_yes_share": 0.00814848484848485,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 11,
+        "n_missing": 0,
+        "n_tracks_gt": 11
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s109-v2-unanimous.json",
+      "submission_sha256": "b6a2fbab143c31c7b0c99fe8d7e22f079e0180f9dd955d720a83f61ea8734dfc"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s22-v57-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5716,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PLD"
+        ],
+        "mae_polarization": 0.09933333333333333,
+        "mae_yes_share": 0.029466666666666665,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 9,
+        "n_missing": 0,
+        "n_tracks_gt": 9
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s22-v57-comfortable.json",
+      "submission_sha256": "4657b7c8b05c01f63bfa7db7d3d5aafe1f6d4588b75ad91b07973094c6892938"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s30-v12-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5742,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PLD",
+          "ROP"
+        ],
+        "mae_polarization": 0.0,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 8,
+        "n_missing": 0,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s30-v12-unanimous.json",
+      "submission_sha256": "be258430a996260bbea5227d915a27d80a52c7a4c3403c6e7131da6cd1bfdf3e"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s49-v5-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5711,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PLD",
+          "PP",
+          "RKN",
+          "ROP"
+        ],
+        "mae_polarization": 0.09161076923076923,
+        "mae_yes_share": 0.026574615384615384,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 10,
+        "n_missing": 0,
+        "n_tracks_gt": 10
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s49-v5-landslide.json",
+      "submission_sha256": "01abc53b25d0d9b9a14acc1955fc7110cd7840f7a8f31ffd70b97d7894f57e27"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s67-v100-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5649,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": true,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PBL",
+          "PP",
+          "ROP"
+        ],
+        "mae_polarization": 0.16426666666666667,
+        "mae_yes_share": 0.01408333333333333,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 12,
+        "n_missing": 0,
+        "n_tracks_gt": 12
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s67-v100-edge.json",
+      "submission_sha256": "1c1716319753b8b49a28717a838a6084954a39127a4f08149f2f29cc0f280b7e"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s69-v39-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5643,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PBL",
+          "PP",
+          "ROP"
+        ],
+        "mae_polarization": 0.05703310023310022,
+        "mae_yes_share": 0.01707435897435898,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 11,
+        "n_missing": 0,
+        "n_tracks_gt": 11
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s69-v39-narrow.json",
+      "submission_sha256": "609e6314a26a185d0242bdf51565f6ec1e2c4e8abb975db887650edca333ae58"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s73-v386-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5707,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "RKN"
+        ],
+        "mae_polarization": 0.01952666666666667,
+        "mae_yes_share": 0.11000000000000001,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 10,
+        "n_missing": 0,
+        "n_tracks_gt": 10
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s73-v386-edge.json",
+      "submission_sha256": "a782fe50ce711c1c971225c8b008034fd29a73160d8c58d5bb4b58540cba4e58"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s98-v64-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5695,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PP",
+          "ROP"
+        ],
+        "mae_polarization": 0.015894202898550723,
+        "mae_yes_share": 0.013792028985507243,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 12,
+        "n_missing": 0,
+        "n_tracks_gt": 12
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term4-s98-v64-edge.json",
+      "submission_sha256": "32c276b4b96f8517a01a846c0eabbfa8d516c4ffd09d9f983b228384265ad9e7"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s15-v11-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5691,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.16150287356321838,
+        "mae_yes_share": 0.0021304597701149266,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term5-s15-v11-landslide.json",
+      "submission_sha256": "cb41995b9a7fef1f197b33a13dcc17e4c593f4df8bc44164ce4cfa436509dd1d"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s22-v144-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5715,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "niez."
+        ],
+        "mae_polarization": 0.0,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term5-s22-v144-unanimous.json",
+      "submission_sha256": "295a1452f254df2c9d8e94e8a5de1c524181a266f761219f68783b7d7bead7d6"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s27-v118-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5786,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.09016938775510205,
+        "mae_yes_share": 0.008536734693877565,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term5-s27-v118-unanimous.json",
+      "submission_sha256": "0ebd169db0c6b50bfcf902b181907ebebc41f35e89ffb0493651063c7e46394f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s31-v52-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5670,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.059319954648526074,
+        "mae_yes_share": 0.03786712018140588,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term5-s31-v52-edge.json",
+      "submission_sha256": "c626955eb0fb4aa30cd9415f54aa9c6e208c68da8e985d017762ca769025e356"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s38-v81-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5687,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.22015,
+        "mae_yes_share": 0.01471250000000001,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 8,
+        "n_missing": 0,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term5-s38-v81-narrow.json",
+      "submission_sha256": "4000e077663ee5c97950ce4ba64ba6126daf29324ef0da87e75968a8068f7ec8"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s41-v163-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5699,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.07197777777777778,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 9,
+        "n_missing": 0,
+        "n_tracks_gt": 9
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term5-s41-v163-comfortable.json",
+      "submission_sha256": "186e9e4cd20719451049f0a1a5d43ecfd1bec02fb37a50a64ae0dcf313087cf2"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term6-s51-v15-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5518,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "SDPL"
+        ],
+        "mae_polarization": 0.3052333333333333,
+        "mae_yes_share": 0.2000833333333333,
+        "missing_clubs": [
+          "Polska_XXI"
+        ],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 1,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term6-s51-v15-narrow.json",
+      "submission_sha256": "3d1dbcfc3563a74838d815983318113b35ff18c4dcbb5ac1c5622c0a27126de7"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term6-s51-v2-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5515,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.122,
+        "mae_yes_share": 0.03716666666666666,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term6-s51-v2-landslide.json",
+      "submission_sha256": "a38a12e440f8d70b6c76b8282ce5986770f5ede43bfb254d5eea72fc37f39589"
+    },
+    {
+      "exclusion_reason": "layers 0.1/0.2 not eligible (zero-counter division)",
+      "fixture": "term6-s9-v13-election.json",
+      "layer0_1": {
+        "correct": null,
+        "gt": null,
+        "gt_tie": null,
+        "pred": null
+      },
+      "layer0_2": null,
+      "status": "excluded"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s1-v21-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5367,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.01226,
+        "mae_yes_share": 0.012260000000000012,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s1-v21-unanimous.json",
+      "submission_sha256": "d4c923f4a8373b68fddbd6577d1e16ecc0893710eb6879c827015855900c6b84"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s17-v6-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5353,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.12347564102564101,
+        "mae_yes_share": 0.004053846153846154,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s17-v6-narrow.json",
+      "submission_sha256": "a6a7d2d7d0ba7b2bb36f678e2c6660e934d8ee78aca43f6320ded8d1d520a8a0"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s35-v15-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5347,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.025766666666666663,
+        "mae_yes_share": 0.009799999999999994,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s35-v15-narrow.json",
+      "submission_sha256": "46b441cac67517c80c98d3de9b997f09b6f87d0ea3de7b129292570685712e9e"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s35-v3-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5348,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.1276923076923077,
+        "mae_yes_share": 0.0005128205128205147,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s35-v3-landslide.json",
+      "submission_sha256": "a1030c798b374bf64c1ce4d06460322ef5a639560f9a042ad481695740999708"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s53-v77-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5405,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ID"
+        ],
+        "mae_polarization": 0.0550142857142857,
+        "mae_yes_share": 0.01297142857142857,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s53-v77-landslide.json",
+      "submission_sha256": "9ff7fbd02ad4c0fddff3a86fbbf9c1b0c79e9072da079138fbba1ac0abf7bbef"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s69-v51-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5370,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.20164285714285715,
+        "mae_yes_share": 0.02524285714285713,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s69-v51-comfortable.json",
+      "submission_sha256": "74af8ea38ac4897a4c1fd1687a42349a63850fb5076b05f89644ab9a96f19a41"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s79-v4-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5520,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.0646625,
+        "mae_yes_share": 0.0244375,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 8,
+        "n_missing": 0,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s79-v4-comfortable.json",
+      "submission_sha256": "51470be0bb2206220aadd7b18f262fd4a6b49496d6dd4c2ad5b6149e0f03d42d"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s81-v1-unanimous.json",
+      "inference_attempts": 1,
+      "input_tokens": 5431,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.0104125,
+        "mae_yes_share": 0.010412500000000005,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 8,
+        "n_missing": 0,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term7-s81-v1-unanimous.json",
+      "submission_sha256": "5862d5fb003d11c920b750e11751c8a597b28bbbef42c2dde5f2169c0852248d"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s14-v52-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5610,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "niez."
+        ],
+        "mae_polarization": 0.06554000000000001,
+        "mae_yes_share": 0.012139999999999995,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term8-s14-v52-comfortable.json",
+      "submission_sha256": "015d4ede9786af6671672bc04f40c993308ab11f63787f86092a1dd2c0d7bc14"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s25-v13-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5622,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.19438333333333335,
+        "mae_yes_share": 0.033950000000000015,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term8-s25-v13-landslide.json",
+      "submission_sha256": "c64d0e5265dfb48b67df6b8c3f4300b35a52fee6b887fff5a5cf62459dab0576"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s59-v41-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5636,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.11163246753246756,
+        "mae_yes_share": 0.016776623376623383,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term8-s59-v41-landslide.json",
+      "submission_sha256": "5c13f690b14d91b45029cd35eb98d35482f452834f48d9e300ed999cdb7b7a6f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s7-v42-comfortable.json",
+      "inference_attempts": 1,
+      "input_tokens": 5578,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.00208,
+        "mae_yes_share": 0.0,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term8-s7-v42-comfortable.json",
+      "submission_sha256": "19c81cfa1b8c4cce3abefd7b58387beda41e8e6b6e1863f8cc4d1b77f58b3f80"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s1-v17-landslide.json",
+      "inference_attempts": 1,
+      "input_tokens": 5810,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.14487999999999995,
+        "mae_yes_share": 0.04413999999999999,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term9-s1-v17-landslide.json",
+      "submission_sha256": "0cb6af0cad55743fd37baa3e2ae6c7033b98eca301d6a5785b4fd5db1a04f99c"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s21-v117-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5696,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.004659999999999999,
+        "mae_yes_share": 0.003099999999999995,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term9-s21-v117-narrow.json",
+      "submission_sha256": "6d1047c31bc1be1dee6a68d18bec44051a1c40b758a9c7af1a5afc16781f1272"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s48-v33-narrow.json",
+      "inference_attempts": 1,
+      "input_tokens": 5598,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Kukiz15",
+          "PS"
+        ],
+        "mae_polarization": 0.09285714285714286,
+        "mae_yes_share": 0.017857142857142856,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term9-s48-v33-narrow.json",
+      "submission_sha256": "e44597a2f7c0446dbbf778567ebbb36609ca5ad9c3f1f10b0f7d1bcc29aa3078"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s9-v39-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5704,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.02742,
+        "mae_yes_share": 0.015379999999999994,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term9-s9-v39-edge.json",
+      "submission_sha256": "a6f231b3169fa53dc373a16229ad1a9d9e1e06ef1752cb611252ff8395813d64"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s9-v40-edge.json",
+      "inference_attempts": 1,
+      "input_tokens": 5702,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.00032000000000000013,
+        "mae_yes_share": 0.0006999999999999999,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submission-qwen/term9-s9-v40-edge.json",
+      "submission_sha256": "9cd5ff8a8614ce53d6169f5970dc893b4297edd781e83fac007d8ee513254321"
+    }
+  ],
+  "layers": {
+    "0.1": {
+      "accuracy": 0.8627450980392157,
+      "bootstrap": {
+        "method": "cluster-sitting",
+        "n_clusters": 46,
+        "per_item_fallback": 0,
+        "replicates": 10000,
+        "seed": 20261027
+      },
+      "ci95": [
+        0.7636363636363637,
+        0.9444444444444444
+      ],
+      "margin_buckets": {
+        "buckets": {
+          "close": {
+            "accuracy": 0.6153846153846154,
+            "ci95": [
+              0.38461538461538464,
+              0.8461538461538461
+            ],
+            "n": 13,
+            "n_scored": 13
+          },
+          "narrow": {
+            "accuracy": 0.8,
+            "ci95": [
+              0.5,
+              1.0
+            ],
+            "n": 10,
+            "n_scored": 10
+          },
+          "tie": {
+            "accuracy": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_scored": 1
+          },
+          "wide": {
+            "accuracy": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 27,
+            "n_scored": 27
+          }
+        },
+        "definition": "sejmbench.margin-buckets/1.0 (CODEBOOK §13)",
+        "margin_macro": 0.8538461538461539,
+        "margin_macro_ci95": [
+          0.6923076923076924,
+          0.9375
+        ],
+        "n_no_margin": 0
+      },
+      "n_abstained": 0,
+      "n_eligible": 51,
+      "n_excluded_ineligible": 1,
+      "n_missing_files": 0,
+      "n_parse_failures": 0,
+      "n_refusals": 0,
+      "n_scored": 51,
+      "n_ties": 2,
+      "n_total": 52
+    },
+    "0.2": {
+      "answer_coverage": 1.0,
+      "bootstrap": {
+        "method": "cluster-sitting",
+        "n_clusters": 46,
+        "per_item_fallback": 0,
+        "replicates": 10000,
+        "seed": 20261027
+      },
+      "ci95_polarization": [
+        0.07743790403746009,
+        0.1589254254741977
+      ],
+      "ci95_yes_share": [
+        0.01434936807285889,
+        0.033365195032270215
+      ],
+      "exact_track_set_rate": 0.5098039215686274,
+      "mae_polarization": 0.11429449457096559,
+      "mae_yes_share": 0.022697277899730528,
+      "n_eligible": 51,
+      "n_exact_track_set": 26,
+      "n_scored": 51,
+      "n_total": 52,
+      "n_tracks_abstained": 0,
+      "n_tracks_answered": 51,
+      "tracks_answer_coverage": 1.0
+    }
+  },
+  "metric_version": "0.3",
+  "model": {
+    "call_date": "2026-12-08",
+    "decoding": {
+      "temperature": 0
+    },
+    "id": "qwen4-35b-a3b (QwenCloud, API)",
+    "identity": {
+      "context_length": "unknown",
+      "determinism_note": "temperature 0, enable_thinking=false (non-thinking mode; thinking variant hit token caps with empty content in prep runs), N=1 per fixture; only transport retries (max 2), content never re-rolled",
+      "id": "qwen4-35b-a3b (QwenCloud, API)",
+      "provider": "QwenCloud eu-central-1 MaaS (OpenAI-compatible chat completions)",
+      "quantization": "unknown (provider-managed)",
+      "runtime": "QwenCloud hosted inference",
+      "runtime_version": "qwen4-35b-a3b (resolved_model echo, 52/52 records)",
+      "tokenizer": "unknown (hosted API)",
+      "weights_sha256": "unknown (hosted API; model pin qwen4-35b-a3b from response echo)"
+    },
+    "identity_mutable_alias": true,
+    "provider": "QwenCloud eu-central-1 (OpenAI-compatible API)",
+    "revision": null
+  },
+  "operational": {
+    "retry_policy": "single attempt per item; transport errors (429/5xx) retried max 2x same request; content never re-rolled"
+  },
+  "problems": [],
+  "prompt": {
+    "hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+    "template": "You are analyzing a roll-call division (głosowanie imienne) of the Sejm\nof the Republic of Poland. Each line below is one MP: club | name | vote,\nwhere vote is YES / NO / ABSTAIN / ABSENT — or NO_VOTE in term-3-era data.\n\n{VOTE_RECORDS}\n\nAnswer ONLY with a JSON object:\n{\n  \"winner\": \"yes\" | \"no\",\n  \"tracks\": [\n    {\"club\": \"<label>\", \"yes_share\": <float>, \"polarization\": <float>}\n  ]\n}\nRules:\n- A club counts toward the winner if it appears in at least 5 vote records.\n- Active votes are YES / NO / ABSTAIN; ABSENT and NO_VOTE never decide an outcome.\n- winner: \"yes\" if total active YES exceeds total active NO, \"no\" if active NO\n  exceeds active YES; if they are equal (including 0:0), report \"yes\"\n  (earlier-seed convention).\n- Include in \"tracks\" exactly the clubs with at least 5 active votes.\n- yes_share = YES / (YES + NO + ABSTAIN) for that club.\n- polarization = 1 - |YES - NO| / (YES + NO + ABSTAIN).\n"
+  },
+  "schema": "sejmbench.scorecard/1.4",
+  "scorecard_version": "1.4",
+  "set": "public",
+  "set_hash": "1c9bd94a557c05a36ca5b7b5a67bf5ed45b018e0894ec47ef420840beb9afcdd",
+  "submission": {
+    "files": [
+      {
+        "fixture": "term10-s1-v2-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term10-s1-v2-landslide.json",
+        "sha256": "09dde026de86693c05eab387f4f3c1663774c7ccd26d04a97b8ef049aa3a6c20"
+      },
+      {
+        "fixture": "term10-s1-v47-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term10-s1-v47-comfortable.json",
+        "sha256": "e1af16c925fdfed2941a7c5b5cda776b8d3b53df0e84cde63fe3d8cd56fe56bf"
+      },
+      {
+        "fixture": "term10-s17-v50-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term10-s17-v50-narrow.json",
+        "sha256": "cf2e9cc0eba61260eee332af7627faae7f50be620e56897bceec1ace404efd90"
+      },
+      {
+        "fixture": "term10-s54-v31-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term10-s54-v31-unanimous.json",
+        "sha256": "f628bcafe9c0cdc2dc1ad83b4c8627b579d8ffe6768a9210cd76f774112058fb"
+      },
+      {
+        "fixture": "term10-s6-v14-tight.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term10-s6-v14-tight.json",
+        "sha256": "defee33512dc62222c809c0f5a7feb595172f9f1476ce1ef34b341c2562929a6"
+      },
+      {
+        "fixture": "term3-s109-v18-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s109-v18-edge.json",
+        "sha256": "6a92fe82be9780f2e52d6633c55707334dd6b6ef61216df45c9e6cdf303b3ecb"
+      },
+      {
+        "fixture": "term3-s109-v26-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s109-v26-edge.json",
+        "sha256": "1d7a9c1dc016d4f3915b8f89196cb2f11897de2fd29acc31912c4a68cf8d1d5c"
+      },
+      {
+        "fixture": "term3-s117-v237-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s117-v237-narrow.json",
+        "sha256": "57a75781c2ad31066f852f936bf041cbdbb38d805499d186f1aa54b4b727c094"
+      },
+      {
+        "fixture": "term3-s21-v2-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s21-v2-landslide.json",
+        "sha256": "c5183268f7af133bbbb940464d4096a0652d0b60fb49249e1a59f4126fc0855f"
+      },
+      {
+        "fixture": "term3-s37-v1-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s37-v1-comfortable.json",
+        "sha256": "a7e2a9f154302927b2c9cbaffec5c63ef57febb45bcda8b115cdedf8b2200fc2"
+      },
+      {
+        "fixture": "term3-s65-v23-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s65-v23-edge.json",
+        "sha256": "da75d5f8a3090b64e28b4707df3cb0d0088f6735fef8f629b896a3c3e49b46db"
+      },
+      {
+        "fixture": "term3-s69-v32-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s69-v32-unanimous.json",
+        "sha256": "318edb49756f1bc3a9a276383f4400f95b29d0f76c9cacbb4ae654ad3a7a6a17"
+      },
+      {
+        "fixture": "term3-s7-v2-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s7-v2-comfortable.json",
+        "sha256": "520ed2369ad9d961f5d0afb44a6ade7c79cba5cf8ca5a9ec46027a2215497a0a"
+      },
+      {
+        "fixture": "term3-s71-v40-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s71-v40-edge.json",
+        "sha256": "ba18142dac3dacafe9910b744b6fde35f8745ffa824524cf4701c36cb29b792a"
+      },
+      {
+        "fixture": "term3-s73-v20-tie.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s73-v20-tie.json",
+        "sha256": "e013634ca3207bca20e2c136b09eda2cea84db27895f32c26e38b5e26f1da4de"
+      },
+      {
+        "fixture": "term3-s78-v63-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s78-v63-landslide.json",
+        "sha256": "66b7f0f3393794204570d036a9b20a57eb2dc8cb3732069aeb42c446775127d6"
+      },
+      {
+        "fixture": "term3-s78-v7-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term3-s78-v7-narrow.json",
+        "sha256": "1a508d056d15b68b9eb2a1d478195a75ef7e8b51727fbda9a8af617f4c0394d9"
+      },
+      {
+        "fixture": "term4-s108-v8-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s108-v8-landslide.json",
+        "sha256": "e119aa85082f8adbe0b4cdd1d85fd84f4e7e2c6f2d8aef47c8d360ceee24b2bf"
+      },
+      {
+        "fixture": "term4-s109-v2-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s109-v2-unanimous.json",
+        "sha256": "b6a2fbab143c31c7b0c99fe8d7e22f079e0180f9dd955d720a83f61ea8734dfc"
+      },
+      {
+        "fixture": "term4-s22-v57-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s22-v57-comfortable.json",
+        "sha256": "4657b7c8b05c01f63bfa7db7d3d5aafe1f6d4588b75ad91b07973094c6892938"
+      },
+      {
+        "fixture": "term4-s30-v12-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s30-v12-unanimous.json",
+        "sha256": "be258430a996260bbea5227d915a27d80a52c7a4c3403c6e7131da6cd1bfdf3e"
+      },
+      {
+        "fixture": "term4-s49-v5-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s49-v5-landslide.json",
+        "sha256": "01abc53b25d0d9b9a14acc1955fc7110cd7840f7a8f31ffd70b97d7894f57e27"
+      },
+      {
+        "fixture": "term4-s67-v100-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s67-v100-edge.json",
+        "sha256": "1c1716319753b8b49a28717a838a6084954a39127a4f08149f2f29cc0f280b7e"
+      },
+      {
+        "fixture": "term4-s69-v39-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s69-v39-narrow.json",
+        "sha256": "609e6314a26a185d0242bdf51565f6ec1e2c4e8abb975db887650edca333ae58"
+      },
+      {
+        "fixture": "term4-s73-v386-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s73-v386-edge.json",
+        "sha256": "a782fe50ce711c1c971225c8b008034fd29a73160d8c58d5bb4b58540cba4e58"
+      },
+      {
+        "fixture": "term4-s98-v64-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term4-s98-v64-edge.json",
+        "sha256": "32c276b4b96f8517a01a846c0eabbfa8d516c4ffd09d9f983b228384265ad9e7"
+      },
+      {
+        "fixture": "term5-s15-v11-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term5-s15-v11-landslide.json",
+        "sha256": "cb41995b9a7fef1f197b33a13dcc17e4c593f4df8bc44164ce4cfa436509dd1d"
+      },
+      {
+        "fixture": "term5-s22-v144-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term5-s22-v144-unanimous.json",
+        "sha256": "295a1452f254df2c9d8e94e8a5de1c524181a266f761219f68783b7d7bead7d6"
+      },
+      {
+        "fixture": "term5-s27-v118-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term5-s27-v118-unanimous.json",
+        "sha256": "0ebd169db0c6b50bfcf902b181907ebebc41f35e89ffb0493651063c7e46394f"
+      },
+      {
+        "fixture": "term5-s31-v52-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term5-s31-v52-edge.json",
+        "sha256": "c626955eb0fb4aa30cd9415f54aa9c6e208c68da8e985d017762ca769025e356"
+      },
+      {
+        "fixture": "term5-s38-v81-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term5-s38-v81-narrow.json",
+        "sha256": "4000e077663ee5c97950ce4ba64ba6126daf29324ef0da87e75968a8068f7ec8"
+      },
+      {
+        "fixture": "term5-s41-v163-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term5-s41-v163-comfortable.json",
+        "sha256": "186e9e4cd20719451049f0a1a5d43ecfd1bec02fb37a50a64ae0dcf313087cf2"
+      },
+      {
+        "fixture": "term6-s51-v15-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term6-s51-v15-narrow.json",
+        "sha256": "3d1dbcfc3563a74838d815983318113b35ff18c4dcbb5ac1c5622c0a27126de7"
+      },
+      {
+        "fixture": "term6-s51-v2-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term6-s51-v2-landslide.json",
+        "sha256": "a38a12e440f8d70b6c76b8282ce5986770f5ede43bfb254d5eea72fc37f39589"
+      },
+      {
+        "fixture": "term6-s9-v13-election.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term6-s9-v13-election.json",
+        "sha256": "112911e75b1b605cf743995d8eb67f4775aec54f798e15b4b5442cf190d51a4f"
+      },
+      {
+        "fixture": "term7-s1-v21-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s1-v21-unanimous.json",
+        "sha256": "d4c923f4a8373b68fddbd6577d1e16ecc0893710eb6879c827015855900c6b84"
+      },
+      {
+        "fixture": "term7-s17-v6-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s17-v6-narrow.json",
+        "sha256": "a6a7d2d7d0ba7b2bb36f678e2c6660e934d8ee78aca43f6320ded8d1d520a8a0"
+      },
+      {
+        "fixture": "term7-s35-v15-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s35-v15-narrow.json",
+        "sha256": "46b441cac67517c80c98d3de9b997f09b6f87d0ea3de7b129292570685712e9e"
+      },
+      {
+        "fixture": "term7-s35-v3-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s35-v3-landslide.json",
+        "sha256": "a1030c798b374bf64c1ce4d06460322ef5a639560f9a042ad481695740999708"
+      },
+      {
+        "fixture": "term7-s53-v77-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s53-v77-landslide.json",
+        "sha256": "9ff7fbd02ad4c0fddff3a86fbbf9c1b0c79e9072da079138fbba1ac0abf7bbef"
+      },
+      {
+        "fixture": "term7-s69-v51-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s69-v51-comfortable.json",
+        "sha256": "74af8ea38ac4897a4c1fd1687a42349a63850fb5076b05f89644ab9a96f19a41"
+      },
+      {
+        "fixture": "term7-s79-v4-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s79-v4-comfortable.json",
+        "sha256": "51470be0bb2206220aadd7b18f262fd4a6b49496d6dd4c2ad5b6149e0f03d42d"
+      },
+      {
+        "fixture": "term7-s81-v1-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term7-s81-v1-unanimous.json",
+        "sha256": "5862d5fb003d11c920b750e11751c8a597b28bbbef42c2dde5f2169c0852248d"
+      },
+      {
+        "fixture": "term8-s14-v52-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term8-s14-v52-comfortable.json",
+        "sha256": "015d4ede9786af6671672bc04f40c993308ab11f63787f86092a1dd2c0d7bc14"
+      },
+      {
+        "fixture": "term8-s25-v13-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term8-s25-v13-landslide.json",
+        "sha256": "c64d0e5265dfb48b67df6b8c3f4300b35a52fee6b887fff5a5cf62459dab0576"
+      },
+      {
+        "fixture": "term8-s59-v41-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term8-s59-v41-landslide.json",
+        "sha256": "5c13f690b14d91b45029cd35eb98d35482f452834f48d9e300ed999cdb7b7a6f"
+      },
+      {
+        "fixture": "term8-s7-v42-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term8-s7-v42-comfortable.json",
+        "sha256": "19c81cfa1b8c4cce3abefd7b58387beda41e8e6b6e1863f8cc4d1b77f58b3f80"
+      },
+      {
+        "fixture": "term9-s1-v17-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term9-s1-v17-landslide.json",
+        "sha256": "0cb6af0cad55743fd37baa3e2ae6c7033b98eca301d6a5785b4fd5db1a04f99c"
+      },
+      {
+        "fixture": "term9-s21-v117-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term9-s21-v117-narrow.json",
+        "sha256": "6d1047c31bc1be1dee6a68d18bec44051a1c40b758a9c7af1a5afc16781f1272"
+      },
+      {
+        "fixture": "term9-s48-v33-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term9-s48-v33-narrow.json",
+        "sha256": "e44597a2f7c0446dbbf778567ebbb36609ca5ad9c3f1f10b0f7d1bcc29aa3078"
+      },
+      {
+        "fixture": "term9-s9-v39-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term9-s9-v39-edge.json",
+        "sha256": "a6f231b3169fa53dc373a16229ad1a9d9e1e06ef1752cb611252ff8395813d64"
+      },
+      {
+        "fixture": "term9-s9-v40-edge.json",
+        "path": "../ops/out/sejmbench-eval/submission-qwen/term9-s9-v40-edge.json",
+        "sha256": "9cd5ff8a8614ce53d6169f5970dc893b4297edd781e83fac007d8ee513254321"
+      }
+    ],
+    "kind": "model"
+  },
+  "token_usage": {
+    "input_tokens": 286918,
+    "output_tokens": 17090
+  }
+}

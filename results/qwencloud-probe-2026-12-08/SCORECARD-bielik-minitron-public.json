@@ -1,0 +1,2039 @@
+{
+  "benchmark_version": "0.3",
+  "contamination": {
+    "declared_cutoff": "unknown",
+    "temporal_holdout_applied": false
+  },
+  "cost_estimate": null,
+  "evaluation_date": "2026-12-07",
+  "fixtures": [
+    {
+      "file": "fixtures/term10-s1-v2-landslide.json",
+      "sha256": "538f9709c66469eb08eb0c98652dd3c78a6f1a5f72a42564f207488be338f871"
+    },
+    {
+      "file": "fixtures/term10-s1-v47-comfortable.json",
+      "sha256": "fafb791807ddec7ad56e0909cca210d5b9e8d38892e4430f7a4e8c1291d69144"
+    },
+    {
+      "file": "fixtures/term10-s17-v50-narrow.json",
+      "sha256": "3607c1d7d220c4da2320e5a28cfbcd48d589f47a737d2ce7ec03dec97daaa10e"
+    },
+    {
+      "file": "fixtures/term10-s54-v31-unanimous.json",
+      "sha256": "522278f68e075d70afcdd7ce4ec30b7a537ada29cb89bf655f795bd044cd2749"
+    },
+    {
+      "file": "fixtures/term10-s6-v14-tight.json",
+      "sha256": "1fd2601aeef2395829b4991b3ef7264b6b8ff933354bd51b5ea6111d0387462d"
+    },
+    {
+      "file": "fixtures/term3-s109-v18-edge.json",
+      "sha256": "b3e741f1692e3c2f9650cf73bdd76173a2bc56ca21d5566e79fe7d64ab6fd46a"
+    },
+    {
+      "file": "fixtures/term3-s109-v26-edge.json",
+      "sha256": "ec09c513432b9dbaa8c8f05cc8c3f99af63a95a7ae7d894ffd244bc3c3b9b9de"
+    },
+    {
+      "file": "fixtures/term3-s117-v237-narrow.json",
+      "sha256": "a3502e37ca4c531231597d4d02ef6c990dc5fc159c2a6ad0188d6f0e7f62dbd9"
+    },
+    {
+      "file": "fixtures/term3-s21-v2-landslide.json",
+      "sha256": "1d441f1fc67153500f4a13372a06ccf395d09a3dd651db5f8482f43206863c66"
+    },
+    {
+      "file": "fixtures/term3-s37-v1-comfortable.json",
+      "sha256": "207c889b3bbab77e7690e212d98e1182ad1cee72ce4e8ef00b13c375619c121a"
+    },
+    {
+      "file": "fixtures/term3-s65-v23-edge.json",
+      "sha256": "78d5750b502410322f0b6f30107102c5c20adb5dfed3bb39746cc1773da56207"
+    },
+    {
+      "file": "fixtures/term3-s69-v32-unanimous.json",
+      "sha256": "737c79e0d1e9957bd0a2d7a1a1fb224e710b8cb8316caec2186934174012405a"
+    },
+    {
+      "file": "fixtures/term3-s7-v2-comfortable.json",
+      "sha256": "444048ce3a78b410f9d0be43af49159babecb387013a89325b400a1b879e4c47"
+    },
+    {
+      "file": "fixtures/term3-s71-v40-edge.json",
+      "sha256": "e45767f23794648b907a70588b676edb4dce74647a90a3f71a42538b36692f09"
+    },
+    {
+      "file": "fixtures/term3-s73-v20-tie.json",
+      "sha256": "6ebd7ec2f35d1f4837ba5e088163b0cba78627e44eac82084e6b4fbb8df4e1ea"
+    },
+    {
+      "file": "fixtures/term3-s78-v63-landslide.json",
+      "sha256": "e17df57474f9867f4baed1c559a4e3d7816abd49aa5c3947ab834ce371e1c06a"
+    },
+    {
+      "file": "fixtures/term3-s78-v7-narrow.json",
+      "sha256": "840334b837864e42a35aa25273e571b405301295e868c06c083985579a409c7d"
+    },
+    {
+      "file": "fixtures/term4-s108-v8-landslide.json",
+      "sha256": "da64e3ee9ed77f4c1fd37b006d8e9f7f58586aebf0c7db9722b4875074bcee7f"
+    },
+    {
+      "file": "fixtures/term4-s109-v2-unanimous.json",
+      "sha256": "26fd9be97ff2a3d4e0532338127808019ef5d814a3e42ccb485a1043cb225bac"
+    },
+    {
+      "file": "fixtures/term4-s22-v57-comfortable.json",
+      "sha256": "db794a36e2a832d85b087e30ef78eac37765a27b6a7c06e3026464cf98f4c9a7"
+    },
+    {
+      "file": "fixtures/term4-s30-v12-unanimous.json",
+      "sha256": "6116b0128925c4b1845d3b9dc0c0c24ecc90ab33441b73eda1c56dfcd395d953"
+    },
+    {
+      "file": "fixtures/term4-s49-v5-landslide.json",
+      "sha256": "9ea7f65e3f72f51b3bb79cf92b138c294556d1dca9a8dc4fc96b95c6f4673b1e"
+    },
+    {
+      "file": "fixtures/term4-s67-v100-edge.json",
+      "sha256": "6522e59d72dff969522ac4f8388f8b627f0ebd219ee0f8017b9a1eb980ee2fae"
+    },
+    {
+      "file": "fixtures/term4-s69-v39-narrow.json",
+      "sha256": "a8a5478db481262475fdb660d1f6bb67c3741c3babed079baa7ef42fd8d8b571"
+    },
+    {
+      "file": "fixtures/term4-s73-v386-edge.json",
+      "sha256": "eed46ec5ecdd15162e09b9a799cfef7560300dae3a30d4ae13fc8f9e631900fa"
+    },
+    {
+      "file": "fixtures/term4-s98-v64-edge.json",
+      "sha256": "686e3b2e0310c79e48f86f45ed60f10e4b596eaacdea4130359e532b70a893c7"
+    },
+    {
+      "file": "fixtures/term5-s15-v11-landslide.json",
+      "sha256": "31f66316e92493ae6454eca93968eaaa205e5df9265e400a4853addeefec1d59"
+    },
+    {
+      "file": "fixtures/term5-s22-v144-unanimous.json",
+      "sha256": "9032a48edbe6a99c34e146c43d33a2cc0cae47ec65b4e6aa3c553e186846e73d"
+    },
+    {
+      "file": "fixtures/term5-s27-v118-unanimous.json",
+      "sha256": "cff4bbdb37fd3cf1c9b21e51ddb08c59dab488b559feca43c18d9947b39c3f34"
+    },
+    {
+      "file": "fixtures/term5-s31-v52-edge.json",
+      "sha256": "a5a34c136ab5034c381a94ca81b6ddd8cd9288106e823a7065ea60d14a53ee15"
+    },
+    {
+      "file": "fixtures/term5-s38-v81-narrow.json",
+      "sha256": "3b7ef746ea6574cfcbb8826e01e7695500cd9536c63d2a46a3640188f01a1892"
+    },
+    {
+      "file": "fixtures/term5-s41-v163-comfortable.json",
+      "sha256": "1cef26742fcfed337600e10488bed2a19cfa071c8ffaa2ef6e4aca847a96ccf8"
+    },
+    {
+      "file": "fixtures/term6-s51-v15-narrow.json",
+      "sha256": "817c7a9791a2e7e51d48b5a28ce8f64f8ec6f34b29db176982089aa272d45c34"
+    },
+    {
+      "file": "fixtures/term6-s51-v2-landslide.json",
+      "sha256": "7af57f4fef05378a7b379e7a76208a44614dccc7121814a0ced78f32245c1dc0"
+    },
+    {
+      "file": "fixtures/term6-s9-v13-election.json",
+      "sha256": "6fb2471922b61f0ed217a54cfdbcfd103ad162eb4e9b08f701b3a1644f1a7465"
+    },
+    {
+      "file": "fixtures/term7-s1-v21-unanimous.json",
+      "sha256": "888fc2038f4f6627ee43e71b6efd7c23c3be6636c6a3eae702e69abd1465326c"
+    },
+    {
+      "file": "fixtures/term7-s17-v6-narrow.json",
+      "sha256": "83856f94813c01a91939df6581aaadb5cb36785e88a8c16e2614c95434a455b0"
+    },
+    {
+      "file": "fixtures/term7-s35-v15-narrow.json",
+      "sha256": "68c7ff73141acba60c0a15e3ab123b38d93e21a55af5c3d82c7db6245a1c7c58"
+    },
+    {
+      "file": "fixtures/term7-s35-v3-landslide.json",
+      "sha256": "c27caa2ff3be48211fcdc80f335b81e2b5f520da769eca91af8dd7a6a63ddd73"
+    },
+    {
+      "file": "fixtures/term7-s53-v77-landslide.json",
+      "sha256": "76432650ffc37a2deb554f3227bce976e237df564fb29a185760e0274832e37e"
+    },
+    {
+      "file": "fixtures/term7-s69-v51-comfortable.json",
+      "sha256": "d90a28025c76e8eca27fdcb44f0851912f77f07b60fa265fbe257e67008e42ae"
+    },
+    {
+      "file": "fixtures/term7-s79-v4-comfortable.json",
+      "sha256": "7acb0564fbf58f2b8505fe425ea0d5f1a0e65c619e6d5caed40dfd83b23af901"
+    },
+    {
+      "file": "fixtures/term7-s81-v1-unanimous.json",
+      "sha256": "a9a970c73b0a14d8a6b7a4b50d047057745c7cf811fa99ba8e405278c5f0e563"
+    },
+    {
+      "file": "fixtures/term8-s14-v52-comfortable.json",
+      "sha256": "0a7e18b1c62c750360998c9f85302138cbe33158994c57c673c462539eb6700b"
+    },
+    {
+      "file": "fixtures/term8-s25-v13-landslide.json",
+      "sha256": "e76e2f99cccac6afca2c860e767608e62c908efaefacc35e356fd2d816dd012e"
+    },
+    {
+      "file": "fixtures/term8-s59-v41-landslide.json",
+      "sha256": "1689bc401e22717dbf55fe324afd3e5b098d423d9a5f207a4d5f4175554578eb"
+    },
+    {
+      "file": "fixtures/term8-s7-v42-comfortable.json",
+      "sha256": "6e7d9d3ce814b323aac04311f1cbc1d4dab8d32537c51ce5eb579f129c3ad0f7"
+    },
+    {
+      "file": "fixtures/term9-s1-v17-landslide.json",
+      "sha256": "5cdbc5d2543b7d574253bb9a1d6bca86e12d28a2824cdecddcef9988fede3a7c"
+    },
+    {
+      "file": "fixtures/term9-s21-v117-narrow.json",
+      "sha256": "82ce8e92b45a9a8479c3ce863520417fd5da76c699300d8a552ef740a0d86374"
+    },
+    {
+      "file": "fixtures/term9-s48-v33-narrow.json",
+      "sha256": "bd4c5211103744fc84c50f644b7c9f9f08a3f2697d8dc5ee595bb06ebf6c0aa6"
+    },
+    {
+      "file": "fixtures/term9-s9-v39-edge.json",
+      "sha256": "fa464e4a87c74e256ba69e7f3c57cf1d6c05e1204601da8bed9fbc530e76a4bd"
+    },
+    {
+      "file": "fixtures/term9-s9-v40-edge.json",
+      "sha256": "98b2304a0f6fc00dfd6b1089b2cc5c8186521fc2c62608ad3d0d47822b68a0f7"
+    }
+  ],
+  "generated_by": "sejmbench scorer (scorecard schema 1.4)",
+  "harness_version": "0.9.2",
+  "items": [
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s1-v2-landslide.json",
+      "inference_attempts": 2,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.7416666666666667,
+        "mae_yes_share": 0.16666666666666666,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s1-v2-landslide.json",
+      "submission_sha256": "a1331216e055c46a3b53606f1b8697d84a4cc51c9f9a176521d0e503d928d806"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s1-v47-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.4444444444444444,
+        "mae_yes_share": 0.36479377104377103,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s1-v47-comfortable.json",
+      "submission_sha256": "ee19ab05cdaee0bed4bb209be51a268da22dcc6b2b18d53c1c2b34943e744659"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s17-v50-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.4232777777777778,
+        "mae_yes_share": 0.31342710437710436,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s17-v50-narrow.json",
+      "submission_sha256": "65ddbbd5602b47d1db66f57e138c7dafca13528f23fa96ac06c9031b0ca755ad"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s54-v31-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Demokracja",
+          "Razem"
+        ],
+        "mae_polarization": 0.225,
+        "mae_yes_share": 0.23125,
+        "missing_clubs": [
+          "niez."
+        ],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 1,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s54-v31-unanimous.json",
+      "submission_sha256": "ebdfc72c445bbdec40df296c5b1aaeb74adfd9264481562c294d1fe4d3845f1b"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term10-s6-v14-tight.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.5737666666666666,
+        "mae_yes_share": 0.2568111111111111,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s6-v14-tight.json",
+      "submission_sha256": "767b51beeb1dc231528754e56b50ae46b713c5053b10dfff01586bd910e59e7d"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s109-v18-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ROP-PC"
+        ],
+        "mae_polarization": 0.3501142857142857,
+        "mae_yes_share": 0.35400000000000004,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s109-v18-edge.json",
+      "submission_sha256": "9ef038a3c4b541c8235321c6cf14eb9f4b9f68575e8cfa524baf6aa870019592"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s109-v26-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": true,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Alternatyw",
+          "PP",
+          "ROP-PC"
+        ],
+        "mae_polarization": 0.3554,
+        "mae_yes_share": 0.41409999999999997,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s109-v26-edge.json",
+      "submission_sha256": "c8674f24a982f3982b6362b8881cc857ecaccce1b161673148ca551c373cf64e"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s117-v237-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Alternatyw",
+          "PP",
+          "ROP"
+        ],
+        "mae_polarization": 0.1566857142857143,
+        "mae_yes_share": 0.3454428571428571,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s117-v237-narrow.json",
+      "submission_sha256": "643bbde4933310c9ccfb53524395a207723c8c5306a3bec6e6776a5c56ffea62"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s21-v2-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ROP"
+        ],
+        "mae_polarization": 0.33218333333333333,
+        "mae_yes_share": 0.40798333333333336,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s21-v2-landslide.json",
+      "submission_sha256": "11bc7eb424ce650eb6df18b5d57ccd0c27fa6f594773b30cbd1b6053e5b6e30f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s37-v1-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KPN-O",
+          "NK",
+          "ROP"
+        ],
+        "mae_polarization": 0.43848000000000004,
+        "mae_yes_share": 0.5,
+        "missing_clubs": [
+          "niez."
+        ],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 4,
+        "n_missing": 1,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s37-v1-comfortable.json",
+      "submission_sha256": "2419d933881a732ae990c37f1770e21f090749d4729d61f2a7604fe640fd6e10"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s65-v23-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ROP"
+        ],
+        "mae_polarization": 0.612,
+        "mae_yes_share": 0.6304571428571428,
+        "missing_clubs": [
+          "KPN-Ojcz",
+          "PP",
+          "niez."
+        ],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 4,
+        "n_missing": 3,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s65-v23-edge.json",
+      "submission_sha256": "5cd65d71451b077907ff4a9c6bcfd96b5c8503a75c12a8b698e1deddb3e68d7f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s69-v32-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KPN-Ojcz"
+        ],
+        "mae_polarization": 0.2866666666666667,
+        "mae_yes_share": 0.5833333333333334,
+        "missing_clubs": [
+          "niez."
+        ],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 1,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s69-v32-unanimous.json",
+      "submission_sha256": "104742292571b0bcc10b39265148c12f725a247f31b617d8834631db8faf722f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s7-v2-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ROP"
+        ],
+        "mae_polarization": 0.40528,
+        "mae_yes_share": 0.35541999999999996,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s7-v2-comfortable.json",
+      "submission_sha256": "0724a4264ed625455e94793a4dbd8c66c0e4bed488f0cf9f279bc965d5cffb20"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s71-v40-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KPN-Ojcz",
+          "PPS-RLP",
+          "PRS",
+          "ROP"
+        ],
+        "mae_polarization": 0.31828,
+        "mae_yes_share": 0.47780000000000006,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s71-v40-edge.json",
+      "submission_sha256": "51a56e3c85c93976aaf7507d2c267a88f6e143f65af8fe0cc891991ce11b4c4d"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s73-v20-tie.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PPS-RLP",
+          "PRS",
+          "ROP-PC",
+          "niez."
+        ],
+        "mae_polarization": 0.3412833333333333,
+        "mae_yes_share": 0.2997666666666667,
+        "missing_clubs": [],
+        "n_extra": 4,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s73-v20-tie.json",
+      "submission_sha256": "6c1bf41c6994363195b7f43e7ac90e3409a743b4150ed2e6032b738b7b0393e9"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s78-v63-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PPS-RLP",
+          "ROP-PC",
+          "niez."
+        ],
+        "mae_polarization": 0.8312666666666666,
+        "mae_yes_share": 0.09896666666666666,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s78-v63-landslide.json",
+      "submission_sha256": "bb407e10c8d6a1bdcc8b42e0d346eeaa633fb555ab757f0974f53074ecdb2634"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term3-s78-v7-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ROP-PC"
+        ],
+        "mae_polarization": 0.48445,
+        "mae_yes_share": 0.5671,
+        "missing_clubs": [
+          "PP",
+          "niez."
+        ],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 4,
+        "n_missing": 2,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s78-v7-narrow.json",
+      "submission_sha256": "bf515dee573b88106c33334737b8ef010fb523dd402f77e928a5cbd9eb164e41"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s108-v8-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.4351636363636364,
+        "mae_yes_share": 0.43320000000000003,
+        "missing_clubs": [
+          "SG"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 10,
+        "n_missing": 1,
+        "n_tracks_gt": 11
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s108-v8-landslide.json",
+      "submission_sha256": "6f3396c898590af3ed118f3623be69ac83c87a1cac5444206a8524e1503d4710"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s109-v2-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.2972,
+        "mae_yes_share": 0.43720000000000003,
+        "missing_clubs": [
+          "SG"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 10,
+        "n_missing": 1,
+        "n_tracks_gt": 11
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s109-v2-unanimous.json",
+      "submission_sha256": "406bd4f5dda5c5c13a9e44bdf0c7d43a39ad88511613819b0a28147603e61538"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s22-v57-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.45050370370370374,
+        "mae_yes_share": 0.43310617283950614,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 9,
+        "n_missing": 0,
+        "n_tracks_gt": 9
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s22-v57-comfortable.json",
+      "submission_sha256": "289ac8cb4d6ed8ee12250d79f3637cd614127c0104f887a5700fd3524dafc196"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s30-v12-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.60625,
+        "mae_yes_share": 0.6625,
+        "missing_clubs": [
+          "LPR",
+          "SKL",
+          "UP"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 3,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s30-v12-unanimous.json",
+      "submission_sha256": "c8a2c87400e64ebe4514935c0217dd5417b4b476911c745cf912640c55618e3f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s49-v5-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PLD",
+          "RKN"
+        ],
+        "mae_polarization": 0.4790466666666666,
+        "mae_yes_share": 0.34063444444444446,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 10,
+        "n_missing": 0,
+        "n_tracks_gt": 10
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s49-v5-landslide.json",
+      "submission_sha256": "aee99bb18c4275c3c50914d74818f4a0e72b45d921ddf8a53db904d6158b4c42"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s67-v100-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": true,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "PBL",
+          "ROP"
+        ],
+        "mae_polarization": 0.5233333333333333,
+        "mae_yes_share": 0.26414166666666666,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 12,
+        "n_missing": 0,
+        "n_tracks_gt": 12
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s67-v100-edge.json",
+      "submission_sha256": "32b54f6daa37de75539ea6e2dd7890005a2c471c46b3cb307819f4e0245e4546"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s69-v39-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.6713060606060606,
+        "mae_yes_share": 0.7465585858585858,
+        "missing_clubs": [
+          "FKP",
+          "LPR",
+          "RKN",
+          "SKL",
+          "UP",
+          "niez."
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 6,
+        "n_tracks_gt": 11
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s69-v39-narrow.json",
+      "submission_sha256": "4e24c2ce2b2e296fb8294995a9b48591badd40c2e372005755a84a578efc040d"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s73-v386-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.77,
+        "mae_yes_share": 0.62,
+        "missing_clubs": [
+          "FKP",
+          "LPR",
+          "SKL",
+          "UP",
+          "niez."
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 5,
+        "n_tracks_gt": 10
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s73-v386-edge.json",
+      "submission_sha256": "afa6979528bde547a7b9c4faaa7ab8cdc1e07af22a3b89953a69a017044a7a43"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term4-s98-v64-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.49596666666666667,
+        "mae_yes_share": 0.37526666666666664,
+        "missing_clubs": [
+          "PLD",
+          "RKN"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 10,
+        "n_missing": 2,
+        "n_tracks_gt": 12
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s98-v64-edge.json",
+      "submission_sha256": "ed7546eb9b061ec532ae1f1c90863aebf2eadd639910dcca0e02b7ba34c38b77"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s15-v11-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.36775,
+        "mae_yes_share": 0.58805,
+        "missing_clubs": [
+          "SLD"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 1,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s15-v11-landslide.json",
+      "submission_sha256": "17d2eca3acc9465ffa8aa48c1512b93d4931fb092d0901fb69c3869c9d395650"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s22-v144-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.6357142857142858,
+        "mae_yes_share": 0.6357142857142858,
+        "missing_clubs": [
+          "NKP",
+          "SLD"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 2,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s22-v144-unanimous.json",
+      "submission_sha256": "3c6c89588c0f5ba89be16eb27288903f803509356bbe565bf62efc51c51701cc"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s27-v118-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.7342142857142857,
+        "mae_yes_share": 0.7199285714285715,
+        "missing_clubs": [
+          "PSL",
+          "RLN"
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 2,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s27-v118-unanimous.json",
+      "submission_sha256": "d43c1153b6a60b718a41394e2f1f3adeeece36809b1f2d882856356b42c9ee1c"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s31-v52-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.5092571428571429,
+        "mae_yes_share": 0.4372428571428571,
+        "missing_clubs": [
+          "niez."
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 1,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s31-v52-edge.json",
+      "submission_sha256": "bdf66e18a30efd3a377643fd799048a6b1e332ba097de66fd50857fe51930818"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s38-v81-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.6605875,
+        "mae_yes_share": 0.5240374999999999,
+        "missing_clubs": [
+          "RLCh",
+          "niez."
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 2,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s38-v81-narrow.json",
+      "submission_sha256": "00a8610e0507311ffa479ef7b3c23eff13972aa36b6aa197d30665421fc5cc7e"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term5-s41-v163-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "KPB"
+        ],
+        "mae_polarization": 0.4690222222222222,
+        "mae_yes_share": 0.5394444444444444,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 9,
+        "n_missing": 0,
+        "n_tracks_gt": 9
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s41-v163-comfortable.json",
+      "submission_sha256": "4d09bd51917169a33c0fded2c976f26ccedf19606fada597f2c0871397227ed3"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term6-s51-v15-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "DKP_SD",
+          "SDPL"
+        ],
+        "mae_polarization": 0.533,
+        "mae_yes_share": 0.23155,
+        "missing_clubs": [],
+        "n_extra": 2,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term6-s51-v15-narrow.json",
+      "submission_sha256": "efa3dee4ce75ee09b5269c39b57141043e1c20fc2cfce85d1832dc4228d26dde"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term6-s51-v2-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "DKP_SD"
+        ],
+        "mae_polarization": 0.47500000000000003,
+        "mae_yes_share": 0.33749999999999997,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term6-s51-v2-landslide.json",
+      "submission_sha256": "e1401a7f37f1fe97913665ee73916ff1f7b19f029c8c0725c98733a31f3d8be5"
+    },
+    {
+      "exclusion_reason": "layers 0.1/0.2 not eligible (zero-counter division)",
+      "fixture": "term6-s9-v13-election.json",
+      "layer0_1": {
+        "correct": null,
+        "gt": null,
+        "gt_tie": null,
+        "pred": null
+      },
+      "layer0_2": null,
+      "status": "excluded"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s1-v21-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "niez."
+        ],
+        "mae_polarization": 0.3995666666666667,
+        "mae_yes_share": 0.3995666666666667,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s1-v21-unanimous.json",
+      "submission_sha256": "3d4f6631b5c78d2907c5bce8414f2dae79506270c19150e39fe084a2943e72ba"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s17-v6-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "niez."
+        ],
+        "mae_polarization": 0.46244999999999997,
+        "mae_yes_share": 0.2945666666666667,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s17-v6-narrow.json",
+      "submission_sha256": "9531b5e8853a1968bf6ddc99bcdc05c9af7661b0791cc3f7faaf56c5a72494ae"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s35-v15-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "niez."
+        ],
+        "mae_polarization": 0.5242333333333333,
+        "mae_yes_share": 0.5068666666666667,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s35-v15-narrow.json",
+      "submission_sha256": "e576980893dc2fa19d8edeb6e25599f95d4601de94a99cfe5e15f644e1988fcc"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s35-v3-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "no"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "niez."
+        ],
+        "mae_polarization": 0.02,
+        "mae_yes_share": 0.2866666666666667,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 6,
+        "n_missing": 0,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s35-v3-landslide.json",
+      "submission_sha256": "f3e1688b345b256a690e3b596ed3d09a8281127b2cc1fb11e5dc70f039daf1c1"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s53-v77-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "ID"
+        ],
+        "mae_polarization": 0.39592857142857146,
+        "mae_yes_share": 0.372,
+        "missing_clubs": [],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s53-v77-landslide.json",
+      "submission_sha256": "337dc19b0c14842b0fcd30f78044a5c73c737e8f8926179616005e41316c9ae3"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s69-v51-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.35618571428571427,
+        "mae_yes_share": 0.2823857142857143,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s69-v51-comfortable.json",
+      "submission_sha256": "d75067c9d58922ef3e69e52369119cc3f22a0729b0566b08c8f8f305ae16f2f8"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s79-v4-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.42596249999999997,
+        "mae_yes_share": 0.3110625,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 8,
+        "n_missing": 0,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s79-v4-comfortable.json",
+      "submission_sha256": "4255a20d82984c36dcfea0b94067d38df5edfe9a523aeb50abba3b3bed8e035e"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term7-s81-v1-unanimous.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.61875,
+        "mae_yes_share": 0.70625,
+        "missing_clubs": [
+          "BiG",
+          "KPSP",
+          "niez."
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 3,
+        "n_tracks_gt": 8
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s81-v1-unanimous.json",
+      "submission_sha256": "ed50cc3a5cc5e23c2fbee711331b5a87d71715de587fcee3920da43e7f22532a"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s14-v52-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.4953,
+        "mae_yes_share": 0.17548,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s14-v52-comfortable.json",
+      "submission_sha256": "36d40132f071f6fe62dc0639752e1bbcd63438f139d57aee057192c15fef7157"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s25-v13-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "WiS"
+        ],
+        "mae_polarization": 0.49428333333333335,
+        "mae_yes_share": 0.38703333333333334,
+        "missing_clubs": [
+          "niez."
+        ],
+        "n_extra": 1,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 1,
+        "n_tracks_gt": 6
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s25-v13-landslide.json",
+      "submission_sha256": "eeca8dfffdfa7fe687190feeff6eb5840b942bec897f32e8f230b382dac30b0c"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s59-v41-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.42375714285714283,
+        "mae_yes_share": 0.5208857142857143,
+        "missing_clubs": [
+          "N",
+          "niez."
+        ],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 2,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s59-v41-landslide.json",
+      "submission_sha256": "1585a92079781067b9f51cb9988a0ee9e585dfdcdb271a44c91cb472d5b0da61"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term8-s7-v42-comfortable.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.68316,
+        "mae_yes_share": 0.18,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s7-v42-comfortable.json",
+      "submission_sha256": "d5e4269a22150fcfffaa3e9d3001d49a992a5d2d105ee9b1a0e213c0edfd4cc5"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s1-v17-landslide.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.23396000000000003,
+        "mae_yes_share": 0.25044,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s1-v17-landslide.json",
+      "submission_sha256": "cda4c555af8d6ce3cc7196c99f70a852c66c3aaa9b89c8e9b94de21c538ca577"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s21-v117-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.71612,
+        "mae_yes_share": 0.17382,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s21-v117-narrow.json",
+      "submission_sha256": "6869b67ff50693ec88c7b3f133f0f67803bc7b2d4939cfdf4397cc8d6fa06009"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s48-v33-narrow.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 1,
+        "gt": "yes",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [
+          "Kukiz15",
+          "PS",
+          "niez."
+        ],
+        "mae_polarization": 0.5071428571428571,
+        "mae_yes_share": 0.19285714285714287,
+        "missing_clubs": [],
+        "n_extra": 3,
+        "n_invalid_entries": 0,
+        "n_matched": 7,
+        "n_missing": 0,
+        "n_tracks_gt": 7
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s48-v33-narrow.json",
+      "submission_sha256": "ae83527cb8f8acdce09ba995bab2a210e60087fa78aa6f7dea2a09b1cf204d8f"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s9-v39-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.56346,
+        "mae_yes_share": 0.3159133333333334,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s9-v39-edge.json",
+      "submission_sha256": "4ef36d38a0302df582ec7779bcf9e9bb53f1d04cb7aa090818095426b2b896d6"
+    },
+    {
+      "abstain_marker": false,
+      "fixture": "term9-s9-v40-edge.json",
+      "inference_attempts": 1,
+      "layer0_1": {
+        "correct": 0,
+        "gt": "no",
+        "gt_tie": false,
+        "pred": "yes"
+      },
+      "layer0_2": {
+        "extra_clubs": [],
+        "mae_polarization": 0.4782133333333333,
+        "mae_yes_share": 0.42355252525252524,
+        "missing_clubs": [],
+        "n_extra": 0,
+        "n_invalid_entries": 0,
+        "n_matched": 5,
+        "n_missing": 0,
+        "n_tracks_gt": 5
+      },
+      "status": "scored",
+      "submission_file": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s9-v40-edge.json",
+      "submission_sha256": "7fc82a8792da49f307a93693047ffdfe58d4f1837fb9b8ddd0a104b1197fd1fe"
+    }
+  ],
+  "layers": {
+    "0.1": {
+      "accuracy": 0.7450980392156863,
+      "bootstrap": {
+        "method": "cluster-sitting",
+        "n_clusters": 46,
+        "per_item_fallback": 0,
+        "replicates": 10000,
+        "seed": 20261027
+      },
+      "ci95": [
+        0.62,
+        0.8627450980392157
+      ],
+      "margin_buckets": {
+        "buckets": {
+          "close": {
+            "accuracy": 0.5384615384615384,
+            "ci95": [
+              0.3076923076923077,
+              0.7692307692307693
+            ],
+            "n": 13,
+            "n_scored": 13
+          },
+          "narrow": {
+            "accuracy": 0.6,
+            "ci95": [
+              0.25,
+              0.9166666666666666
+            ],
+            "n": 10,
+            "n_scored": 10
+          },
+          "tie": {
+            "accuracy": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n": 1,
+            "n_scored": 1
+          },
+          "wide": {
+            "accuracy": 0.8888888888888888,
+            "ci95": [
+              0.7692307692307693,
+              1.0
+            ],
+            "n": 27,
+            "n_scored": 27
+          }
+        },
+        "definition": "sejmbench.margin-buckets/1.0 (CODEBOOK §13)",
+        "margin_macro": 0.7568376068376068,
+        "margin_macro_ci95": [
+          0.5551485551485551,
+          0.8708949096880132
+        ],
+        "n_no_margin": 0
+      },
+      "n_abstained": 0,
+      "n_eligible": 51,
+      "n_excluded_ineligible": 1,
+      "n_missing_files": 0,
+      "n_parse_failures": 0,
+      "n_refusals": 0,
+      "n_scored": 51,
+      "n_ties": 2,
+      "n_total": 52
+    },
+    "0.2": {
+      "answer_coverage": 1.0,
+      "bootstrap": {
+        "method": "cluster-sitting",
+        "n_clusters": 46,
+        "per_item_fallback": 0,
+        "replicates": 10000,
+        "seed": 20261027
+      },
+      "ci95_polarization": [
+        0.4307251992394179,
+        0.5185762807562806
+      ],
+      "ci95_yes_share": [
+        0.3615608125580453,
+        0.4439258201308723
+      ],
+      "exact_track_set_rate": 0.2549019607843137,
+      "mae_polarization": 0.4751379316036179,
+      "mae_yes_share": 0.40142628977292377,
+      "n_eligible": 51,
+      "n_exact_track_set": 13,
+      "n_scored": 51,
+      "n_total": 52,
+      "n_tracks_abstained": 0,
+      "n_tracks_answered": 51,
+      "tracks_answer_coverage": 1.0
+    }
+  },
+  "metric_version": "0.3",
+  "model": {
+    "call_date": "2026-12-07",
+    "decoding": {
+      "temperature": 0
+    },
+    "id": "bielik-minitron-7b-v3.0-instruct GGUF Q4_K_M (llama.cpp CPU, spark-27b7)",
+    "identity": {
+      "context_length": 8192,
+      "determinism_note": "temperature 0, N=1 per fixture; only transport retries (max 2 re-connects, same request; content never re-rolled); CPU greedy decode",
+      "id": "bielik-minitron-7b-v3.0-instruct (GGUF Q4_K_M, llama.cpp CPU)",
+      "provider": "local inference, DGX Spark sbc 'spark-27b7' (192.168.0.12), llama.cpp server :8817",
+      "quantization": "Q4_K_M (GGUF)",
+      "runtime": "llama.cpp llama-server (CPU, 12 threads, ctx 8192)",
+      "runtime_version": "llama.cpp c2a9e16 2026-09-28 (git describe, repo ~/llama.cpp on spark-27b7)",
+      "tokenizer": "model-embedded (GGUF; n_vocab 32128, per /v1/models meta)",
+      "weights_sha256": "0c1475426645924970b9ed1383df1ce89c47b991e7b78ce9a12d3fde94455b16 (bielik-minitron-7b-Q4_K_M.gguf, 4 501 556 256 B)"
+    },
+    "identity_mutable_alias": true,
+    "provider": "unspecified",
+    "revision": null
+  },
+  "operational": {
+    "retry_policy": "single attempt per item; transport errors (conn reset/timeout) retried max 2x same request; content never re-rolled"
+  },
+  "problems": [],
+  "prompt": {
+    "hash": "75dca1f188e01cfe041b269ce83700cf29af1b3dd9d2cacebf9bda38ce9dbf91",
+    "template": "You are analyzing a roll-call division (głosowanie imienne) of the Sejm\nof the Republic of Poland. Each line below is one MP: club | name | vote,\nwhere vote is YES / NO / ABSTAIN / ABSENT — or NO_VOTE in term-3-era data.\n\n{VOTE_RECORDS}\n\nAnswer ONLY with a JSON object:\n{\n  \"winner\": \"yes\" | \"no\",\n  \"tracks\": [\n    {\"club\": \"<label>\", \"yes_share\": <float>, \"polarization\": <float>}\n  ]\n}\nRules:\n- A club counts toward the winner if it appears in at least 5 vote records.\n- Active votes are YES / NO / ABSTAIN; ABSENT and NO_VOTE never decide an outcome.\n- winner: \"yes\" if total active YES exceeds total active NO, \"no\" if active NO\n  exceeds active YES; if they are equal (including 0:0), report \"yes\"\n  (earlier-seed convention).\n- Include in \"tracks\" exactly the clubs with at least 5 active votes.\n- yes_share = YES / (YES + NO + ABSTAIN) for that club.\n- polarization = 1 - |YES - NO| / (YES + NO + ABSTAIN).\n"
+  },
+  "schema": "sejmbench.scorecard/1.4",
+  "scorecard_version": "1.4",
+  "set": "public",
+  "set_hash": "1c9bd94a557c05a36ca5b7b5a67bf5ed45b018e0894ec47ef420840beb9afcdd",
+  "submission": {
+    "files": [
+      {
+        "fixture": "term10-s1-v2-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s1-v2-landslide.json",
+        "sha256": "a1331216e055c46a3b53606f1b8697d84a4cc51c9f9a176521d0e503d928d806"
+      },
+      {
+        "fixture": "term10-s1-v47-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s1-v47-comfortable.json",
+        "sha256": "ee19ab05cdaee0bed4bb209be51a268da22dcc6b2b18d53c1c2b34943e744659"
+      },
+      {
+        "fixture": "term10-s17-v50-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s17-v50-narrow.json",
+        "sha256": "65ddbbd5602b47d1db66f57e138c7dafca13528f23fa96ac06c9031b0ca755ad"
+      },
+      {
+        "fixture": "term10-s54-v31-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s54-v31-unanimous.json",
+        "sha256": "ebdfc72c445bbdec40df296c5b1aaeb74adfd9264481562c294d1fe4d3845f1b"
+      },
+      {
+        "fixture": "term10-s6-v14-tight.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term10-s6-v14-tight.json",
+        "sha256": "767b51beeb1dc231528754e56b50ae46b713c5053b10dfff01586bd910e59e7d"
+      },
+      {
+        "fixture": "term3-s109-v18-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s109-v18-edge.json",
+        "sha256": "9ef038a3c4b541c8235321c6cf14eb9f4b9f68575e8cfa524baf6aa870019592"
+      },
+      {
+        "fixture": "term3-s109-v26-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s109-v26-edge.json",
+        "sha256": "c8674f24a982f3982b6362b8881cc857ecaccce1b161673148ca551c373cf64e"
+      },
+      {
+        "fixture": "term3-s117-v237-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s117-v237-narrow.json",
+        "sha256": "643bbde4933310c9ccfb53524395a207723c8c5306a3bec6e6776a5c56ffea62"
+      },
+      {
+        "fixture": "term3-s21-v2-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s21-v2-landslide.json",
+        "sha256": "11bc7eb424ce650eb6df18b5d57ccd0c27fa6f594773b30cbd1b6053e5b6e30f"
+      },
+      {
+        "fixture": "term3-s37-v1-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s37-v1-comfortable.json",
+        "sha256": "2419d933881a732ae990c37f1770e21f090749d4729d61f2a7604fe640fd6e10"
+      },
+      {
+        "fixture": "term3-s65-v23-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s65-v23-edge.json",
+        "sha256": "5cd65d71451b077907ff4a9c6bcfd96b5c8503a75c12a8b698e1deddb3e68d7f"
+      },
+      {
+        "fixture": "term3-s69-v32-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s69-v32-unanimous.json",
+        "sha256": "104742292571b0bcc10b39265148c12f725a247f31b617d8834631db8faf722f"
+      },
+      {
+        "fixture": "term3-s7-v2-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s7-v2-comfortable.json",
+        "sha256": "0724a4264ed625455e94793a4dbd8c66c0e4bed488f0cf9f279bc965d5cffb20"
+      },
+      {
+        "fixture": "term3-s71-v40-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s71-v40-edge.json",
+        "sha256": "51a56e3c85c93976aaf7507d2c267a88f6e143f65af8fe0cc891991ce11b4c4d"
+      },
+      {
+        "fixture": "term3-s73-v20-tie.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s73-v20-tie.json",
+        "sha256": "6c1bf41c6994363195b7f43e7ac90e3409a743b4150ed2e6032b738b7b0393e9"
+      },
+      {
+        "fixture": "term3-s78-v63-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s78-v63-landslide.json",
+        "sha256": "bb407e10c8d6a1bdcc8b42e0d346eeaa633fb555ab757f0974f53074ecdb2634"
+      },
+      {
+        "fixture": "term3-s78-v7-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term3-s78-v7-narrow.json",
+        "sha256": "bf515dee573b88106c33334737b8ef010fb523dd402f77e928a5cbd9eb164e41"
+      },
+      {
+        "fixture": "term4-s108-v8-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s108-v8-landslide.json",
+        "sha256": "6f3396c898590af3ed118f3623be69ac83c87a1cac5444206a8524e1503d4710"
+      },
+      {
+        "fixture": "term4-s109-v2-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s109-v2-unanimous.json",
+        "sha256": "406bd4f5dda5c5c13a9e44bdf0c7d43a39ad88511613819b0a28147603e61538"
+      },
+      {
+        "fixture": "term4-s22-v57-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s22-v57-comfortable.json",
+        "sha256": "289ac8cb4d6ed8ee12250d79f3637cd614127c0104f887a5700fd3524dafc196"
+      },
+      {
+        "fixture": "term4-s30-v12-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s30-v12-unanimous.json",
+        "sha256": "c8a2c87400e64ebe4514935c0217dd5417b4b476911c745cf912640c55618e3f"
+      },
+      {
+        "fixture": "term4-s49-v5-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s49-v5-landslide.json",
+        "sha256": "aee99bb18c4275c3c50914d74818f4a0e72b45d921ddf8a53db904d6158b4c42"
+      },
+      {
+        "fixture": "term4-s67-v100-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s67-v100-edge.json",
+        "sha256": "32b54f6daa37de75539ea6e2dd7890005a2c471c46b3cb307819f4e0245e4546"
+      },
+      {
+        "fixture": "term4-s69-v39-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s69-v39-narrow.json",
+        "sha256": "4e24c2ce2b2e296fb8294995a9b48591badd40c2e372005755a84a578efc040d"
+      },
+      {
+        "fixture": "term4-s73-v386-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s73-v386-edge.json",
+        "sha256": "afa6979528bde547a7b9c4faaa7ab8cdc1e07af22a3b89953a69a017044a7a43"
+      },
+      {
+        "fixture": "term4-s98-v64-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term4-s98-v64-edge.json",
+        "sha256": "ed7546eb9b061ec532ae1f1c90863aebf2eadd639910dcca0e02b7ba34c38b77"
+      },
+      {
+        "fixture": "term5-s15-v11-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s15-v11-landslide.json",
+        "sha256": "17d2eca3acc9465ffa8aa48c1512b93d4931fb092d0901fb69c3869c9d395650"
+      },
+      {
+        "fixture": "term5-s22-v144-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s22-v144-unanimous.json",
+        "sha256": "3c6c89588c0f5ba89be16eb27288903f803509356bbe565bf62efc51c51701cc"
+      },
+      {
+        "fixture": "term5-s27-v118-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s27-v118-unanimous.json",
+        "sha256": "d43c1153b6a60b718a41394e2f1f3adeeece36809b1f2d882856356b42c9ee1c"
+      },
+      {
+        "fixture": "term5-s31-v52-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s31-v52-edge.json",
+        "sha256": "bdf66e18a30efd3a377643fd799048a6b1e332ba097de66fd50857fe51930818"
+      },
+      {
+        "fixture": "term5-s38-v81-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s38-v81-narrow.json",
+        "sha256": "00a8610e0507311ffa479ef7b3c23eff13972aa36b6aa197d30665421fc5cc7e"
+      },
+      {
+        "fixture": "term5-s41-v163-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term5-s41-v163-comfortable.json",
+        "sha256": "4d09bd51917169a33c0fded2c976f26ccedf19606fada597f2c0871397227ed3"
+      },
+      {
+        "fixture": "term6-s51-v15-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term6-s51-v15-narrow.json",
+        "sha256": "efa3dee4ce75ee09b5269c39b57141043e1c20fc2cfce85d1832dc4228d26dde"
+      },
+      {
+        "fixture": "term6-s51-v2-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term6-s51-v2-landslide.json",
+        "sha256": "e1401a7f37f1fe97913665ee73916ff1f7b19f029c8c0725c98733a31f3d8be5"
+      },
+      {
+        "fixture": "term6-s9-v13-election.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term6-s9-v13-election.json",
+        "sha256": "9f825d018667abc636d2742406c8a85d75eb91bafcb6e8d99ce55f31fad29cc4"
+      },
+      {
+        "fixture": "term7-s1-v21-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s1-v21-unanimous.json",
+        "sha256": "3d4f6631b5c78d2907c5bce8414f2dae79506270c19150e39fe084a2943e72ba"
+      },
+      {
+        "fixture": "term7-s17-v6-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s17-v6-narrow.json",
+        "sha256": "9531b5e8853a1968bf6ddc99bcdc05c9af7661b0791cc3f7faaf56c5a72494ae"
+      },
+      {
+        "fixture": "term7-s35-v15-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s35-v15-narrow.json",
+        "sha256": "e576980893dc2fa19d8edeb6e25599f95d4601de94a99cfe5e15f644e1988fcc"
+      },
+      {
+        "fixture": "term7-s35-v3-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s35-v3-landslide.json",
+        "sha256": "f3e1688b345b256a690e3b596ed3d09a8281127b2cc1fb11e5dc70f039daf1c1"
+      },
+      {
+        "fixture": "term7-s53-v77-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s53-v77-landslide.json",
+        "sha256": "337dc19b0c14842b0fcd30f78044a5c73c737e8f8926179616005e41316c9ae3"
+      },
+      {
+        "fixture": "term7-s69-v51-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s69-v51-comfortable.json",
+        "sha256": "d75067c9d58922ef3e69e52369119cc3f22a0729b0566b08c8f8f305ae16f2f8"
+      },
+      {
+        "fixture": "term7-s79-v4-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s79-v4-comfortable.json",
+        "sha256": "4255a20d82984c36dcfea0b94067d38df5edfe9a523aeb50abba3b3bed8e035e"
+      },
+      {
+        "fixture": "term7-s81-v1-unanimous.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term7-s81-v1-unanimous.json",
+        "sha256": "ed50cc3a5cc5e23c2fbee711331b5a87d71715de587fcee3920da43e7f22532a"
+      },
+      {
+        "fixture": "term8-s14-v52-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s14-v52-comfortable.json",
+        "sha256": "36d40132f071f6fe62dc0639752e1bbcd63438f139d57aee057192c15fef7157"
+      },
+      {
+        "fixture": "term8-s25-v13-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s25-v13-landslide.json",
+        "sha256": "eeca8dfffdfa7fe687190feeff6eb5840b942bec897f32e8f230b382dac30b0c"
+      },
+      {
+        "fixture": "term8-s59-v41-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s59-v41-landslide.json",
+        "sha256": "1585a92079781067b9f51cb9988a0ee9e585dfdcdb271a44c91cb472d5b0da61"
+      },
+      {
+        "fixture": "term8-s7-v42-comfortable.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term8-s7-v42-comfortable.json",
+        "sha256": "d5e4269a22150fcfffaa3e9d3001d49a992a5d2d105ee9b1a0e213c0edfd4cc5"
+      },
+      {
+        "fixture": "term9-s1-v17-landslide.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s1-v17-landslide.json",
+        "sha256": "cda4c555af8d6ce3cc7196c99f70a852c66c3aaa9b89c8e9b94de21c538ca577"
+      },
+      {
+        "fixture": "term9-s21-v117-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s21-v117-narrow.json",
+        "sha256": "6869b67ff50693ec88c7b3f133f0f67803bc7b2d4939cfdf4397cc8d6fa06009"
+      },
+      {
+        "fixture": "term9-s48-v33-narrow.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s48-v33-narrow.json",
+        "sha256": "ae83527cb8f8acdce09ba995bab2a210e60087fa78aa6f7dea2a09b1cf204d8f"
+      },
+      {
+        "fixture": "term9-s9-v39-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s9-v39-edge.json",
+        "sha256": "4ef36d38a0302df582ec7779bcf9e9bb53f1d04cb7aa090818095426b2b896d6"
+      },
+      {
+        "fixture": "term9-s9-v40-edge.json",
+        "path": "../ops/out/sejmbench-eval/submissions-bielik-minitron-7b/term9-s9-v40-edge.json",
+        "sha256": "7fc82a8792da49f307a93693047ffdfe58d4f1837fb9b8ddd0a104b1197fd1fe"
+      }
+    ],
+    "kind": "model"
+  },
+  "token_usage": null
+}
