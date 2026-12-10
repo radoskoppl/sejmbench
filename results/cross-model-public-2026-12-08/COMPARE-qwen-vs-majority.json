@@ -1,0 +1,132 @@
+{
+  "schema": "sejmbench.compare/1.0",
+  "comparison_seed": 20261027,
+  "shared_fixtures": [
+    "term10-s1-v2-landslide.json",
+    "term10-s1-v47-comfortable.json",
+    "term10-s17-v50-narrow.json",
+    "term10-s54-v31-unanimous.json",
+    "term10-s6-v14-tight.json",
+    "term3-s109-v18-edge.json",
+    "term3-s109-v26-edge.json",
+    "term3-s117-v237-narrow.json",
+    "term3-s21-v2-landslide.json",
+    "term3-s37-v1-comfortable.json",
+    "term3-s65-v23-edge.json",
+    "term3-s69-v32-unanimous.json",
+    "term3-s7-v2-comfortable.json",
+    "term3-s71-v40-edge.json",
+    "term3-s73-v20-tie.json",
+    "term3-s78-v63-landslide.json",
+    "term3-s78-v7-narrow.json",
+    "term4-s108-v8-landslide.json",
+    "term4-s109-v2-unanimous.json",
+    "term4-s22-v57-comfortable.json",
+    "term4-s30-v12-unanimous.json",
+    "term4-s49-v5-landslide.json",
+    "term4-s67-v100-edge.json",
+    "term4-s69-v39-narrow.json",
+    "term4-s73-v386-edge.json",
+    "term4-s98-v64-edge.json",
+    "term5-s15-v11-landslide.json",
+    "term5-s22-v144-unanimous.json",
+    "term5-s27-v118-unanimous.json",
+    "term5-s31-v52-edge.json",
+    "term5-s38-v81-narrow.json",
+    "term5-s41-v163-comfortable.json",
+    "term6-s51-v15-narrow.json",
+    "term6-s51-v2-landslide.json",
+    "term6-s9-v13-election.json",
+    "term7-s1-v21-unanimous.json",
+    "term7-s17-v6-narrow.json",
+    "term7-s35-v15-narrow.json",
+    "term7-s35-v3-landslide.json",
+    "term7-s53-v77-landslide.json",
+    "term7-s69-v51-comfortable.json",
+    "term7-s79-v4-comfortable.json",
+    "term7-s81-v1-unanimous.json",
+    "term8-s14-v52-comfortable.json",
+    "term8-s25-v13-landslide.json",
+    "term8-s59-v41-landslide.json",
+    "term8-s7-v42-comfortable.json",
+    "term9-s1-v17-landslide.json",
+    "term9-s21-v117-narrow.json",
+    "term9-s48-v33-narrow.json",
+    "term9-s9-v39-edge.json",
+    "term9-s9-v40-edge.json"
+  ],
+  "excluded_fixture_hash_mismatches": [],
+  "a": "SCORECARD-qwen4-35b-public.json",
+  "b": "baseline-majority-class-public.scorecard.json",
+  "answer_coverage": {
+    "a": 1.0,
+    "b": 1.0,
+    "diff": 0.0,
+    "note": "MAE denominators include only items with a valid parsed answer (§8.6); a coverage gap can flatter the model that answers only the easy items"
+  },
+  "layer0_1": {
+    "n_shared": 51,
+    "mean_diff": 0.1568627450980392,
+    "ci95": [
+      0.04081632653061224,
+      0.2777777777777778
+    ],
+    "ranked": true,
+    "provisional": false,
+    "note": ""
+  },
+  "margin_buckets": {
+    "close": {
+      "n_shared": 13,
+      "mean_diff": 0.07692307692307693,
+      "ci95": [
+        -0.15384615384615385,
+        0.3076923076923077
+      ],
+      "ranked": false,
+      "provisional": false,
+      "note": "differences inside the 95% CI — not ranked (§8.2)"
+    },
+    "margin_macro": {
+      "n_shared": 51,
+      "bucket_n": {
+        "wide": 27,
+        "close": 13,
+        "narrow": 10,
+        "tie": 1
+      },
+      "mean_diff": 0.11552706552706553,
+      "ci95": [
+        0.009615384615384616,
+        0.22596153846153846
+      ],
+      "ranked": false,
+      "provisional": true,
+      "note": "stratified bootstrap; CI excludes zero but smallest bucket n=1 < minimum cell count 20 per bucket (§8 rule 3) — provisional, not a ranking"
+    }
+  },
+  "layer0_2": {
+    "mae_yes_share": {
+      "n_shared": 51,
+      "mean_diff": -0.37918333070734866,
+      "ci95": [
+        -0.44845486049353955,
+        -0.3102055375459178
+      ],
+      "ranked": true,
+      "provisional": false,
+      "note": ""
+    },
+    "mae_polarization": {
+      "n_shared": 51,
+      "mean_diff": 0.0030446699946704353,
+      "ci95": [
+        -0.034775189394834205,
+        0.04534679519579447
+      ],
+      "ranked": false,
+      "provisional": false,
+      "note": "differences inside the 95% CI — not ranked (§8.2)"
+    }
+  }
+}
