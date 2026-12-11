@@ -1,0 +1,201 @@
+{
+ "lane": "claimverify",
+ "schema_version": "0.1",
+ "full_stream": {
+  "rows": 66104,
+  "verdicts": {
+   "OUTCOME": {
+    "NONE": {
+     "supported": 66104
+    },
+    "FLIP": {
+     "refuted": 66104
+    },
+    "CLUB_SWAP": {},
+    "COUNT_OFF": {},
+    "CROSS_DIV": {
+     "refuted": 31631,
+     "supported": 34473
+    },
+    "BAD_REF": {
+     "not_decidable": 66104
+    }
+   },
+   "CLUB_POLARITY": {
+    "NONE": {
+     "supported": 65377,
+     "not_decidable": 727
+    },
+    "FLIP": {
+     "refuted": 65377,
+     "not_decidable": 727
+    },
+    "CLUB_SWAP": {
+     "supported": 49136,
+     "refuted": 15298,
+     "not_decidable": 1663,
+     "empty:single_club": 7
+    },
+    "COUNT_OFF": {},
+    "CROSS_DIV": {
+     "not_decidable": 51920,
+     "refuted": 6999,
+     "supported": 7185
+    },
+    "BAD_REF": {
+     "not_decidable": 66104
+    }
+   },
+   "CLUB_COUNT": {
+    "NONE": {
+     "supported": 66104
+    },
+    "FLIP": {},
+    "CLUB_SWAP": {
+     "refuted": 65913,
+     "empty:single_club": 7,
+     "supported": 184
+    },
+    "COUNT_OFF": {
+     "refuted": 66104
+    },
+    "CROSS_DIV": {
+     "not_decidable": 51937,
+     "refuted": 13587,
+     "supported": 580
+    },
+    "BAD_REF": {
+     "not_decidable": 66104
+    }
+   },
+   "CLUB_ABSDIFF": {
+    "NONE": {
+     "refuted": 51554,
+     "supported": 14550
+    },
+    "FLIP": {
+     "empty:flip_no_contrast": 54073,
+     "refuted": 12031
+    },
+    "CLUB_SWAP": {
+     "refuted": 59277,
+     "supported": 6820,
+     "empty:single_club": 7
+    },
+    "COUNT_OFF": {},
+    "CROSS_DIV": {
+     "not_decidable": 51786,
+     "refuted": 13003,
+     "supported": 1315
+    },
+    "BAD_REF": {
+     "not_decidable": 66104
+    }
+   }
+  },
+  "nd_sources": {
+   "bad_ref": 264416,
+   "no_track": 155517,
+   "tie": 3243
+  },
+  "flip_inversion": {
+   "pairs": 143512,
+   "violations": 0,
+   "holds": true
+  }
+ },
+ "manifest": {
+  "claims": 5467,
+  "verdicts": {
+   "OUTCOME": {
+    "NONE": {
+     "supported": 300
+    },
+    "FLIP": {
+     "refuted": 300
+    },
+    "CLUB_SWAP": {},
+    "COUNT_OFF": {},
+    "CROSS_DIV": {
+     "supported": 160,
+     "refuted": 140
+    },
+    "BAD_REF": {
+     "not_decidable": 300
+    }
+   },
+   "CLUB_POLARITY": {
+    "NONE": {
+     "supported": 293,
+     "not_decidable": 7
+    },
+    "FLIP": {
+     "refuted": 293,
+     "not_decidable": 7
+    },
+    "CLUB_SWAP": {
+     "supported": 220,
+     "not_decidable": 13,
+     "refuted": 67
+    },
+    "COUNT_OFF": {},
+    "CROSS_DIV": {
+     "not_decidable": 244,
+     "supported": 26,
+     "refuted": 30
+    },
+    "BAD_REF": {
+     "not_decidable": 300
+    }
+   },
+   "CLUB_COUNT": {
+    "NONE": {
+     "supported": 300
+    },
+    "FLIP": {},
+    "CLUB_SWAP": {
+     "refuted": 298,
+     "supported": 2
+    },
+    "COUNT_OFF": {
+     "refuted": 300
+    },
+    "CROSS_DIV": {
+     "refuted": 55,
+     "not_decidable": 244,
+     "supported": 1
+    },
+    "BAD_REF": {
+     "not_decidable": 300
+    }
+   },
+   "CLUB_ABSDIFF": {
+    "NONE": {
+     "refuted": 219,
+     "supported": 81
+    },
+    "FLIP": {
+     "refuted": 67
+    },
+    "CLUB_SWAP": {
+     "refuted": 264,
+     "supported": 36
+    },
+    "COUNT_OFF": {},
+    "CROSS_DIV": {
+     "not_decidable": 231,
+     "supported": 6,
+     "refuted": 63
+    },
+    "BAD_REF": {
+     "not_decidable": 300
+    }
+   }
+  },
+  "nd_sources": {
+   "bad_ref": 1200,
+   "no_track": 718,
+   "tie": 28
+  }
+ }
+}
