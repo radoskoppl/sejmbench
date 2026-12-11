@@ -270,3 +270,26 @@ may be submitted or published before that.
   never hand-edited.
 - Prediction-backtest numbers stay in `results/backtest-*.md` and are never
   merged with layer 0.1/0.2 rows.
+
+## Claim-verification lane (`claimverify/0.1`, issue #3 phase 1)
+
+A separate lane schema, reserved alongside — not replacing — the
+`sejmbench.scorecard` contract above. Lane id `claimverify`, schema version
+`0.1`; the contract (verdict enum, per-template verdict functions, lane input,
+hidden/visible fields, `not_decidable` sources, numeric gates) is frozen in
+CODEBOOK §15 and predates any fixture manifest.
+
+- `track_a` — no tools; input = claim NL text + the per-division GT-aggregate
+  block (headline counters, seed-rule outcome, per-track tally table; never
+  raw vote records). `BAD_REF` rows carry the empty-aggregate form.
+- `track_b` — tools allowed, free lookup; always reported as a separate lane.
+
+Track A and track B are structurally separated: no composite score, no merged
+leaderboard row, ever. Hidden from the model: gold verdict, structured form,
+generator seed; visible: exactly the lane input.
+
+**No scores are produced under this lane in phase 1.** The schema lands so
+that phase-2 submissions have a target and the A/B separation is structural,
+not conventional. Provenance for this lane is the sha256 pin chain of the
+freeze/manifest (CODEBOOK §15 header and the design note §2); the
+`verify_provenance.py` gate does not apply to `claimverify` fixtures.

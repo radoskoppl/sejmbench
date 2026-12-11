@@ -510,3 +510,97 @@ prompts (agent + corpus variants) are pinned in `KNOWN_PROMPTS`; their hashes:
 Lanes: v0.3 cards (binary winner) and v0.4 cards (outcome) are not directly
 comparable — `cmd_compare` refuses differing metric versions. Basal re-runs
 under the v0.4 contract before any cross-model comparison.
+
+## 15. Claim-verification lane (claimverify/0.1 freeze, issue #3 phase 1; added 2026-12-11)
+
+Freeze committed BEFORE any fixture manifest byte exists (design note
+`docs/claim-verification-design.md` §10, commit order A → B → C). This section
+is the contract the generator (commit B) and the manifest/CI (commit C) are
+implemented against; edits after fixtures exist are version events, never
+silent edits.
+
+### 15.1 Verdict enum
+
+Exactly three verdicts, total over `(template, structured form, lane input)`:
+
+- `supported` — the claim is true given the lane input;
+- `refuted` — the claim is false given the lane input;
+- `not_decidable` — the verdict is not determined by the lane input; reserved
+  for exactly the three sources of §15.4, never a dump for awkward cases.
+
+### 15.2 Claim templates and verdict functions (extensional)
+
+The structured form — not the NL string — is what the verdict function
+consumes. `GT` below is the pinned GT row for the claim's division
+(`docs/population/gt-full.jsonl.gz`); `tracks[c]` is the per-track
+`YES/NO/ABSTAIN/ABSENT/NO_VOTE` tally for club `c` (present iff the club has
+≥ 5 vote records in the division); `n_active(c)` is the club's active-vote
+count; the headline outcome is the `margin_all` sign per CODEBOOK §14.
+
+| id | structured form | verdict function (extensional) |
+|---|---|---|
+| `OUTCOME` | `(div, claimed ∈ {YES, NO, TIE})` | `supported` iff `claimed` equals the GT headline outcome; `refuted` otherwise; never `not_decidable` (the headline counters are always present) |
+| `CLUB_POLARITY` | `(div, club, claimed ∈ {yes, no})` | no track row for `club` → `not_decidable` (§15.4.1); `YES == NO` in the track → `not_decidable` (§15.4.3); `supported` iff `claimed` matches sign(`YES−NO`); `refuted` iff opposite |
+| `CLUB_COUNT` | `(div, club, claimed_n, tolerance ≥ 0)` | no track row for `club` → `not_decidable` (§15.4.1); `supported` iff `|claimed_n − n_active(club)| ≤ tolerance`; `refuted` otherwise |
+| `CLUB_ABSDIFF` | `(div, club, relation ∈ R)` with `R = {ABSTAIN > YES, ABSTAIN > NO, ABSTAIN > 0}` (frozen; no schematic relations) | no track row for `club` → `not_decidable` (§15.4.1); `supported` iff the tally pair satisfies `relation`; `refuted` otherwise |
+
+The NL rendering is produced from the structured form by a fixed,
+template-local serializer; the claim text never feeds the verdict.
+
+### 15.3 Lane input spec and hidden/visible fields
+
+- `track_a` (no tools): the claim NL text plus the per-division
+  **GT-aggregate block** — headline counters (`margin_all`, `n_active`), the
+  seed-rule outcome, and the per-track tally table exactly as it stands in the
+  GT row. NOT the raw vote records. The answer is derivable from the input
+  alone. `BAD_REF` rows carry the empty-aggregate form with an explicit
+  out-of-universe marker.
+- `track_b` (tools allowed, free lookup): always reported as a separate lane;
+  never merged into one score with track A.
+- Hidden from the model: gold verdict, structured form, generator seed.
+  Visible: exactly the lane input above.
+
+### 15.4 `not_decidable` — exhaustive sources
+
+Generated (never hand-picked) in exactly three situations; no other source
+exists:
+
+1. `CLUB_*` claims aimed at a club with < 5 vote records in the division (no
+   track row; the `inni` aggregate does not identify clubs).
+2. A division reference absent from the GT stream (out-of-universe id) —
+   generated only by the explicit `BAD_REF` perturbation, never as a fallback.
+3. `CLUB_POLARITY` aimed at a track with `YES == NO` (exact tie): neither
+   polarity is supported; no fourth verdict is introduced.
+
+The balance report must show the per-source split of `not_decidable`.
+
+### 15.5 Perturbation applicability (frozen matrix)
+
+Perturbations: `NONE`, `FLIP`, `CLUB_SWAP`, `COUNT_OFF`, `CROSS_DIV`,
+`BAD_REF`. The verdict is always recomputed by code from the perturbed
+structured form, never inherited. Applicability (`–` = not applicable; no
+empty-cell reason needed for `–`, required for applicable-but-empty cells):
+
+|            | NONE | FLIP | CLUB_SWAP | COUNT_OFF | CROSS_DIV | BAD_REF |
+|---|---|---|---|---|---|---|
+| `OUTCOME` | ✓ | ✓ | – | – | ✓ | ✓ |
+| `CLUB_POLARITY` | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+| `CLUB_COUNT` | ✓ | – | ✓ | ✓ | ✓ | ✓ |
+| `CLUB_ABSDIFF` | ✓ | ✓ | ✓ | – | ✓ | ✓ |
+
+Verdict-distribution expectations: `FLIP` on a `supported` source
+deterministically yields `refuted` (and vice versa); `CLUB_SWAP`,
+`COUNT_OFF` and `CROSS_DIV` vary by row. The balance report is checked
+against these expectations.
+
+### 15.6 Numeric gates (frozen before any data exists)
+
+1. Leakage (CI): multinomial naive Bayes over hashed surface-token counts
+   (stdlib, Laplace α = 1, claim-text features only), 5 pinned split seeds
+   (50/50, stratified by template); pass iff for EVERY seed
+   `accuracy − per-template-majority baseline ≤ 5 pp`.
+2. Every applicable (template, perturbation) cell ≥ 20 claims or explicitly
+   reasoned in the selection output (§11 allocation-table discipline).
+3. Each of the three verdicts ≥ 20 occurrences in the total set.
+4. Per-source `not_decidable` split: every source ≥ 20 or explicitly reasoned.
+5. Verdict-function property tests against GT rows green (commit B gate).
