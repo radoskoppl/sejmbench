@@ -68,6 +68,18 @@ variants (absolute, qualified) for specific vote types are a layer-1 concern
 (section 10); how many corpus divisions they affect is counted before the
 fixture freeze.
 
+**Majority-rule check (2026-12-11, issue #2 scope item 8): done.** The
+official per-division `majorityType`/`majorityVotes` fields were audited on
+a 432-division term-3 dump (`scripts/majority_rule_check.py`, semantics
+pinned by `tests/test_majority_check.py`; full record in
+`docs/majority-rule-check.md`). Outcome: the official enum has five values
+(SIMPLE 314, ABSOLUTE 109, TWO_THIRDS 5, THREE_FIFTHS 2, STATUTORY 2); the
+seed winner is a plurality convention and differs from the legally adopted
+outcome (YES below the official threshold) in 4/432 divisions — all non-SIMPLE
+types; one tracks-vs-headline tie asymmetry through `inni` (term3-s14-v10).
+Conventions UNCHANGED; promoting `legal_pass` into the metric is a version
+event, deliberately deferred.
+
 Reported alongside: `margin` (seed tracks only) and `margin_all`
 (all vote records, including `inni`).
 
