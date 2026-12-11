@@ -3,7 +3,7 @@
   "lane": "claimverify",
   "schema_version": "0.1",
   "generated_by": "scripts/claim_build.py",
-  "builder_sha256": "226b365bb3445018a576b5f3e127a2b40472abed5789766d8f9aa8ab5b8552ef",
+  "builder_sha256": "4080ea298117206da679ee250b8aed6415e6db09126a1685b1b599e6ff5251fd",
   "generator": "scripts/claim_verify.py",
   "generator_sha256": "ddd22058ada4282e90fedd56e7d3ca114dfc1311ffd36fa4cba1af1a0d364c7d",
   "generator_commit_note": "generator/builder identity is pinned content-wise via the sha256 fields above; a commit sha here would be circular for the landing commit and drift under --check",

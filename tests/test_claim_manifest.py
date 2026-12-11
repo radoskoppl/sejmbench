@@ -22,6 +22,7 @@ import hashlib
 import json
 import os
 import sys
+from collections import Counter, defaultdict
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), "scripts"))
@@ -285,3 +286,54 @@ def test_leakage_marker_normalization():
     assert cl.raw_features(
         "Division term3-s1-v1~badref ended.") != cl.raw_features(
         "Division term3-s1-v1 ended.")
+
+
+def test_cell_minimum_helper_positive_and_negative():
+    # 15.6(2) enforcement: committed manifest satisfies the frozen minimum
+    with open(MANIFEST, "r", encoding="utf-8") as fh:
+        claims = json.load(fh)["claims"]
+    assert cb.cell_minimum_violations(claims) == []
+    # negative control: a synthetic manifest far below the threshold must
+    # be flagged per applicable cell (the gate has a failing direction)
+    sparse = [{"template": t, "perturbation": p, "verdict": "supported",
+               "nd_source": None}
+              for t in cv.TEMPLATES for p in cv.PERTURBATIONS
+              if cv.APPLICABILITY[t][p]
+              for _ in range(3)]
+    bad = cb.cell_minimum_violations(sparse)
+    assert bad and all(entry.endswith("=3") or entry.endswith("=0")
+                       for entry in bad)
+    assert len(bad) == sum(1 for t in cv.TEMPLATES
+                           for p in cv.PERTURBATIONS
+                           if cv.APPLICABILITY[t][p])
+
+
+def test_leakage_amendment_c1_raw_premise():
+    # amendment C-1 premise, checkable: on the committed manifest the
+    # MARKER-INCLUSIVE NB (the transparency number, gate-external) exceeds
+    # the frozen margin over the per-template majority baseline on at
+    # least one pinned split seed -- independently recomputed here from
+    # the module primitives, not from run()'s printed lines.
+    with open(MANIFEST, "r", encoding="utf-8") as fh:
+        claims = json.load(fh)["claims"]
+    feats = [(cl.features(c["nl"]), c["verdict"], c["template"])
+             for c in claims]
+    raw = [(cl.raw_features(c["nl"]), c["verdict"]) for c in claims]
+    exceeding = 0
+    for seed in cl.SPLIT_SEEDS:
+        train_idx, test_idx = cl.stratified_split(claims, seed)
+        nb_raw = cl.NB()
+        nb_raw.fit([(raw[i][0], raw[i][1]) for i in train_idx])
+        per_template = defaultdict(Counter)
+        for i in train_idx:
+            per_template[feats[i][2]][feats[i][1]] += 1
+        maj = {t: c.most_common(1)[0][0] for t, c in per_template.items()}
+        raw_hit = base_hit = 0
+        for i in test_idx:
+            if nb_raw.predict(raw[i][0]) == raw[i][1]:
+                raw_hit += 1
+            if maj[feats[i][2]] == feats[i][1]:
+                base_hit += 1
+        if raw_hit / len(test_idx) - base_hit / len(test_idx) > cl.MARGIN:
+            exceeding += 1
+    assert exceeding >= 1

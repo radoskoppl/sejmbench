@@ -39,8 +39,12 @@ Design decisions recorded here BEFORE the implementation (house rule):
    cell of the GT stream via the commit-B generator core and stores only
    counters, so the balance report is about the whole population, not just
    the manifest subset (design section 5: the balance report states the
-   observed distribution; the section 8 cell minimum applies to the phase-2
-   set and is REPORTED here, not enforced).
+   observed distribution). The frozen section 15.6(2) cell minimum is
+   ENFORCED on the committed manifest by ``check()`` via
+   ``cell_minimum_violations`` (every applicable cell >= 20 claims); the
+   section 8 / 11 allocation-table discipline additionally applies to the
+   phase-2 selection set at selection time, where shortfalls must be
+   explicitly reasoned.
 
 No model runs, no network: everything derives from the pinned GT stream by
 committed code (design section 2 validity argument).
@@ -315,6 +319,33 @@ def manifest_balance(claims: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+#: CODEBOOK section 15.6 item 2 (frozen): every applicable (template,
+#: perturbation) cell carries at least this many claims in the published
+#: manifest, or the shortfall is explicitly reasoned. ``check()`` enforces
+#: the threshold on the committed manifest; the phase-2 selection set is
+#: additionally subject to the section 11 allocation discipline at
+#: selection time.
+CELL_MINIMUM = 20
+
+
+def cell_minimum_violations(claims: List[Dict[str, Any]]) -> List[str]:
+    """Applicable cells below the frozen 15.6(2) minimum, sorted (t, p)."""
+    counts: Dict[str, Dict[str, int]] = {}
+    for claim in claims:
+        counts.setdefault(claim["template"], {}).setdefault(
+            claim["perturbation"], 0)
+        counts[claim["template"]][claim["perturbation"]] += 1
+    bad: List[str] = []
+    for template, per_p in cv.APPLICABILITY.items():
+        for perturbation, applicable in per_p.items():
+            if not applicable:
+                continue
+            n = counts.get(template, {}).get(perturbation, 0)
+            if n < CELL_MINIMUM:
+                bad.append("%s/%s=%d" % (template, perturbation, n))
+    return sorted(bad)
+
+
 # ---------------------------------------------------------------------------
 # Serialization + --check
 # ---------------------------------------------------------------------------
@@ -351,7 +382,8 @@ def build_and_write() -> int:
 
 
 def check() -> int:
-    """Regenerate with defaults; require byte-identity (decision 3)."""
+    """Regenerate with defaults; require byte-identity (decision 3) and the
+    frozen 15.6(2) per-cell minimum on the regenerated manifest."""
     header, balance, claims = build_all()
     problems = []
     for path, text in ((MANIFEST_PATH, dumps_manifest(header, claims)),
@@ -367,6 +399,9 @@ def check() -> int:
                 "%s drifted from the deterministic regeneration "
                 "(regenerate in-place: python scripts/claim_build.py)"
                 % os.path.relpath(path, REPO_ROOT))
+    for violation in cell_minimum_violations(claims):
+        problems.append("section 15.6(2) cell minimum %d violated: %s"
+                        % (CELL_MINIMUM, violation))
     for problem in problems:
         print("claim-build CHECK FAILED: %s" % problem)
     print("claim-build: check %s" % ("OK" if not problems else "FAILED"))

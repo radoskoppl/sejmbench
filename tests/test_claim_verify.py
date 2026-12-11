@@ -8,6 +8,11 @@ must be reproducible by a direct verdict-function call on the claim's own
 structured form (never inherited), FLIP must invert supported/refuted where
 a truth-changing flip exists, and the generator must be deterministic.
 
+Conformance to the frozen section 15.2 verdict semantics rests on the
+hand-written branch tests (``test_verdict_*``), not on the recompute
+property: the property reuses the same verdict functions that produced the
+claims, so a semantics drift would pass it unnoticed.
+
 No fixtures are shipped in commit B; these tests synthesize their rows.
 """
 
