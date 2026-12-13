@@ -197,10 +197,19 @@ def test_tier1_exporter_byte_identity():
     import subprocess
     import shutil
     docs_lean = os.path.join(ROOT, "docs", "lean")
-    lake = shutil.which("lake") or "/opt/data/home/.elan/bin/lake"
     rel = os.path.relpath(VECTORS_PATH, docs_lean)
-    proc = subprocess.run([lake, "env", "lean", "--run", "ExportVectors.lean", rel],
-                          cwd=docs_lean, capture_output=True, text=True)
+
+    def run_exporter():
+        lake = shutil.which("lake") or "/opt/data/home/.elan/bin/lake"
+        try:
+            return subprocess.run([lake, "env", "lean", "--run", "ExportVectors.lean", rel],
+                                  cwd=docs_lean, capture_output=True, text=True)
+        except FileNotFoundError:
+            return None
+
+    proc = run_exporter()
+    if proc is None:
+        pytest.skip("lake/Lean toolchain unavailable for the exporter")
     if proc.returncode != 0:
         pytest.skip(f"lake/Lean toolchain unavailable for the exporter: {proc.stderr[:200]}")
     tmp = tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8")
