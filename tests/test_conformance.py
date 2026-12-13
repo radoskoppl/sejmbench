@@ -11,6 +11,7 @@ n_active, and per-club track membership (isTrack counts all five kinds).
 import json
 import os
 import sys
+import tempfile
 from collections import Counter
 
 import pytest
@@ -32,6 +33,7 @@ def load_vectors():
     assert data["lean_commit"], "vectors must carry a lean_commit"
     assert data["seed_rule_sha256"], "vectors must carry seed_rule_sha256"
     assert data["codebook_version"], "vectors must carry a codebook_version"
+    assert data["codebook_sha256"], "vectors must carry codebook_sha256 (#26)"
     return data["vectors"]
 
 
@@ -170,3 +172,45 @@ def test_spec_provenance_is_real():
         "SeedRule.lean at lean_commit diverged from the manifest hash"
     assert hashlib.sha256(open(lean_path, "rb").read()).hexdigest() == \
         data["seed_rule_sha256"], "working-tree SeedRule.lean drifted from the manifest"
+
+
+def test_codebook_provenance_is_real():
+    """codebook_sha256 must hash the committed CODEBOOK.md — the normative
+    source of the codebook_version field (issue #26; same pattern as
+    seed_rule_sha256)."""
+    import hashlib
+    with open(VECTORS_PATH, encoding="utf-8") as fh:
+        data = json.load(fh)
+    codebook_path = os.path.join(ROOT, "CODEBOOK.md")
+    blob = open(codebook_path, "rb").read()
+    assert hashlib.sha256(blob).hexdigest() == data["codebook_sha256"], \
+        "committed CODEBOOK.md drifted from the manifest's codebook_sha256"
+    assert data["codebook_version"] in blob.decode("utf-8"), \
+        "codebook_version field not found in the pinned CODEBOOK.md"
+
+
+def test_tier1_exporter_byte_identity():
+    """docs/lean/ExportVectors.lean + scripts/tier1_export.py must regenerate
+    the committed tier1.json byte-identically (issue #26; the Lean exporter
+    computes every expected block from the machine-checked SeedRule defs —
+    run it ourselves so drift is caught even without the CI lean-spec job)."""
+    import subprocess
+    import shutil
+    docs_lean = os.path.join(ROOT, "docs", "lean")
+    lake = shutil.which("lake") or "/opt/data/home/.elan/bin/lake"
+    rel = os.path.relpath(VECTORS_PATH, docs_lean)
+    proc = subprocess.run([lake, "env", "lean", "--run", "ExportVectors.lean", rel],
+                          cwd=docs_lean, capture_output=True, text=True)
+    if proc.returncode != 0:
+        pytest.skip(f"lake/Lean toolchain unavailable for the exporter: {proc.stderr[:200]}")
+    tmp = tempfile.NamedTemporaryFile("w", suffix=".tsv", delete=False, encoding="utf-8")
+    tmp.write(proc.stdout)
+    tmp.close()
+    regen = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "tier1_export.py"),
+                            "--from-lean", tmp.name],
+                           capture_output=True, text=True)
+    assert regen.returncode == 0, regen.stderr
+    with open(VECTORS_PATH, "rb") as fh:
+        committed = fh.read()
+    assert regen.stdout.encode("utf-8") == committed, \
+        "regenerated tier1.json is not byte-identical to the committed one"

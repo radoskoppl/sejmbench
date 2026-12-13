@@ -44,3 +44,8 @@ jobs:
       - name: Build machine-checked spec (docs/lean)
         working-directory: docs/lean
         run: lake build
+      - name: Tier-1 vector exporter (Lean-computed expected blocks, #26)
+        working-directory: docs/lean
+        run: lake env lean --run ExportVectors.lean test-vectors/tier1.json > /tmp/lean_vectors.tsv
+      - name: Canonicalizer byte-identity check vs committed tier1.json (#26)
+        run: python scripts/tier1_export.py --from-lean /tmp/lean_vectors.tsv --check

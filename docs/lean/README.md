@@ -175,3 +175,34 @@ lake build         # inside docs/lean/
 CI runs the same build in the `lean-spec` job of `.github/workflows/ci.yml`,
 so a proof that no longer compiles fails the build loudly instead of
 silently drifting from the CODEBOOK.
+
+## Tier-1 vector exporter (issue #26)
+
+`docs/lean/ExportVectors.lean` computes every Tier-1 vector's `expected`
+block **directly from the machine-checked definitions** (`seedYes`,
+`seedNo`, `seedAbstain`, `nActive`, `isTrack`, `winner`, `tieFlag`,
+`method`, `margin`), reading the vector inputs from `tier1.json` itself —
+zero transcription of expected values. `scripts/tier1_export.py` is the
+canonicalizer: it splices the Lean-computed expected blocks into the
+committed manifest (descriptions/inputs/provenance preserved verbatim),
+recomputes per-vector integrity sha256, pins `codebook_sha256`
+(sha256 of the committed `CODEBOOK.md`, the normative source of
+`codebook_version`), and — with `--check` — byte-compares the
+regenerated file against the committed one, exiting non-zero on drift.
+
+Placement decision: the exporter runs in CI. The `lean-spec` job runs
+`ExportVectors.lean` and then the canonicalizer's `--check` (regenerate +
+byte-identity, the "reviewable diff" discipline), so any divergence
+between the Lean definitions and the committed golden vectors fails the
+build loudly. `tests/test_conformance.py` additionally runs the same
+pipeline when a Lean toolchain is available (skip otherwise) and asserts
+the `codebook_sha256` pin, mirroring `seed_rule_sha256`.
+
+Regeneration after a spec change:
+
+```sh
+cd docs/lean && lake build
+lake env lean --run ExportVectors.lean test-vectors/tier1.json > /tmp/lean_vectors.tsv
+python scripts/tier1_export.py --from-lean /tmp/lean_vectors.tsv --check
+# adopt (after reviewing the diff): python scripts/tier1_export.py --from-lean /tmp/lean_vectors.tsv --in-place
+```

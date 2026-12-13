@@ -1093,5 +1093,6 @@
     }
   ],
   "lean_commit": "a5fa549e7efcdc1fb0c9b273a608ba59dd07a829",
-  "seed_rule_sha256": "5762a27f7977c4d6d6deeb131fe1ce34a27abc48d020803d3af0c73f0d9d06a4"
+  "seed_rule_sha256": "5762a27f7977c4d6d6deeb131fe1ce34a27abc48d020803d3af0c73f0d9d06a4",
+  "codebook_sha256": "bc2427869c86b6879590a6257a07b716e8d558a1d0904bb62652088fd6d1015f"
 }
