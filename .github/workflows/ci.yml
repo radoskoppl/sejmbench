@@ -49,3 +49,8 @@ jobs:
         run: lake env lean --run ExportVectors.lean test-vectors/tier1.json > /tmp/lean_vectors.tsv
       - name: Canonicalizer byte-identity check vs committed tier1.json (#26)
         run: python scripts/tier1_export.py --from-lean /tmp/lean_vectors.tsv --check
+      - name: Tier-2 vector exporter (Lean-computed expected blocks, #25)
+        working-directory: docs/lean
+        run: lake env lean --run ExportTier2.lean test-vectors/tier2.json > /tmp/lean_vectors_tier2.tsv
+      - name: Canonicalizer byte-identity check vs committed tier2.json (#25)
+        run: python scripts/tier2_export.py --from-lean /tmp/lean_vectors_tier2.tsv --check

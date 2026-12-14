@@ -1,0 +1,855 @@
+{
+  "codebook_version": "0.3",
+  "vectors": [
+    {
+      "vector_id": "X01-unanimous-zero-polarization",
+      "description": "club A 6 YES (track, scored) — unanimous: polarization 0/6, yes_share 6/6",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 6,
+          "club": "A",
+          "kind": "yes"
+        }
+      ],
+      "expected": {
+        "margin_all": 6,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [],
+        "overall_polarization": {
+          "num": 0,
+          "den": 6
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 6,
+            "yes": 6,
+            "no": 0,
+            "abstain": 0,
+            "yes_share": {
+              "num": 6,
+              "den": 6
+            },
+            "polarization": {
+              "num": 0,
+              "den": 6
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "fa7e0077b7e0ddca6e84cf97c9d20088b2933e7b54ab355e486ef7986809e9d4"
+    },
+    {
+      "vector_id": "X02-exact-split-polarization-one",
+      "description": "club A 3 YES / 3 NO (track, scored) — exact 50/50: polarization 6/6 = 1, yes_share 3/6",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 6,
+          "club": "A",
+          "kind": "no"
+        }
+      ],
+      "expected": {
+        "margin_all": 0,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [],
+        "overall_polarization": {
+          "num": 6,
+          "den": 6
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 6,
+            "yes": 3,
+            "no": 3,
+            "abstain": 0,
+            "yes_share": {
+              "num": 3,
+              "den": 6
+            },
+            "polarization": {
+              "num": 6,
+              "den": 6
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "dbea80c3938d95f6e6a6db552fe75656efce048b5133545f2dea57e039ca7b9d"
+    },
+    {
+      "vector_id": "X03-dilution-codebook-example",
+      "description": "club A 4 YES / 0 NO / 6 ABSTAIN (track, scored) — CODEBOOK §2 example: polarization 6/10 = 0.6, yes_share 4/10; abstention dilutes the split",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "abstain"
+        },
+        {
+          "mp": 6,
+          "club": "A",
+          "kind": "abstain"
+        },
+        {
+          "mp": 7,
+          "club": "A",
+          "kind": "abstain"
+        },
+        {
+          "mp": 8,
+          "club": "A",
+          "kind": "abstain"
+        },
+        {
+          "mp": 9,
+          "club": "A",
+          "kind": "abstain"
+        },
+        {
+          "mp": 10,
+          "club": "A",
+          "kind": "abstain"
+        }
+      ],
+      "expected": {
+        "margin_all": 4,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [],
+        "overall_polarization": {
+          "num": 6,
+          "den": 10
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 10,
+            "yes": 4,
+            "no": 0,
+            "abstain": 6,
+            "yes_share": {
+              "num": 4,
+              "den": 10
+            },
+            "polarization": {
+              "num": 6,
+              "den": 10
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "d239d27cff41d6ce082f69e5661f9f6155510cc11211c86ef79aec48df531ee1"
+    },
+    {
+      "vector_id": "X04-margin-all-inni-widens",
+      "description": "club A 5 YES (track) vs club B 4 NO (inni, <5 records) — seed margin +5, margin_all +1 (inni narrows it)",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 6,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 7,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 8,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 9,
+          "club": "B",
+          "kind": "no"
+        }
+      ],
+      "expected": {
+        "margin_all": 1,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 4,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [
+          "B"
+        ],
+        "overall_polarization": {
+          "num": 0,
+          "den": 5
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 5,
+            "yes": 5,
+            "no": 0,
+            "abstain": 0,
+            "yes_share": {
+              "num": 5,
+              "den": 5
+            },
+            "polarization": {
+              "num": 0,
+              "den": 5
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "bd043162dc898f26a49689f903fdad53a3f4d270588a8b40445f1ea4047b036f"
+    },
+    {
+      "vector_id": "X05-margin-all-inni-narrows",
+      "description": "club A 5 NO (track) vs club B 4 YES (inni) — seed margin -5, margin_all -1",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 6,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 7,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 8,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 9,
+          "club": "B",
+          "kind": "yes"
+        }
+      ],
+      "expected": {
+        "margin_all": -1,
+        "inni_totals": {
+          "YES": 4,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [
+          "B"
+        ],
+        "overall_polarization": {
+          "num": 0,
+          "den": 5
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 5,
+            "yes": 0,
+            "no": 5,
+            "abstain": 0,
+            "yes_share": {
+              "num": 0,
+              "den": 5
+            },
+            "polarization": {
+              "num": 0,
+              "den": 5
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "9fc240b9e4efe5785ec9f66370780931a5ce815fc227ef4b9f8d3018abbb879a"
+    },
+    {
+      "vector_id": "X06-inni-all-kinds",
+      "description": "club A 5 YES (track) vs club B 4 records: 1 YES / 1 NO / 1 ABSTAIN / 1 ABSENT (inni) — inni_totals exercises all five kinds",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 6,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 7,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 8,
+          "club": "B",
+          "kind": "abstain"
+        },
+        {
+          "mp": 9,
+          "club": "B",
+          "kind": "absent"
+        }
+      ],
+      "expected": {
+        "margin_all": 5,
+        "inni_totals": {
+          "YES": 1,
+          "NO": 1,
+          "ABSTAIN": 1,
+          "ABSENT": 1,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [
+          "B"
+        ],
+        "overall_polarization": {
+          "num": 0,
+          "den": 5
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 5,
+            "yes": 5,
+            "no": 0,
+            "abstain": 0,
+            "yes_share": {
+              "num": 5,
+              "den": 5
+            },
+            "polarization": {
+              "num": 0,
+              "den": 5
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "02c3fc3d300480d91032941ff232d61d290a2866095cf7e959818e63e494037a"
+    },
+    {
+      "vector_id": "X07-no-tracks-zero-convention",
+      "description": "no club reaches 5 records (A 2 YES, B 3 NO) — no tracks, seed totals 0, overall_polarization 0/1 (n=0 convention), margin_all -1 (inni 2:3)",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 4,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 5,
+          "club": "B",
+          "kind": "no"
+        }
+      ],
+      "expected": {
+        "margin_all": -1,
+        "inni_totals": {
+          "YES": 2,
+          "NO": 3,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [
+          "A",
+          "B"
+        ],
+        "overall_polarization": {
+          "num": 0,
+          "den": 1
+        },
+        "tracks": []
+      },
+      "codebook_version": "0.3",
+      "sha256": "45de0926d0b61dd17a15f1da2a2240e8eda3e83f1561d0dd9d50006af80138fb"
+    },
+    {
+      "vector_id": "X08-track-excluded-low-active",
+      "description": "club A 5 YES (track, scored) vs club E 5 records: 3 YES / 1 NO / 1 ABSENT (track by records, active 4 < TRACK_MIN_VOTES — NOT scored in tracks)",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 6,
+          "club": "E",
+          "kind": "yes"
+        },
+        {
+          "mp": 7,
+          "club": "E",
+          "kind": "yes"
+        },
+        {
+          "mp": 8,
+          "club": "E",
+          "kind": "yes"
+        },
+        {
+          "mp": 9,
+          "club": "E",
+          "kind": "no"
+        },
+        {
+          "mp": 10,
+          "club": "E",
+          "kind": "absent"
+        }
+      ],
+      "expected": {
+        "margin_all": 7,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [],
+        "overall_polarization": {
+          "num": 2,
+          "den": 9
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 5,
+            "yes": 5,
+            "no": 0,
+            "abstain": 0,
+            "yes_share": {
+              "num": 5,
+              "den": 5
+            },
+            "polarization": {
+              "num": 0,
+              "den": 5
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "31b2ce22f57d3e5297872550a4e3b822772792998ef9d49f40d93c50cc073dff"
+    },
+    {
+      "vector_id": "X09-two-tracks",
+      "description": "club A 4 YES / 1 NO and club B 2 YES / 3 NO (both tracks, scored) — two scored track rows; overall polarization 8/10",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 6,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 7,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 8,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 9,
+          "club": "B",
+          "kind": "no"
+        },
+        {
+          "mp": 10,
+          "club": "B",
+          "kind": "no"
+        }
+      ],
+      "expected": {
+        "margin_all": 2,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [],
+        "overall_polarization": {
+          "num": 8,
+          "den": 10
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 5,
+            "yes": 4,
+            "no": 1,
+            "abstain": 0,
+            "yes_share": {
+              "num": 4,
+              "den": 5
+            },
+            "polarization": {
+              "num": 2,
+              "den": 5
+            }
+          },
+          {
+            "club": "B",
+            "n": 5,
+            "yes": 2,
+            "no": 3,
+            "abstain": 0,
+            "yes_share": {
+              "num": 2,
+              "den": 5
+            },
+            "polarization": {
+              "num": 4,
+              "den": 5
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "025e39ba989576bd7429a6460ee0c0ce7481cffa422d8f89dd5e123c9a9ddd3f"
+    },
+    {
+      "vector_id": "X10-sign-flip-inni",
+      "description": "club A 5 NO (track) vs clubs B 3 YES + C 3 YES (both inni) — seed winner NO (margin -5) but margin_all +1: seed-vs-headline sign flip through inni (CODEBOOK term3-s14-v10 precedent)",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 6,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 7,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 8,
+          "club": "B",
+          "kind": "yes"
+        },
+        {
+          "mp": 9,
+          "club": "C",
+          "kind": "yes"
+        },
+        {
+          "mp": 10,
+          "club": "C",
+          "kind": "yes"
+        },
+        {
+          "mp": 11,
+          "club": "C",
+          "kind": "yes"
+        }
+      ],
+      "expected": {
+        "margin_all": 1,
+        "inni_totals": {
+          "YES": 6,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [
+          "B",
+          "C"
+        ],
+        "overall_polarization": {
+          "num": 0,
+          "den": 5
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 5,
+            "yes": 0,
+            "no": 5,
+            "abstain": 0,
+            "yes_share": {
+              "num": 0,
+              "den": 5
+            },
+            "polarization": {
+              "num": 0,
+              "den": 5
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "82649857a1c6ce847f9cdcbd88f592d734468cccf6eeb703ca410ee3c396005a"
+    }
+  ],
+  "lean_commit": "f427cc7a6376ac43fe340277f7a351680f9b5da3",
+  "seed_rule_sha256": "5762a27f7977c4d6d6deeb131fe1ce34a27abc48d020803d3af0c73f0d9d06a4",
+  "metric_ext_sha256": "4df85f606e2a18858304cc935449d4ad090dc413953407f2cec775e7ea4bf8b4",
+  "codebook_sha256": "bc2427869c86b6879590a6257a07b716e8d558a1d0904bb62652088fd6d1015f"
+}

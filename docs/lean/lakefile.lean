@@ -8,3 +8,12 @@ package «sejmbench_lean» where
 
 @[default_target]
 lean_lib «Sejmbench» where
+
+-- Golden-vector exporters (issues #26, #25): library targets so `lake build`
+-- type-checks them alongside the spec; they are still RUN via
+-- `lake env lean --run <file>.lean` (the exporter main dispatch).
+@[default_target]
+lean_lib «ExportVectors» where
+
+@[default_target]
+lean_lib «ExportTier2» where

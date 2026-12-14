@@ -206,3 +206,55 @@ lake env lean --run ExportVectors.lean test-vectors/tier1.json > /tmp/lean_vecto
 python scripts/tier1_export.py --from-lean /tmp/lean_vectors.tsv --check
 # adopt (after reviewing the diff): python scripts/tier1_export.py --from-lean /tmp/lean_vectors.tsv --in-place
 ```
+
+## Tier-2 vector exporter (issue #25)
+
+`docs/lean/Sejmbench/MetricExt.lean` formalizes the extended metric fields
+that Tier 1 did not cover — `margin_all`, the `inni` aggregation (all five
+kinds), `overall_polarization`, and the per-track stats (`yes_share`,
+`polarization`) — with `CODEBOOK.md` as the normative source. Values are
+exact rational pairs (`Frac`, unreduced `num`/`den`); the reference
+implementation reports floats rounded to 4 decimals (rounding is a reporting
+concern, §2). The CODEBOOK §4 invariants 1–4 are proved as partition
+theorems (`countYes_partition` / `countNo_partition` /
+`countAbstain_partition` / `nActive_partition`); the Tier-1 integer-core
+bounds and abstention dilution are lifted to the full definitions
+(`polarization_num_le_den`, `yesShare_num_le`,
+`natAbs_seed_lt_nActive_of_abstain` from `abs_lt_n_when_abstain`,
+`polarization_num_pos_of_abstain`).
+
+`docs/lean/test-vectors/tier2.json` carries **10 Tier-2 golden vectors whose
+expected values are derived from `Sejmbench.MetricExt`** — never from
+`seed_rule.py`. Coverage: polarization extremes (unanimous 0, exact 50/50 1)
+and the CODEBOOK §2 dilution example (4/0/6 → 6/10), `margin_all` signs
+including the seed-vs-headline sign flip through `inni` (X10, the
+term3-s14-v10 precedent), `inni_totals` across all five kinds, the `n = 0`
+overall convention (0/1), the two-gate track exclusion (membership vs
+`TRACK_MIN_VOTES` reporting), and two scored track rows.
+
+`docs/lean/ExportTier2.lean` computes every expected block directly from the
+machine-checked definitions (inputs read from `tier2.json`, zero
+transcription); `scripts/tier2_export.py` is the canonicalizer (same
+contract as Tier 1: splice + per-vector sha256 + provenance pins
+`seed_rule_sha256` / `metric_ext_sha256` / `codebook_sha256` + `--check`
+byte-identity). `tests/test_tier2_conformance.py` is the differential test:
+an independent integer mirror must agree with the frozen pairs on every
+field, the real pipeline path (`seed_rule.compute_metric` floats, round 4)
+must agree with the frozen pairs rounded to 4 decimals, and the corpus
+non-vacuity guard pins the discriminating facts per vector. The exporters
+are `lake build` targets (type-checked alongside the spec) and still run via
+`lake env lean --run`.
+
+Placement decision: same as Tier 1 — the `lean-spec` CI job runs
+`ExportTier2.lean` and the canonicalizer's `--check`, so any divergence
+between the Lean definitions and the committed golden vectors fails the
+build loudly.
+
+Regeneration after a spec change:
+
+```sh
+cd docs/lean && lake build
+lake env lean --run ExportTier2.lean test-vectors/tier2.json > /tmp/lean_vectors_tier2.tsv
+python scripts/tier2_export.py --from-lean /tmp/lean_vectors_tier2.tsv --check
+# adopt (after reviewing the diff): python scripts/tier2_export.py --from-lean /tmp/lean_vectors_tier2.tsv --in-place
+```
