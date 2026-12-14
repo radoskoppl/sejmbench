@@ -132,7 +132,8 @@ def test_tier2_vectors_exist_and_cover():
                      "X07-no-tracks-zero-convention",
                      "X08-track-excluded-low-active",
                      "X09-two-tracks",
-                     "X10-sign-flip-inni"):
+                     "X10-sign-flip-inni",
+                     "X11-track-abstain-dilution"):
         assert required in ids, f"missing required edge-case vector {required}"
 
 
@@ -140,6 +141,11 @@ def test_tier2_vectors_exist_and_cover():
 def test_tier2_conformance(v):
     """The independent mirror must agree with the Lean-derived expected values
     on every Tier-2 field (exact rational pairs — no floats, no gcd reduction).
+
+    Division of labour (judge review of the #25 closure): EXACTNESS is carried
+    by this mirror test (integer pairs, no rounding); the FLOATS are carried
+    by `test_tier2_pipeline_float_agreement` (rounding to 4 decimals can hide
+    sub-5e-5 drift, which is why the exact test exists).
     """
     exp = v["expected"]
     got = mirror_extended(v["input"])
@@ -148,6 +154,32 @@ def test_tier2_conformance(v):
     assert got["inni_clubs"] == exp["inni_clubs"], v["vector_id"]
     assert got["overall_polarization"] == exp["overall_polarization"], v["vector_id"]
     assert got["tracks"] == exp["tracks"], v["vector_id"]
+
+
+def test_tier2_mirror_independence():
+    """Structural guard on the mirror's independence (judge P2-3): the mirror
+    must be a separate implementation of the spec (CODEBOOK §1/§2, MetricExt
+    definitions) — it may read the frozen CONSTANTS from seed_rule, but it
+    must never CALL `compute_metric` (that would make the differential test
+    against the frozen blocks a tautology). The genuine Lean-vs-Python
+    differential is `test_tier2_pipeline_float_agreement` (real
+    `compute_metric` vs the frozen pairs). AST-based so prose in docstrings
+    (which legitimately names compute_metric) does not trip the guard.
+    """
+    import ast
+    import inspect
+    tree = ast.parse(inspect.getsource(mirror_extended))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            f = node.func
+            name = f.attr if isinstance(f, ast.Attribute) else (
+                f.id if isinstance(f, ast.Name) else None)
+            assert name != "compute_metric", \
+                "mirror_extended must not CALL compute_metric (tautology guard)"
+        if (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
+                and node.value.id == "seed_rule"):
+            assert node.attr in ("MIN_TRACK_RECORDS", "TRACK_MIN_VOTES"), \
+                f"mirror references seed_rule.{node.attr} beyond the frozen constants"
 
 
 @pytest.mark.parametrize("v", load_vectors(), ids=vector_id)
@@ -211,6 +243,14 @@ def test_tier2_corpus_nonvacuous():
     assert x08_clubs == {"A"}
     # two scored track rows (X09)
     assert len(vectors["X09-two-tracks"]["tracks"]) == 2
+    # track-level abstain dilution (X11): a SCORED track with abstain in the
+    # denominator — yes_share 4/6, polarization 3/6; the ABSENT record keeps
+    # the record count (7) distinct from n_active (6), so a wrong denominator
+    # (record count or yes+no) fails this vector
+    x11 = vectors["X11-track-abstain-dilution"]["tracks"][0]
+    assert x11["abstain"] == 1
+    assert x11["yes_share"] == {"num": 4, "den": 6}
+    assert x11["polarization"] == {"num": 3, "den": 6}
     # inni all five kinds (X06)
     assert vectors["X06-inni-all-kinds"]["inni_totals"] == \
         {"YES": 1, "NO": 1, "ABSTAIN": 1, "ABSENT": 1, "NO_VOTE": 0}

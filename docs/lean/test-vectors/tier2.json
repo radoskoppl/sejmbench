@@ -846,6 +846,82 @@
       },
       "codebook_version": "0.3",
       "sha256": "82649857a1c6ce847f9cdcbd88f592d734468cccf6eeb703ca410ee3c396005a"
+    },
+    {
+      "vector_id": "X11-track-abstain-dilution",
+      "description": "club A {4 YES, 1 NO, 1 ABSTAIN, 1 ABSENT} (7 records, track; active 6, scored) — track-level dilution: yes_share 4/6, polarization 3/6; abstain in the denominator + absent in the record count discriminate n_active vs record-count vs yes+no denominators",
+      "source": "synthetic edge case (issue #25)",
+      "input": [
+        {
+          "mp": 1,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 2,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 3,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 4,
+          "club": "A",
+          "kind": "yes"
+        },
+        {
+          "mp": 5,
+          "club": "A",
+          "kind": "no"
+        },
+        {
+          "mp": 6,
+          "club": "A",
+          "kind": "abstain"
+        },
+        {
+          "mp": 7,
+          "club": "A",
+          "kind": "absent"
+        }
+      ],
+      "expected": {
+        "margin_all": 3,
+        "inni_totals": {
+          "YES": 0,
+          "NO": 0,
+          "ABSTAIN": 0,
+          "ABSENT": 0,
+          "NO_VOTE": 0
+        },
+        "inni_clubs": [],
+        "overall_polarization": {
+          "num": 3,
+          "den": 6
+        },
+        "tracks": [
+          {
+            "club": "A",
+            "n": 6,
+            "yes": 4,
+            "no": 1,
+            "abstain": 1,
+            "yes_share": {
+              "num": 4,
+              "den": 6
+            },
+            "polarization": {
+              "num": 3,
+              "den": 6
+            }
+          }
+        ]
+      },
+      "codebook_version": "0.3",
+      "sha256": "b70b6030b9d5497e3d59c11aa18932eaabf2ebfa35d083b763b7bef4813cf6c8"
     }
   ],
   "lean_commit": "f427cc7a6376ac43fe340277f7a351680f9b5da3",

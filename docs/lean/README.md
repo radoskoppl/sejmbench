@@ -223,11 +223,12 @@ bounds and abstention dilution are lifted to the full definitions
 `natAbs_seed_lt_nActive_of_abstain` from `abs_lt_n_when_abstain`,
 `polarization_num_pos_of_abstain`).
 
-`docs/lean/test-vectors/tier2.json` carries **10 Tier-2 golden vectors whose
+`docs/lean/test-vectors/tier2.json` carries **11 Tier-2 golden vectors whose
 expected values are derived from `Sejmbench.MetricExt`** — never from
 `seed_rule.py`. Coverage: polarization extremes (unanimous 0, exact 50/50 1)
-and the CODEBOOK §2 dilution example (4/0/6 → 6/10), `margin_all` signs
-including the seed-vs-headline sign flip through `inni` (X10, the
+and the CODEBOOK §2 dilution example (4/0/6 → 6/10), track-level abstain
+dilution (X11: scored track with abstain in the denominator), `margin_all`
+signs including the seed-vs-headline sign flip through `inni` (X10, the
 term3-s14-v10 precedent), `inni_totals` across all five kinds, the `n = 0`
 overall convention (0/1), the two-gate track exclusion (membership vs
 `TRACK_MIN_VOTES` reporting), and two scored track rows.
