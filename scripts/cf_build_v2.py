@@ -29,10 +29,19 @@ Design decisions (frozen before implementation, recorded in the #22 ledger):
    asserts `gt_perturbed.winner != gt_original.winner` per item — the
    assertion pins the seed_rule contract, it is not the proof.
 
-3. CELL TARGET — 120 items total / 6 cells = 20 per cell. Take
-   min(target, available_eligible) per cell; shortfalls are recorded per
-   cell with a reason (the #15 narrow band held only 18 eligible items in
-   the whole term-10 frame, so narrow shortfalls are expected).
+3. TARGETS — the DIRECTION budget is primary (issue #22: "perturbed GT
+   60 yes / 60 no, or as pool allows"): DIRECTION_TARGET = 60 per
+   direction. Each cell first gets a FLOOR of CELL_FLOOR = 20 (band
+   stratification); then each direction is topped up to its budget from
+   its cells with remaining eligible, band order narrow -> close -> wide
+   (narrow first: smallest margins carry the most signal; close before
+   wide). Shortfalls are recorded per cell (generated < floor) and per
+   direction (generated < target) with a reason. Real-data note: the
+   term-10 narrow band holds only 18 eligible divisions in total (4
+   yes2no + 14 no2yes), so the floor pass alone leaves the directions
+   unbalanced (44 vs 54 on the first real build — constant-answer ceiling
+   0.551, which the gate REJECTED); the top-up is what makes 60/60
+   reachable.
 
 4. SEED — SEED_V2 = 20261214, distinct from the #15 seed (20261027).
    Per-item flip seeds are SHA-256-derived from (SEED_V2, item_id) —
@@ -65,7 +74,8 @@ SEED_V2 = 20261214
 DIRECTIONS = ("yes2no", "no2yes")
 BANDS = ("narrow", "close", "wide")
 CELLS = tuple((d, b) for d in DIRECTIONS for b in BANDS)
-CELL_TARGET = 20  # 120 total / 6 cells (issue #22: 60/60 perturbed GT)
+CELL_FLOOR = 20        # band stratification floor per cell
+DIRECTION_TARGET = 60  # primary budget (issue #22: 60/60 perturbed GT)
 SHORTFALL_REASON = ("insufficient eligible population in the frozen term-10 "
                     "frame (non-tie, majority, winning-side track records >= k)")
 
@@ -147,19 +157,41 @@ def main():
     for c in CELLS:
         print(f"cell {c[0]}/{c[1]}: eligible={len(cells[c])}", file=sys.stderr)
 
-    # --- deterministic selection: shuffle once, take per-cell prefix -------
+    # --- deterministic selection: floor pass, then direction top-up --------
     rng = random.Random(SEED_V2)
     all_ids = sorted(divisions)
     rng.shuffle(all_ids)
     order = {iid: i for i, iid in enumerate(all_ids)}
 
     chosen = {}   # item_id -> cell info
+
+    def _take(item_id, k, direction, band, gt0, eligible):
+        chosen[item_id] = {"k": k, "direction": direction, "band": band,
+                           "gt0": gt0, "eligible": eligible}
+
+    # pass 1: cell floor (band stratification)
     for c in CELLS:
         pool = sorted(cells[c], key=lambda t: order[t[0]])
-        take = pool[:CELL_TARGET]
-        for item_id, k, direction, band, gt0, eligible in take:
-            chosen[item_id] = {"k": k, "direction": direction, "band": band,
-                               "gt0": gt0, "eligible": eligible}
+        for entry in pool[:CELL_FLOOR]:
+            _take(*entry)
+
+    # pass 2: direction budget top-up (narrow -> close -> wide within the
+    # direction; the narrow band is structurally tiny — 4 + 14 eligible on
+    # the real term-10 frame — so the floor pass alone leaves the directions
+    # unbalanced and the leakage gate rejects the pool)
+    for direction in DIRECTIONS:
+        taken = sum(1 for v in chosen.values() if v["direction"] == direction)
+        for band in BANDS:
+            if taken >= DIRECTION_TARGET:
+                break
+            pool = sorted(cells[(direction, band)], key=lambda t: order[t[0]])
+            for entry in pool:
+                if taken >= DIRECTION_TARGET:
+                    break
+                if entry[0] in chosen:
+                    continue
+                _take(*entry)
+                taken += 1
 
     # --- build the perturbed set -------------------------------------------
     manifest_entries = []
@@ -234,11 +266,20 @@ def main():
                         if e["cell"] == f"{c[0]}/{c[1]}")
         available = len(cells[c])
         cell_report[f"{c[0]}/{c[1]}"] = {
-            "requested": CELL_TARGET,
+            "floor_target": CELL_FLOOR,
             "generated": generated,
             "eligible_population": available,
-            "shortfall_reason": (SHORTFALL_REASON if generated < CELL_TARGET
+            "shortfall_reason": (SHORTFALL_REASON if generated < CELL_FLOOR
                                  else None),
+        }
+    direction_report = {}
+    for d in DIRECTIONS:
+        generated = sum(1 for e in manifest_entries if e["direction"] == d)
+        direction_report[d] = {
+            "target": DIRECTION_TARGET,
+            "generated": generated,
+            "shortfall_reason": (SHORTFALL_REASON
+                                 if generated < DIRECTION_TARGET else None),
         }
 
     overlap = None
@@ -260,7 +301,9 @@ def main():
         "jsonl": {"name": jsonl_name, "sha256": jsonl_sha,
                   "rows": len(out_rows)},
         "cells": cell_report,
-        "cell_target": CELL_TARGET,
+        "directions": direction_report,
+        "cell_floor": CELL_FLOOR,
+        "direction_target": DIRECTION_TARGET,
         "perturbed_gt_balance": dict(perturbed_winner),
         "flip_direction_balance": dict(direction_counts),
         "overlap_with_issue15": overlap,
@@ -301,10 +344,11 @@ data"). Each item's provenance: original division (source_url + records
 sha256), perturbation parameters, perturbed-records sha256, and GT
 recomputed with the frozen seed_rule.
 
-The pool is stratified by flip direction x seed-margin band (6 cells,
-target 20 per cell) so the perturbed-GT distribution is class-balanced;
-the leakage gate (scripts/cf_leakage_check.py, hard gate since #22) must
-pass on the shipped manifest before any model run.
+The pool is stratified by flip direction x seed-margin band (6 cells;
+floor 20 per cell, direction budget 60 per direction so the perturbed-GT
+distribution is class-balanced); the leakage gate
+(scripts/cf_leakage_check.py, hard gate since #22) must pass on the
+shipped manifest before any model run.
 """)
     print(f"WROTE {len(out_rows)} items to {args.out}", file=sys.stderr)
     print(f"jsonl sha256 {jsonl_sha}", file=sys.stderr)

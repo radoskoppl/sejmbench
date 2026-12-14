@@ -43,9 +43,10 @@ def _division(vn, yes, no):
     }
 
 
-def _make_fixture_repo(tmp_path, per_cell):
+def _make_fixture_repo(tmp_path, per_cell, narrow_count=None):
     """Minimal repo: seed_rule importable, ids list, synthetic dump with
-    `per_cell` eligible divisions in each of the 6 cells."""
+    `per_cell` eligible divisions in each of the 6 cells (or `narrow_count`
+    in the narrow cells when given)."""
     repo = tmp_path / "repo"
     (repo / "docs" / "population").mkdir(parents=True)
     with open(os.path.join(ROOT, "seed_rule.py"), encoding="utf-8") as fh:
@@ -54,7 +55,9 @@ def _make_fixture_repo(tmp_path, per_cell):
     rows = []
     vn = 0
     for (direction, band), (yes, no) in CELL_SPECS.items():
-        for _ in range(per_cell):
+        n = narrow_count if (band == "narrow" and narrow_count is not None) \
+            else per_cell
+        for _ in range(n):
             vn += 1
             rows.append(_division(vn, yes, no))
     dump = tmp_path / "dump"
@@ -119,14 +122,19 @@ def test_cf_build_v2_byte_identical_across_processes(full_repo_dump):
 
 def test_cf_build_v2_balance_and_cells(full_out):
     manifest = json.loads(open(os.path.join(full_out, "manifest-cf-v2.json")).read())
-    # 6 cells, 20 each, no shortfalls when the pool allows
+    # 6 cells, floor 20 each, no shortfalls when the pool allows
     assert manifest["cells"].keys() == {
         "yes2no/narrow", "yes2no/close", "yes2no/wide",
         "no2yes/narrow", "no2yes/close", "no2yes/wide"}
     for cell, rep in manifest["cells"].items():
-        assert rep["requested"] == 20
+        assert rep["floor_target"] == 20
         assert rep["generated"] == 20, cell
         assert rep["shortfall_reason"] is None, cell
+    # direction budget 60/60 met exactly (no top-up needed on this fixture)
+    for d, rep in manifest["directions"].items():
+        assert rep["target"] == 60
+        assert rep["generated"] == 60, d
+        assert rep["shortfall_reason"] is None, d
     # 60/60 on the PERTURBED GT (the balance #22 demands)
     assert manifest["perturbed_gt_balance"] == {"yes": 60, "no": 60}
     assert manifest["flip_direction_balance"] == {"yes2no": 60, "no2yes": 60}
@@ -154,6 +162,11 @@ def test_cf_build_v2_shortfalls_documented(tmp_path):
         assert rep["generated"] == 5, cell
         assert rep["eligible_population"] == 5, cell
         assert rep["shortfall_reason"], cell
+    # direction budget unmet (pool exhausted) — shortfall documented
+    for d, rep in manifest["directions"].items():
+        assert rep["target"] == 60
+        assert rep["generated"] == 15, d
+        assert rep["shortfall_reason"], d
     # balanced despite the shortfall: 15/15 on the perturbed GT
     assert manifest["perturbed_gt_balance"] == {"yes": 15, "no": 15}
 
@@ -171,6 +184,30 @@ def _hand_manifest(items, balance=None, jsonl_section=None):
 def _flip_item(iid, orig, pert):
     return {"item_id": iid, "perturbation": "flip",
             "gt_original": {"winner": orig}, "gt_perturbed": {"winner": pert}}
+
+
+def test_cf_build_v2_topup_balances_directions(tmp_path):
+    # narrow cells hold only 4 eligible each: the floor pass leaves the
+    # directions unbalanced (4+20+20 = 44 per direction); the top-up must
+    # bring each direction to its 60 budget from close/wide, restoring
+    # 60/60 — the exact failure mode the real term-10 frame exhibits.
+    repo, dump = _make_fixture_repo(tmp_path, per_cell=30, narrow_count=4)
+    out = str(tmp_path / "out_topup")
+    _run_build(repo, dump, out, {"PYTHONHASHSEED": "0"})
+    manifest = json.loads(open(os.path.join(out, "manifest-cf-v2.json")).read())
+    for d in ("yes2no", "no2yes"):
+        rep = manifest["directions"][d]
+        assert rep["target"] == 60
+        assert rep["generated"] == 60, d
+        assert rep["shortfall_reason"] is None, d
+    assert manifest["perturbed_gt_balance"] == {"yes": 60, "no": 60}
+    assert manifest["jsonl"]["rows"] == 120
+    # narrow cells keep their shortfall; close/wide absorb the top-up
+    for d in ("yes2no", "no2yes"):
+        assert manifest["cells"][f"{d}/narrow"]["generated"] == 4
+        assert manifest["cells"][f"{d}/narrow"]["shortfall_reason"]
+        assert manifest["cells"][f"{d}/close"]["generated"] >= 20
+        assert manifest["cells"][f"{d}/wide"]["generated"] >= 20
 
 
 def test_cf_leakage_gate_passes_on_balanced_pool(full_out):
