@@ -259,3 +259,41 @@ lake env lean --run ExportTier2.lean test-vectors/tier2.json > /tmp/lean_vectors
 python scripts/tier2_export.py --from-lean /tmp/lean_vectors_tier2.tsv --check
 # adopt (after reviewing the diff): python scripts/tier2_export.py --from-lean /tmp/lean_vectors_tier2.tsv --in-place
 ```
+
+## Counterfactual pool V2 (issue #22) — `Sejmbench.CounterfactualV2`
+
+`docs/lean/Sejmbench/CounterfactualV2.lean` is the pool-level contract for
+the class-balanced counterfactual flip pool (issue #22, mandatory
+formalization scope), built on the pair-level layers (`FlipPair`:
+flip-pair validity; `EvaluationMetrics`: metrics over `ModelResponsePair`s).
+
+| Theorem (in `Sejmbench/CounterfactualV2.lean`) | Claim |
+|---|---|
+| `bandOf_narrow` / `bandOf_close` / `bandOf_wide` | the three seed-margin bands, from the **frozen** constants `bandNarrowMax := 5` / `bandCloseMax := 50` — the canonical source the Python generator (`scripts/cf_build_v2.py`) must agree with (enforced by `tests/test_counterfactual_v2.py`, which parses this module and checks `band_of` at the boundaries 5/6/50/51) |
+| `pert_partition` | every pair's perturbed GT is exactly one of the two classes, so `pertYesNum + pertNoNum = N` — class balance is a single equation over the pool |
+| `gateLeakage_iff_N` | the leakage gate `20 · max(nY, nN) < 11 · (nY + nN)` is equivalent in `N` form (integer arithmetic — no rationals in the core module) |
+| `gateLeakage.constant_bound` | **the gate bounds constant predictors**: if the gate holds, every constant decisive answer `c` satisfies `20 · count(c) < 11 · N` — a constant predictor's perturbed accuracy is below the 0.55 ceiling |
+| `gateLeakage_rejects_15_shape` / `gateLeakage_accepts_balanced` | **non-vacuity**: the #15 pool shape (68/40, ceiling 0.630) FAILS the gate (`20·68 = 1360 ≥ 11·108 = 1188`); the balanced shape (60/60) passes |
+| `strict_plus_incidental_le_N` | strict responsiveness and incidental correctness are pointwise disjoint (`strict_incidental_disjoint`), so their counts sum to at most `N` |
+
+`ModelResponsePair.constCorrect c` is the constant predictor's correctness
+predicate (correct iff the pair's perturbed GT equals `c`);
+`countPairs_constCorrect_yes/no` tie its count to the class counts.
+
+**Deferred (recorded in the module docstring, not silent):** the
+constant-predictor theorems («all perturbed answers yes ⇒ balanced
+perturbed accuracy = 1/2», the formal counterpart of the #15 «balanced
+accuracy 0.500» finding) and «class balance ⇒ perturbed accuracy =
+balanced accuracy» (the #24-L3 «warunek acc=BA») need the
+filter-membership plumbing of `balancedPerturbedAccuracy` unfolded against
+class counts; they are deferred to the next iteration. The Python
+conformance layer (`tests/test_counterfactual_v2.py`) covers their
+semantics empirically in the meantime: the gate's rational equivalence
+(`max/sum < 11/20` via `Fraction`), the constant-predictor accuracies
+(`nY/N`, balanced accuracy `1/2`), and accuracy = balanced accuracy under
+class balance with an unbalanced witness (60/40: accuracy 3/5 ≠ balanced
+accuracy 1/2) showing the balance condition is necessary.
+
+The module is imported in `docs/lean/Sejmbench.lean`, so the `lean-spec`
+CI job builds it; `tests/test_counterfactual_v2.py` additionally guards
+that import and the absence of `sorry`.
