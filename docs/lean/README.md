@@ -275,20 +275,29 @@ flip-pair validity; `EvaluationMetrics`: metrics over `ModelResponsePair`s).
 | `gateLeakage.constant_bound` | **the gate bounds constant predictors**: if the gate holds, every constant decisive answer `c` satisfies `20 · count(c) < 11 · N` — a constant predictor's perturbed accuracy is below the 0.55 ceiling |
 | `gateLeakage_rejects_15_shape` / `gateLeakage_accepts_balanced` | **non-vacuity**: the #15 pool shape (68/40, ceiling 0.630) FAILS the gate (`20·68 = 1360 ≥ 11·108 = 1188`); the balanced shape (60/60) passes |
 | `strict_plus_incidental_le_N` | strict responsiveness and incidental correctness are pointwise disjoint (`strict_incidental_disjoint`), so their counts sum to at most `N` |
+| `constant_predictor_BA_half` **(issue #27)** | **constant-predictor balanced accuracy**: if every perturbed answer is `yes` and both perturbed classes are non-empty, `balancedPerturbedAccuracy` is defined and equals 1/2 (cross-multiplied `r.num * 2 = r.den`) — the formal counterpart of the #15 «balanced accuracy 0.500» finding |
+| `acc_eq_BA_under_balance` **(issue #27)** | **acc = BA under class balance** (#24-L3): `classBalanced rs ∧ rs.N ≠ 0` ⇒ both metrics are defined and equal as fractions (cross-multiplied `a.num * b.den = b.num * a.den`) |
+| `countPairs_partition` / `countPairs_partition_list` **(issue #27)** | class-count partition plumbing: `countPairs rs f = countPairs (rs.filter pertGTIsYes) f + countPairs (rs.filter pertGTIsNo) f` (induction, membership-free) |
+| `countPairs_all_true` / `countPairs_all_false` **(issue #27)** | per-class count helpers under constant answers: `countPairs = length` when the predicate holds on the whole class, `countPairs = 0` when it fails on it |
+| `baYesFilter_eq` / `baNoFilter_eq` / `baYesLen` / `baNoLen` **(issue #27)** | pointwise agreement between the inline `perturbedGT` match in `balancedPerturbedAccuracy` and `pertGTIsYes` / `pertGTIsNo` (filter_congr), and class-filter lengths = class counts |
+| `cross_mult_balanced` **(issue #27)** | standalone integer arithmetic: `(cY + cN) · (2·k·k) = (cY·k + cN·k) · (2·k)` — the cross-multiplication step under balance |
 
 `ModelResponsePair.constCorrect c` is the constant predictor's correctness
 predicate (correct iff the pair's perturbed GT equals `c`);
 `countPairs_constCorrect_yes/no` tie its count to the class counts.
 
-**Deferred (recorded in the module docstring, not silent):** the
-constant-predictor theorems («all perturbed answers yes ⇒ balanced
-perturbed accuracy = 1/2», the formal counterpart of the #15 «balanced
-accuracy 0.500» finding) and «class balance ⇒ perturbed accuracy =
-balanced accuracy» (the #24-L3 «warunek acc=BA») need the
-filter-membership plumbing of `balancedPerturbedAccuracy` unfolded against
-class counts; they are deferred to the next iteration. The Python
+**Deferred theorems resolved (issue #27):** the constant-predictor
+theorem (`constant_predictor_BA_half`) and «class balance ⇒ perturbed
+accuracy = balanced accuracy» (`acc_eq_BA_under_balance`, the #24-L3
+«warunek acc=BA») are now proved in the module (section «Constant-predictor
+and balance theorems (issue #27)»). Key mechanic: the if-reduction of
+`balancedPerturbedAccuracy` goes through `erw` (elastic rewrite, default
+transparency) — plain `rw` fails because the goal is not type-correct at
+implicit transparency (`countPairs` applied to List-typed filter arguments,
+`ResponseSet` semireducible). A `Membership ModelResponsePair ResponseSet`
+instance lets the theorems quantify `∀ r ∈ rs` directly. The Python
 conformance layer (`tests/test_counterfactual_v2.py`) covers their
-semantics empirically in the meantime: the gate's rational equivalence
+semantics empirically: the gate's rational equivalence
 (`max/sum < 11/20` via `Fraction`), the constant-predictor accuracies
 (`nY/N`, balanced accuracy `1/2`), and accuracy = balanced accuracy under
 class balance with an unbalanced witness (60/40: accuracy 3/5 ≠ balanced

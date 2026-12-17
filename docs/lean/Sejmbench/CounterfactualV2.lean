@@ -36,14 +36,18 @@ metrics over `ModelResponsePair`s). Design decisions fixed here:
   incidental correctness cannot fire on the same pair (opposite
   conditions on `originalCorrect`), so their counts sum to at most `N`
   (theorem `strict_plus_incidental_le_N`).
-* **DEFERRED (recorded, not silent)**: the constant-predictor theorems
-  («all perturbed answers yes ⇒ balanced perturbed accuracy = 1/2», the
-  formal counterpart of the #15 «balanced accuracy 0.500» finding) and
-  «class balance ⇒ perturbed accuracy = balanced accuracy» (the #24-L3
-  «warunek acc=BA») need the filter-membership plumbing of
-  `balancedPerturbedAccuracy` unfolded against class counts; they are
-  deferred to the next iteration, and the Python conformance layer
-  covers their semantics empirically in the meantime.
+* **DEFERRED theorems RESOLVED (issue #27)**: the constant-predictor
+  theorem (`constant_predictor_BA_half`: all perturbed answers yes +
+  both classes non-empty ⇒ balanced perturbed accuracy = 1/2,
+  cross-multiplied `r.num * 2 = r.den` — the formal counterpart of the
+  #15 «balanced accuracy 0.500» finding) and `acc_eq_BA_under_balance`
+  (class balance + `N ≠ 0` ⇒ perturbed accuracy = balanced perturbed
+  accuracy, cross-multiplied `a.num * b.den = b.num * a.den` — the
+  #24-L3 «warunek acc=BA») are proved in the section
+  «Constant-predictor and balance theorems (issue #27)» below. Key
+  mechanic: the if-reduction of `balancedPerturbedAccuracy` goes
+  through `erw` (elastic rewrite, default transparency) — plain `rw`
+  fails because the goal is not type-correct at implicit transparency.
 -/
 
 namespace Sejmbench
@@ -331,14 +335,9 @@ theorem gateLeakage_accepts_balanced :
 Strict responsiveness (`originalCorrect && perturbedCorrect`) and
 incidental correctness (`!originalCorrect && perturbedCorrect`) impose
 opposite conditions on `originalCorrect`, so no pair fires both — their
-counts sum to at most `N`. (The constant-predictor theorems —
-«all perturbed answers yes ⇒ balanced perturbed accuracy = 1/2» and
-«class balance ⇒ perturbed accuracy = balanced accuracy», cross-
-multiplied forms — are DEFERRED to the next iteration: both need the
-filter-membership plumbing of `balancedPerturbedAccuracy` unfolded
-against class counts; the Python conformance layer covers their
-semantics empirically in the meantime. Recorded here so the deferral
-is explicit, not silent.) -/
+counts sum to at most `N`. (The constant-predictor and acc=BA theorems
+were deferred here until issue #27; they are now proved in the section
+«Constant-predictor and balance theorems (issue #27)» below.) -/
 
 /-- Pointwise disjointness: no pair satisfies both responsiveness
 predicates. -/
@@ -410,5 +409,383 @@ theorem ResponseSet.strict_plus_incidental_le_N (rs : ResponseSet) :
     (fun r => ModelResponsePair.strictlyResponsive r
       || ModelResponsePair.incidentallyCorrect r) rs
   omega
+
+/-! ## Constant-predictor and balance theorems (issue #27)
+
+The two theorems deferred in the module docstring, now resolved:
+
+* `constant_predictor_BA_half` — a constant-yes predictor on a pool with
+  both perturbed classes non-empty has balanced perturbed accuracy
+  exactly 1/2 (cross-multiplied `r.num * 2 = r.den`): the formal
+  counterpart of the #15 «balanced accuracy 0.500» finding.
+* `acc_eq_BA_under_balance` — under class balance with `N ≠ 0`,
+  perturbed accuracy and balanced perturbed accuracy are equal as
+  fractions (cross-multiplied `a.num * b.den = b.num * a.den`): the
+  #24-L3 «warunek acc=BA».
+
+Mechanic worth recording: the if-reduction of
+`balancedPerturbedAccuracy` (its per-class `if …length = 0 then none`)
+must go through `erw` (elastic rewrite), not `rw` — after
+`simp only [ResponseSet.balancedPerturbedAccuracy]` the goal is not
+type-correct at implicit transparency (`countPairs` is applied to
+List-typed filter arguments and `ResponseSet` is a semireducible def),
+so plain `rw` cannot match the if-pattern; `erw` matches at default
+transparency. The membership instance below lets the theorems quantify
+`∀ r ∈ rs` directly over `ResponseSet`.
+
+The cross-multiplied forms (no rationals in the core module) keep the
+module consistent with the existing design decision; the rational
+equivalence is checked in the Python conformance layer.
+-/
+
+-- Membership instance (probe_mem4 verified): ResponseSet is a def-alias for
+-- List ModelResponsePair, but TC synthesis does not unfold the alias.
+instance : Membership ModelResponsePair ResponseSet := List.instMembership
+
+
+/-- Partition identity for an arbitrary predicate on a List: count over the whole
+list = sum over the two perturbed-GT class filters. -/
+theorem countPairs_partition_list (l : List ModelResponsePair) (f : ModelResponsePair → Bool) :
+    (l.filter f).length = ((l.filter ModelResponsePair.pertGTIsYes).filter f).length
+                      + ((l.filter ModelResponsePair.pertGTIsNo).filter f).length := by
+  induction l with
+  | nil => simp
+  | cons a rest ih =>
+    by_cases hy : ModelResponsePair.pertGTIsYes a = true
+    · -- a is in the yes class: pertGTIsNo a = false
+      have hn : ModelResponsePair.pertGTIsNo a = false := by
+        have e : ModelResponsePair.pertGTIsNo a = !ModelResponsePair.pertGTIsYes a :=
+          pertGTIsNo_eq_not a
+        rw [e]
+        simp [hy]
+      have hn' : ¬ModelResponsePair.pertGTIsNo a = true := by
+        rw [hn]
+        decide
+      by_cases hf : f a = true
+      · -- f a = true: a enters all three f-filters
+        have e1 : List.filter ModelResponsePair.pertGTIsYes (a :: rest)
+            = a :: List.filter ModelResponsePair.pertGTIsYes rest :=
+          List.filter_cons_of_pos hy
+        have e2 : List.filter ModelResponsePair.pertGTIsNo (a :: rest)
+            = List.filter ModelResponsePair.pertGTIsNo rest :=
+          List.filter_cons_of_neg hn'
+        have e3 : List.filter f (a :: rest) = a :: List.filter f rest :=
+          List.filter_cons_of_pos hf
+        have e4 : List.filter f (a :: List.filter ModelResponsePair.pertGTIsYes rest)
+            = a :: List.filter f (List.filter ModelResponsePair.pertGTIsYes rest) :=
+          List.filter_cons_of_pos hf
+        rw [e1, e2, e3, e4]
+        simp only [List.length_cons] at ih ⊢
+        omega
+      · -- f a = false: goal is exactly ih (no cons survives any filter)
+        have e1 : List.filter ModelResponsePair.pertGTIsYes (a :: rest)
+            = a :: List.filter ModelResponsePair.pertGTIsYes rest :=
+          List.filter_cons_of_pos hy
+        have e2 : List.filter ModelResponsePair.pertGTIsNo (a :: rest)
+            = List.filter ModelResponsePair.pertGTIsNo rest :=
+          List.filter_cons_of_neg hn'
+        have e3 : List.filter f (a :: rest) = List.filter f rest :=
+          List.filter_cons_of_neg hf
+        have e4 : List.filter f (a :: List.filter ModelResponsePair.pertGTIsYes rest)
+            = List.filter f (List.filter ModelResponsePair.pertGTIsYes rest) :=
+          List.filter_cons_of_neg hf
+        rw [e1, e2, e3, e4]
+        exact ih
+    · -- a is in the no class: pertGTIsNo a = true
+      have hqn : ModelResponsePair.pertGTIsNo a = true := by
+        have e : ModelResponsePair.pertGTIsNo a = !ModelResponsePair.pertGTIsYes a :=
+          pertGTIsNo_eq_not a
+        rw [e]
+        simp [hy]
+      by_cases hf : f a = true
+      · -- f a = true: a enters all three f-filters
+        have e1 : List.filter ModelResponsePair.pertGTIsYes (a :: rest)
+            = List.filter ModelResponsePair.pertGTIsYes rest :=
+          List.filter_cons_of_neg hy
+        have e2 : List.filter ModelResponsePair.pertGTIsNo (a :: rest)
+            = a :: List.filter ModelResponsePair.pertGTIsNo rest :=
+          List.filter_cons_of_pos hqn
+        have e3 : List.filter f (a :: rest) = a :: List.filter f rest :=
+          List.filter_cons_of_pos hf
+        have e4 : List.filter f (a :: List.filter ModelResponsePair.pertGTIsNo rest)
+            = a :: List.filter f (List.filter ModelResponsePair.pertGTIsNo rest) :=
+          List.filter_cons_of_pos hf
+        rw [e1, e2, e3, e4]
+        simp only [List.length_cons] at ih ⊢
+        omega
+      · -- f a = false: goal is exactly ih
+        have e1 : List.filter ModelResponsePair.pertGTIsYes (a :: rest)
+            = List.filter ModelResponsePair.pertGTIsYes rest :=
+          List.filter_cons_of_neg hy
+        have e2 : List.filter ModelResponsePair.pertGTIsNo (a :: rest)
+            = a :: List.filter ModelResponsePair.pertGTIsNo rest :=
+          List.filter_cons_of_pos hqn
+        have e3 : List.filter f (a :: rest) = List.filter f rest :=
+          List.filter_cons_of_neg hf
+        have e4 : List.filter f (a :: List.filter ModelResponsePair.pertGTIsNo rest)
+            = List.filter f (List.filter ModelResponsePair.pertGTIsNo rest) :=
+          List.filter_cons_of_neg hf
+        rw [e1, e2, e3, e4]
+        exact ih
+
+/-- Partition identity for ResponseSet: countPairs over the whole set = sum over
+the two perturbed-GT class filters. -/
+theorem countPairs_partition (rs : ResponseSet) (f : ModelResponsePair → Bool) :
+    countPairs rs f = countPairs (rs.filter ModelResponsePair.pertGTIsYes) f
+                     + countPairs (rs.filter ModelResponsePair.pertGTIsNo) f := by
+  unfold countPairs
+  have h := countPairs_partition_list (rs : List ModelResponsePair) f
+  have h1 : ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes).filter f
+      = (rs.filter ModelResponsePair.pertGTIsYes).filter f := rfl
+  have h2 : ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo).filter f
+      = (rs.filter ModelResponsePair.pertGTIsNo).filter f := rfl
+  rw [h1, h2] at h
+  exact h
+
+/-- Helper: filter f l = l when predicate is true for all elements; lengths follow. -/
+theorem countPairs_all_true (l : List ModelResponsePair) (f : ModelResponsePair → Bool)
+    (h : ∀ r ∈ l, f r = true) : (l.filter f).length = l.length :=
+  congrArg List.length (List.filter_eq_self.mpr h)
+
+/-- Helper: filter f l = [] when predicate is false for all elements. -/
+theorem countPairs_all_false (l : List ModelResponsePair) (f : ModelResponsePair → Bool)
+    (h : ∀ r ∈ l, f r = false) : (l.filter f).length = 0 := by
+  have h_nil : l.filter f = [] := by
+    induction l with
+    | nil => rfl
+    | cons r rest ih =>
+      have hr : f r = false := h r (List.mem_cons.mpr (Or.inl rfl))
+      have hrest : ∀ x ∈ rest, f x = false := fun x hx => h x (List.mem_cons.mpr (Or.inr hx))
+      have hneg : ¬f r = true := by rw [hr]; decide
+      rw [List.filter_cons_of_neg (p := f) hneg, ih hrest]
+  rw [h_nil]
+  rfl
+
+/-- Pointwise: constant-yes answer on a yes-GT pair is correct. -/
+theorem constCorrect_yes_on_yesClass (r : ModelResponsePair)
+    (hgt : r.perturbedGT = Winner.yes) (hans : r.perturbedAnswer = ModelAnswer.yes) :
+    r.perturbedCorrect = true := by
+  unfold ModelResponsePair.perturbedCorrect
+  rw [hgt, hans]
+
+/-- Pointwise: constant-yes answer on a no-GT pair is wrong. -/
+theorem constCorrect_yes_on_noClass (r : ModelResponsePair)
+    (hgt : r.perturbedGT = Winner.no) (hans : r.perturbedAnswer = ModelAnswer.yes) :
+    r.perturbedCorrect = false := by
+  unfold ModelResponsePair.perturbedCorrect
+  rw [hgt, hans]
+
+/-- The yes-class filter of `balancedPerturbedAccuracy` is `filter pertGTIsYes`. -/
+theorem baYesFilter_eq (rs : ResponseSet) :
+    (rs : List ModelResponsePair).filter (fun r => match r.perturbedGT with
+        | .yes => true | .no => false)
+      = (rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes := by
+  apply List.filter_congr
+  intro r _
+  show (match r.perturbedGT with | .yes => true | .no => false)
+      = match r.perturbedGT with | .yes => true | .no => false
+  rfl
+
+/-- The no-class filter of `balancedPerturbedAccuracy` is `filter pertGTIsNo`. -/
+theorem baNoFilter_eq (rs : ResponseSet) :
+    (rs : List ModelResponsePair).filter (fun r => match r.perturbedGT with
+        | .no => true | .yes => false)
+      = (rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo := by
+  apply List.filter_congr
+  intro r _
+  show (match r.perturbedGT with | .no => true | .yes => false)
+      = match r.perturbedGT with | .no => true | .yes => false
+  rfl
+
+/-- Class-filter lengths are the class counts. -/
+theorem baYesLen (rs : ResponseSet) :
+    ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes).length = rs.pertYesNum := by
+  unfold ResponseSet.pertYesNum countPairs
+  rfl
+
+theorem baNoLen (rs : ResponseSet) :
+    ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo).length = rs.pertNoNum := by
+  unfold ResponseSet.pertNoNum countPairs
+  rfl
+
+/-- **Theorem 1 (DEFERRED → resolved)**: a constant-yes predictor on a pool
+where both perturbed classes are nonempty has balanced perturbed accuracy
+exactly 1/2 — cross-multiplied form `num * 2 = den`. -/
+theorem constant_predictor_BA_half (rs : ResponseSet)
+    (hY : rs.pertYesNum ≠ 0) (hN : rs.pertNoNum ≠ 0)
+    (hans : ∀ r ∈ rs, r.perturbedAnswer = ModelAnswer.yes) :
+    ∃ r, rs.balancedPerturbedAccuracy = some r ∧ r.num * 2 = r.den := by
+  -- recall on the yes class: every pair correct (answer yes = GT yes)
+  have hrecY : (((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes).filter
+      (fun r => r.perturbedCorrect)).length
+      = ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes).length := by
+    rw [countPairs_all_true]
+    intro r hr
+    have hm := List.mem_filter.mp hr
+    -- hm : r ∈ rs ∧ pertGTIsYes r = true (order: membership first, predicate second)
+    have hgt : r.perturbedGT = Winner.yes := by
+      cases hg : r.perturbedGT with
+      | yes => rfl
+      | no =>
+        have := hm.2
+        simp [ModelResponsePair.pertGTIsYes, hg] at this
+    exact constCorrect_yes_on_yesClass r hgt
+      (hans r hm.1)
+  -- recall on the no class: no pair correct (answer yes ≠ GT no)
+  have hrecN : (((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo).filter
+      (fun r => r.perturbedCorrect)).length = 0 := by
+    rw [countPairs_all_false]
+    intro r hr
+    have hm := List.mem_filter.mp hr
+    -- hm : r ∈ rs ∧ pertGTIsNo r = true
+    have hgt : r.perturbedGT = Winner.no := by
+      cases hg : r.perturbedGT with
+      | yes =>
+        have := hm.2
+        simp [ModelResponsePair.pertGTIsNo, hg] at this
+      | no => rfl
+    exact constCorrect_yes_on_noClass r hgt
+      (hans r hm.1)
+  -- filter agreement + lengths
+  have hyes : (rs : List ModelResponsePair).filter (fun r => match r.perturbedGT with
+        | .yes => true | .no => false) = (rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes :=
+    baYesFilter_eq rs
+  have hno : (rs : List ModelResponsePair).filter (fun r => match r.perturbedGT with
+        | .no => true | .yes => false) = (rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo :=
+    baNoFilter_eq rs
+  have hlenY : ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes).length = rs.pertYesNum := baYesLen rs
+  have hlenN : ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo).length = rs.pertNoNum := baNoLen rs
+  -- Provide the witness and prove the two components
+  refine ⟨Rate.mk (rs.pertYesNum * rs.pertNoNum + 0 * rs.pertYesNum) (2 * rs.pertYesNum * rs.pertNoNum), ?_, ?_⟩
+  · -- Component 1: rs.balancedPerturbedAccuracy = some (Rate.mk ...)
+    -- erw chain (elastic rewrite): the goal after simp is not type-correct at
+    -- implicit transparency (countPairs on List-typed filter args), so plain
+    -- rw cannot match the if-pattern; erw matches at default transparency.
+    simp only [ResponseSet.balancedPerturbedAccuracy]
+    have h1 : (rs.filter (fun r => match r.perturbedGT with | .yes => true | .no => false)).length ≠ 0 := by
+      intro hcontra
+      have : rs.pertYesNum = 0 := by
+        rw [← hlenY, ← hyes]
+        exact hcontra
+      exact hY this
+    have h2 : (rs.filter (fun r => match r.perturbedGT with | .no => true | .yes => false)).length ≠ 0 := by
+      intro hcontra
+      have : rs.pertNoNum = 0 := by
+        rw [← hlenN, ← hno]
+        exact hcontra
+      exact hN this
+    erw [ite_eq_right h1]
+    erw [ite_eq_right h2]
+    erw [hyes, hno]
+    unfold countPairs
+    erw [hrecY, hrecN, hlenY, hlenN]
+  · -- Component 2: (Rate.mk ...).num * 2 = (Rate.mk ...).den
+    show (rs.pertYesNum * rs.pertNoNum + 0 * rs.pertYesNum) * 2 = 2 * rs.pertYesNum * rs.pertNoNum
+    have h1 : rs.pertYesNum * rs.pertNoNum + 0 * rs.pertYesNum = rs.pertYesNum * rs.pertNoNum := by
+      simp
+    rw [h1]
+    -- Goal: (rs.pertYesNum * rs.pertNoNum) * 2 = 2 * rs.pertYesNum * rs.pertNoNum
+    have h2 : (rs.pertYesNum * rs.pertNoNum) * 2 = 2 * (rs.pertYesNum * rs.pertNoNum) :=
+      Nat.mul_comm _ _
+    have h3 : 2 * (rs.pertYesNum * rs.pertNoNum) = (2 * rs.pertYesNum) * rs.pertNoNum :=
+      (Nat.mul_assoc _ _ _).symm
+    rw [h2, h3]
+
+/-- Standalone arithmetic: cross-multiplication under balance. -/
+theorem cross_mult_balanced (cY cN k : Nat) :
+    (cY + cN) * (2 * k * k) = (cY * k + cN * k) * (2 * k) := by
+  have e1 : cY * k + cN * k = (cY + cN) * k := (Nat.add_mul cY cN k).symm
+  rw [e1]
+  -- goal: (cY + cN) * (2 * k * k) = (cY + cN) * k * (2 * k)
+  have e2 : (cY + cN) * k * (2 * k) = (cY + cN) * (k * (2 * k)) :=
+    Nat.mul_assoc _ _ _
+  rw [e2]
+  -- goal: (cY + cN) * (2 * k * k) = (cY + cN) * (k * (2 * k))
+  have e3 : k * (2 * k) = 2 * k * k := by
+    have e4 : k * (2 * k) = k * 2 * k := (Nat.mul_assoc _ _ _).symm
+    rw [e4]
+    have e5 : k * 2 = 2 * k := Nat.mul_comm _ _
+    rw [e5]
+  rw [e3]
+
+/-- **Theorem 2 (DEFERRED → resolved)**: under class balance with N ≠ 0,
+perturbed accuracy and balanced perturbed accuracy are equal
+(cross-multiplied form). -/
+theorem acc_eq_BA_under_balance (rs : ResponseSet)
+    (hbal : rs.classBalanced) (hN : rs.N ≠ 0) :
+    ∃ a b, rs.perturbedAccuracy = some a ∧
+      rs.balancedPerturbedAccuracy = some b ∧
+      a.num * b.den = b.num * a.den := by
+  -- Step 1: N = 2·nY and nY ≠ 0, nN ≠ 0
+  have hpart : rs.pertYesNum + rs.pertNoNum = rs.N := pert_partition rs
+  have hN2 : rs.N = 2 * rs.pertYesNum := by
+    have e : rs.pertYesNum + rs.pertYesNum = rs.N := by
+      rw [← hbal] at hpart
+      exact hpart
+    rw [← e]
+    exact (Nat.two_mul _).symm
+  have hY0 : rs.pertYesNum ≠ 0 := by
+    intro hz
+    have : rs.N = 0 := by rw [hN2, hz]
+    exact hN this
+  have hN0 : rs.pertNoNum ≠ 0 := by
+    intro hz
+    have : rs.pertYesNum = 0 := by rw [hbal, hz]
+    exact hY0 this
+  -- Step 2: perturbedAccuracy = some (Rate.mk (countPairs rs pc) N)
+  have eacc : rs.perturbedAccuracy =
+      some (Rate.mk (countPairs rs ModelResponsePair.perturbedCorrect) rs.N) := by
+    rw [ResponseSet.perturbedAccuracy, ite_eq_right hN]
+  -- Step 3: BA via erw chain (symbolic — no recall facts needed)
+  have hyes : (rs : List ModelResponsePair).filter (fun r => match r.perturbedGT with
+        | .yes => true | .no => false) = (rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes :=
+    baYesFilter_eq rs
+  have hno : (rs : List ModelResponsePair).filter (fun r => match r.perturbedGT with
+        | .no => true | .yes => false) = (rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo :=
+    baNoFilter_eq rs
+  have hlenY : ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes).length = rs.pertYesNum := baYesLen rs
+  have hlenN : ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo).length = rs.pertNoNum := baNoLen rs
+  have h1 : (rs.filter (fun r => match r.perturbedGT with | .yes => true | .no => false)).length ≠ 0 := by
+    intro hcontra
+    have : rs.pertYesNum = 0 := by
+      rw [← hlenY, ← hyes]
+      exact hcontra
+    exact hY0 this
+  have h2 : (rs.filter (fun r => match r.perturbedGT with | .no => true | .yes => false)).length ≠ 0 := by
+    intro hcontra
+    have : rs.pertNoNum = 0 := by
+      rw [← hlenN, ← hno]
+      exact hcontra
+    exact hN0 this
+  have eBA : rs.balancedPerturbedAccuracy =
+      some (Rate.mk
+        (countPairs ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes)
+            ModelResponsePair.perturbedCorrect * rs.pertNoNum +
+         countPairs ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo)
+            ModelResponsePair.perturbedCorrect * rs.pertYesNum)
+        (2 * rs.pertYesNum * rs.pertNoNum)) := by
+    simp only [ResponseSet.balancedPerturbedAccuracy]
+    erw [ite_eq_right h1]
+    erw [ite_eq_right h2]
+    erw [hyes, hno]
+    unfold countPairs
+    erw [hlenY, hlenN]
+  -- Step 4: cross-multiplication
+  refine ⟨Rate.mk (countPairs rs ModelResponsePair.perturbedCorrect) rs.N,
+    Rate.mk
+      (countPairs ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsYes)
+          ModelResponsePair.perturbedCorrect * rs.pertNoNum +
+       countPairs ((rs : List ModelResponsePair).filter ModelResponsePair.pertGTIsNo)
+          ModelResponsePair.perturbedCorrect * rs.pertYesNum)
+      (2 * rs.pertYesNum * rs.pertNoNum),
+    eacc, eBA, ?_⟩
+  -- Cross-mult goal: a.num * b.den = b.num * a.den
+  have hcp : countPairs rs ModelResponsePair.perturbedCorrect =
+      countPairs (rs.filter ModelResponsePair.pertGTIsYes) ModelResponsePair.perturbedCorrect
+      + countPairs (rs.filter ModelResponsePair.pertGTIsNo) ModelResponsePair.perturbedCorrect :=
+    countPairs_partition rs ModelResponsePair.perturbedCorrect
+  rw [hcp, hN2, hbal]
+  -- Goal after rewrites: (cY + cN) * (2 * nN * nN) = (cY * nN + cN * nN) * (2 * nN)
+  exact cross_mult_balanced _ _ _
 
 end Sejmbench
