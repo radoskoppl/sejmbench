@@ -292,9 +292,11 @@ accuracy = balanced accuracy» (`acc_eq_BA_under_balance`, the #24-L3
 «warunek acc=BA») are now proved in the module (section «Constant-predictor
 and balance theorems (issue #27)»). Key mechanic: the if-reduction of
 `balancedPerturbedAccuracy` goes through `erw` (elastic rewrite, default
-transparency) — plain `rw` fails because the goal is not type-correct at
-implicit transparency (`countPairs` applied to List-typed filter arguments,
-`ResponseSet` semireducible). A `Membership ModelResponsePair ResponseSet`
+transparency) — plain `rw` fails because the rewrite motive does not
+unify at instances transparency (`ResponseSet` is semireducible;
+`countPairs` applied to List-typed filter arguments does not reduce to
+the `ResponseSet` form). A scoped
+`Membership ModelResponsePair ResponseSet`
 instance lets the theorems quantify `∀ r ∈ rs` directly. The Python
 conformance layer (`tests/test_counterfactual_v2.py`) covers their
 semantics empirically: the gate's rational equivalence

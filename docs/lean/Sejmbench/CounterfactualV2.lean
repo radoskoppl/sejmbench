@@ -47,7 +47,10 @@ metrics over `ModelResponsePair`s). Design decisions fixed here:
   «Constant-predictor and balance theorems (issue #27)» below. Key
   mechanic: the if-reduction of `balancedPerturbedAccuracy` goes
   through `erw` (elastic rewrite, default transparency) — plain `rw`
-  fails because the goal is not type-correct at implicit transparency.
+  fails because the rewrite motive does not unify at instances
+  transparency (`ResponseSet` is semireducible; `countPairs` applied to
+  a List-typed filter argument does not reduce to the `ResponseSet`
+  form; the goal itself is well-typed).
 -/
 
 namespace Sejmbench
@@ -426,12 +429,13 @@ The two theorems deferred in the module docstring, now resolved:
 Mechanic worth recording: the if-reduction of
 `balancedPerturbedAccuracy` (its per-class `if …length = 0 then none`)
 must go through `erw` (elastic rewrite), not `rw` — after
-`simp only [ResponseSet.balancedPerturbedAccuracy]` the goal is not
-type-correct at implicit transparency (`countPairs` is applied to
-List-typed filter arguments and `ResponseSet` is a semireducible def),
-so plain `rw` cannot match the if-pattern; `erw` matches at default
-transparency. The membership instance below lets the theorems quantify
-`∀ r ∈ rs` directly over `ResponseSet`.
+`simp only [ResponseSet.balancedPerturbedAccuracy]`, plain `rw` cannot
+unify the rewrite motive at instances transparency: `ResponseSet` is a
+semireducible def and `countPairs` applied to a List-typed filter
+argument does not reduce to the `ResponseSet` form (the goal itself is
+well-typed). `erw` matches at default transparency. The membership
+instance below lets the theorems quantify `∀ r ∈ rs` directly over
+`ResponseSet`.
 
 The cross-multiplied forms (no rationals in the core module) keep the
 module consistent with the existing design decision; the rational
@@ -440,7 +444,9 @@ equivalence is checked in the Python conformance layer.
 
 -- Membership instance (probe_mem4 verified): ResponseSet is a def-alias for
 -- List ModelResponsePair, but TC synthesis does not unfold the alias.
-instance : Membership ModelResponsePair ResponseSet := List.instMembership
+-- Scoped: must not leak globally (and must not clash with List.instMembership
+-- if ResponseSet ever becomes an abbrev).
+scoped instance : Membership ModelResponsePair ResponseSet := List.instMembership
 
 
 /-- Partition identity for an arbitrary predicate on a List: count over the whole
