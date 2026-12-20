@@ -2,8 +2,8 @@
 """Agreement metrics for the layer-1 hand-coded validation sample (#2).
 
 Inputs:
-  docs/layer1-coding/pass1.csv, pass2.csv  - maintainer hand-coding, two
-      passes with a time gap (see docs/layer1-coding/INSTRUCTIONS.md)
+  docs/layer1-coding/pass1.csv, pass2.csv  - agent coding (Mistral Vibe),
+      two passes with a time gap (see docs/layer1-coding/INSTRUCTIONS.md)
   docs/layer1-validation-sample.csv        - the row universe (200 tuning rows)
   layer1_dictionary.json + layer1_classify.py - deterministic code labels
 
@@ -15,11 +15,12 @@ error (never silently accepted). Rows are joined across passes by `row_id`
 Metrics are computed over the rows coded in BOTH passes. Until every row is
 coded in both passes the status is `pending_hand_coding` (the zero state is
 committed as docs/layer1-agreement-metrics.json and CI-diffed with --check).
-After hand-coding: `python scripts/layer1_agreement.py --write` then rerun the
+After coding: `python scripts/layer1_agreement.py --write` then rerun the
 agreement --strict.
 
-Maintainer coding is not independent validation - it is a self-audit of the
-dictionary rules against a second reading of the same official strings.
+Agent coding (Mistral Vibe) is not independent validation - it is an
+agent-vs-rules self-audit of the dictionary rules against a second reading
+of the same official strings.
 """
 
 import argparse

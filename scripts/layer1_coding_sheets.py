@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Blind hand-coding sheets for the layer-1 validation sample (#2).
 
-The maintainer hand-codes the 200 tuning formulas (docs/layer1-validation-sample.csv)
-twice with a time gap. This script generates the two sheets:
+An agent coder (Mistral Vibe, blind to the classifier) codes the 200 tuning
+formulas (docs/layer1-validation-sample.csv) twice with a time gap. This
+script generates the two sheets:
 
   docs/layer1-coding/pass1.csv
   docs/layer1-coding/pass2.csv
@@ -72,6 +73,23 @@ def paths(out_dir=OUT_DIR):
     return {p: os.path.join(out_dir, f"pass{p}.csv") for p in PASS_SEEDS}
 
 
+def sheet_structure_ok(committed, expected_blank):
+    """True when a committed sheet matches the regenerated blank sheet on the
+    fixed structure: header, row order and the `row_id` / `description`
+    columns. The hand-coded `bucket` and `notes` cells are free (their label
+    set is validated by layer1_agreement.py)."""
+    got = list(csv.reader(committed.splitlines()))
+    exp = list(csv.reader(expected_blank.splitlines()))
+    if not got or got[0] != exp[0]:
+        return False
+    if len(got) != len(exp):
+        return False
+    for g, e in zip(got[1:], exp[1:]):
+        if len(g) != len(HEADER) or g[:2] != e[:2]:
+            return False
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true",
@@ -89,7 +107,7 @@ def main():
                 drift.append(f"{os.path.relpath(path, ROOT)}: missing")
                 continue
             committed = open(path, encoding="utf-8", newline="").read()
-            if committed != texts[p]:
+            if committed != texts[p] and not sheet_structure_ok(committed, texts[p]):
                 drift.append(f"{os.path.relpath(path, ROOT)}: drift")
         if drift:
             print("DRIFT: " + "; ".join(drift))

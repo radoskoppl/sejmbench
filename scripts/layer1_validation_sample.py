@@ -12,7 +12,8 @@ duplicates). Split:
   * force-include: every bucket reaches --min-per-bucket formulas in the
     tuning set (rare buckets are not left to the random-fill lottery).
 
-The maintainer hand-codes the tuning set twice; agreement between the two
+An agent coder (Mistral Vibe, blind to the classifier) codes the tuning set
+twice; agreement between the two
 codings and between code and hand coding is reported (CODEBOOK section 10;
 maintainer coding is not independent validation).
 """

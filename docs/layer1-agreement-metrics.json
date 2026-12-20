@@ -12,10 +12,82 @@
     "unspecified",
     "wotum"
   ],
-  "code_vs_pass1": null,
+  "code_vs_pass1": {
+    "agreement_count": 191,
+    "agreement_rate": 0.955,
+    "cohen_kappa": 0.9409,
+    "disagreement_ids": [
+      "L1-01f7f2d3c4",
+      "L1-22bd7cd2ab",
+      "L1-5c0e6c43c3",
+      "L1-5c49a40e86",
+      "L1-656bcdd521",
+      "L1-695950dc29",
+      "L1-830ef98baa",
+      "L1-91c050d81c",
+      "L1-951d62e086"
+    ],
+    "disagreements": [
+      {
+        "code": "unspecified",
+        "description": "wniosek Prezydium Sejmu w sprawie zmian w składzie osobowym komisji sejmowej",
+        "hand": "committee_composition",
+        "row_id": "L1-01f7f2d3c4"
+      },
+      {
+        "code": "unspecified",
+        "description": "projekt uchwały w brzmieniu przedłożenia",
+        "hand": "resolution_whole",
+        "row_id": "L1-22bd7cd2ab"
+      },
+      {
+        "code": "unspecified",
+        "description": "całość projetku ustawy",
+        "hand": "bill_whole",
+        "row_id": "L1-5c0e6c43c3"
+      },
+      {
+        "code": "unspecified",
+        "description": "całść projektu ustawy",
+        "hand": "bill_whole",
+        "row_id": "L1-5c49a40e86"
+      },
+      {
+        "code": "rejection",
+        "description": "wniosek o nieodsyłanie projektu ustawy ponownie do Komisji w celu rozpatrzenia wniosku o odrzucenie projektu ustawy w całości",
+        "hand": "unspecified",
+        "row_id": "L1-656bcdd521"
+      },
+      {
+        "code": "unspecified",
+        "description": "wniosek PS w sprawie zmian w skadach osobowych komisji sejmowych",
+        "hand": "committee_composition",
+        "row_id": "L1-695950dc29"
+      },
+      {
+        "code": "unspecified",
+        "description": "wniosek w sprawie zmian w składzie osobowym Komisji do Spraw Służb Specjalnych",
+        "hand": "committee_composition",
+        "row_id": "L1-830ef98baa"
+      },
+      {
+        "code": "unspecified",
+        "description": "wniosek w sprawie zmian w składzie osobowym Komisji Śledczej",
+        "hand": "committee_composition",
+        "row_id": "L1-91c050d81c"
+      },
+      {
+        "code": "unspecified",
+        "description": "caość projektu ustawy",
+        "hand": "bill_whole",
+        "row_id": "L1-951d62e086"
+      }
+    ],
+    "n": 200
+  },
   "code_vs_pass2": null,
   "coded_both": 0,
-  "coded_pass1": 0,
+  "coded_pass1": 200,
   "coded_pass2": 0,
   "dictionary_version": "0.1.1-draft",
   "pass1_vs_pass2": null,

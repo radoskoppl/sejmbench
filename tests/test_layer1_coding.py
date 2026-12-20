@@ -38,7 +38,26 @@ def test_committed_sheets_match_regeneration():
     files = sheets.paths()
     for p, path in files.items():
         committed = open(path, encoding="utf-8", newline="").read()
-        assert committed == sheets.sheet_text(rows, p)
+        assert sheets.sheet_structure_ok(committed, sheets.sheet_text(rows, p))
+
+
+def test_sheet_structure_allows_coded_cells():
+    rows = sheets.read_sample()
+    blank = sheets.sheet_text(rows, 1)
+    coded = blank.replace(",,\r\n", ",bill_whole,\r\n", 1)
+    assert coded != blank
+    assert sheets.sheet_structure_ok(coded, blank)
+
+
+def test_sheet_structure_rejects_changed_description():
+    rows = sheets.read_sample()
+    blank = sheets.sheet_text(rows, 1)
+    import io
+    parsed = list(csv.reader(io.StringIO(blank, newline="")))
+    parsed[1][1] = parsed[1][1] + " (edited)"
+    buf = io.StringIO(newline="")
+    csv.writer(buf).writerows(parsed)
+    assert not sheets.sheet_structure_ok(buf.getvalue(), blank)
 
 
 def test_sheet_shape_is_blind_and_blank():

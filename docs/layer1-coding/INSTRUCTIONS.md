@@ -1,13 +1,18 @@
 # Layer 1 validation sample — hand-coding instrument (#2)
 
-Purpose: a second, human reading of the official `description` strings,
-independent of the classifier (`layer1_dictionary.json`), to measure whether
-the deterministic rules agree with how a Polish reader parses the formula.
+Purpose: a second reading of the official `description` strings by an agent
+coder (Mistral Vibe), independent of the classifier
+(`layer1_dictionary.json`), to measure whether the deterministic rules agree
+with how a Polish reader parses the formula.
 Agreement numbers go into `docs/layer1-agreement-report.md` and gate the
 CODEBOOK section 10 freeze.
 
-Status: **awaiting maintainer hand-coding** (maintainer coding is not
-independent validation — it is a self-audit of the rules).
+Status: **pass 1 coded 200/200; pass 2 pending**. Coding is performed by the
+agent (Mistral Vibe), not the maintainer: this is agent-vs-rules agreement —
+a self-audit of the deterministic rules by an AI coder, NOT independent
+human validation. Pass 1 closed 2026-12-20 (UTC); pass 2 becomes eligible
+from 2026-12-27 (>= 7 days). Both passes using the same model family is a
+correlation risk recorded in the report.
 
 ## Sheets
 
@@ -27,6 +32,13 @@ the deterministic classifier output without exposing the classifier's label.
 the bucket must be judged from the description text alone.
 
 ## Protocol
+
+Coding is done by a fresh agent session (Mistral Vibe, headless `vibe -p`):
+the coder receives only `row_id` + `description` from the sheet and the
+closed bucket set below (no classifier output, no dictionary, no
+`divisions`), and returns a `row_id,bucket` mapping that is written into the
+sheet. Pass 1 ran 2026-12-20 (200/200 rows, 4 batches of 50); pass 2 must be
+a fresh session that never sees pass 1.
 
 1. Fill `bucket` for every row of **pass1.csv** in one sitting (or as one
    coherent pass) using only the description text.
