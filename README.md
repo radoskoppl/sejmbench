@@ -3,8 +3,73 @@
 A reproducible, community-owned benchmark measuring how well LLMs understand
 Polish parliamentary decision-making — starting from roll-call data.
 
-**Status: discussion draft.** Everything below this line describes what is
-already in the repo. Nothing here is a promise.
+**Status: public pilot (release `v0.5.0-pilot`).** Everything below this line
+describes what is already in the repo. Nothing here is a promise.
+
+## Public pilot report
+
+Full report: [docs/public-report.md](docs/public-report.md). Every number is
+computed from a committed scorecard by the committed scorer; no number is ever
+hand-edited into a scorecard. Reproduction commands and artifact hashes: §9–§10
+of the report.
+
+**Scope.** SejmBench measures how well language models understand
+parliamentary decisions from official roll-call voting records. It uses
+official definitions only, it is apolitical, and it does not score rhetoric or
+ideology — it asks whether a model can read the record correctly: who voted
+how, and what the vote decided.
+
+**What the pilot measures.** 52 frozen divisions (51 scored): six model rows
+and two non-model baselines on the public set (metric version 0.3 — layer 0.1
+winner accuracy, layer 0.2 cohesion MAE, pre-registered margin buckets), plus
+one full-corpus layer-0.1 row (n = 66,104, basal-omni-1.0-ultra 0.9796
+[0.977; 0.982], margin-macro 0.830, temporal post-cutoff 0.9384). Headline:
+three rows beat the majority-class baseline by a ranked margin on public
+accuracy (qwen4-35b-a3b 0.8627, jev-1.14.0 0.8039, qwen3.8-flash 0.7843 vs
+0.7059); margin-macro reverses the top of the table (qwen4-35b first 0.854,
+qwen4-max last 0.631 — below majority-class 0.738 and random 0.678). The
+leaderboard table below carries the same eight public rows.
+
+**Sample and exclusions.** 52 fixtures; 51 scored. Excluded:
+`term6-s9-v13-election` (zero counters — 0 yes / 0 no / 0 abstain / 0 vote
+records; marked ineligible for layers 0.1/0.2 in the manifest). Across all
+six model rows and both baselines: 0 parse failures, 0 abstentions,
+0 refusals, 0 missing files. Margin buckets: wide 27 · close 13 · narrow 10 ·
+tie 1.
+
+**Known limitations (explicit, not buried).** Report §7 has the full list:
+contamination (roll-call records are public; every row declares training
+cutoff `unknown`; the temporal split exists only on the full corpus — post
+n = 1,917, 0.9384 vs pre 0.9808), small n (51 scored → CIs roughly ±10–12 pp;
+margin buckets n = 13 / 10 / 1, all below the pre-registered minimum cell
+count of 20 — reported, never ranked), ranking rule (a paired difference
+whose 95% CI contains zero is not a ranking; several headline differences are
+not ranked), floor not frontier (layers 0.1/0.2 are arithmetic on the
+supplied record — the 0.9796 corpus number says the model can count the
+record, not that it "understands the Sejm"), no composite score, one public
+tie weighed as a full bucket in margin-macro, typed-API abstention reported
+as n/a (a 0 MAE is never imputed), held-out v0.4 outcome lane (Basal re-run
+−0.98 pp on re-scored GT — not fit to replace v0.3 and not in this release),
+scope = terms 3–10 roll-call divisions only.
+
+**Measured vs proposed vs roadmap** (report §8):
+
+- **measured, in the report:** layer 0.1/0.2 public set (six model rows + two
+  baselines); layer 0.1 full corpus (one model row + baselines, with temporal
+  split and margin buckets); content-free layer-3 baseline bars.
+- **proposal / not validated — no numbers may be quoted:** layer 1 vote-type
+  dictionary (v0.1.1-draft, coding in progress: agent coding (Mistral Vibe)
+  pass 1 coded 200/200, code-vs-pass1 kappa 0.9409, pass 2 eligible
+  2026-12-27 — `docs/layer1-agreement-report.md`); layer 2 coalition time
+  series (spec stage); layer 3 predictive backtest as a model task (protocol
+  + baselines only, no model row); claim-verification lane `claimverify/0.1`
+  (synthetic-template fixtures only); counterfactual input-reliance spike
+  (perturbation pipeline + Lean spec only); v0.4 outcome lane (held out);
+  Senat mirror (suspended).
+- **roadmap:** freeze layer-1 dictionary after both coding passes and the
+  agreement report → leakage check; layer-2 spec; first layer-3 model row
+  against the frozen `carry_last` / `kNN` bars; new model releases evaluated
+  against the frozen prompt within the same metric version.
 
 ---
 
@@ -81,7 +146,7 @@ legislative simulation, and the benchmark gap this repo fills.
 
 ```
 $ python -m pytest tests/ -q
-194 passed, 1 skipped
+348 passed, 1 skipped
 $ python scripts/verify_fixtures.py
 OK fixtures/term10-s1-v2-landslide.json 538f9709c664
 OK fixtures/term10-s6-v14-tight.json  1fd2601aeef2
@@ -158,15 +223,17 @@ merged with these rows.
 
 ## Roadmap (in order, each gate unlocks the next)
 
-- **v0.3** — more divisions (target: 50 pinned, stratified across sittings and
-  margins), canonical club mapping for term 10.
-- **v0.5** — cohesion over time per club; first cross-model scoreboard.
-- **v1** — the prediction backtest: history ≤ T in, division T+1 predicted,
-  scored against the actual roll-call. This is the layer with real teeth:
-  it is uncheatable by retrieval and directly comparable to Radoskop's
-  backtesting of municipal resolutions.
-- **v1+** — port the same machinery to municipal councils (Radoskop's home
-  turf: 16k+ councils, curated roll-calls where available).
+- **v0.5 (this pilot)** — public set + full-corpus layer 0.1 row, baselines,
+  public pilot report: [docs/public-report.md](docs/public-report.md) §8.
+- **next** — freeze the layer-1 dictionary (after both coding passes and the
+  agreement report) → leakage check; layer-2 spec; first model row on the
+  prediction backtest against the frozen `carry_last` / `kNN` bars.
+- **later** — the prediction backtest as a model task: history ≤ T in,
+  division T+1 predicted, scored against the actual roll-call. This is the
+  layer with real teeth: it is uncheatable by retrieval and directly
+  comparable to Radoskop's backtesting of municipal resolutions; then port
+  the same machinery to municipal councils (Radoskop's home turf: 16k+
+  councils, curated roll-calls where available).
 
 ## License and governance
 
@@ -206,7 +273,7 @@ accepted by CI; schema in issue #4).
 | metric | `CODEBOOK.md` | v0.4 |
 | dataset | HF dataset card | v0.4.0 |
 | fixture set | `CODEBOOK.md` §11 | v0.3.1 |
-| pipeline / harness | `VERSION` | 0.9.0 |
+| pipeline / harness | `VERSION` | 0.9.2 |
 | scorecard schema | `docs/scorecard-schema.md` | 1.4 |
 | release | git tags | — |
 

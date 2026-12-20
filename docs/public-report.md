@@ -1,9 +1,9 @@
-# SejmBench — public pilot report (DRAFT)
+# SejmBench — public pilot report
 
-> **Status: draft for owner review (issue #6). Not for publication.**
-> Publication is gated on owner approval. Every number below is computed from
-> a committed scorecard by the committed scorer; no number is ever hand-edited
-> into a scorecard. Reproduction commands and artifact hashes: §9–§10.
+> **Status: published (owner-approved 2026-12-20, issue #6).** Every number
+> below is computed from a committed scorecard by the committed scorer; no
+> number is ever hand-edited into a scorecard. Reproduction commands and
+> artifact hashes: §9–§10.
 
 SejmBench measures how well language models understand parliamentary
 decisions from official roll-call voting records. It uses official definitions
@@ -32,7 +32,7 @@ vote decided.
 
 | axis | value |
 |---|---|
-| repository commit | the commit tagged `v0.5.0-pilot`; draft written against `1c0e7d4` |
+| repository commit | the commit tagged `v0.5.0-pilot` (the release tag is applied to the commit that carries this report); report text frozen at that commit, first written against `1c0e7d4` |
 | benchmark contract | CODEBOOK v0.4 (repo). Rows below carry `benchmark_version` 0.3 — the §14 outcome contract is additive and held out |
 | metric version | **0.3** for every row in §3–§4 (never mixed with v0.4) |
 | fixture set | v0.3.1 — 52 fixtures, 51 scored; set hash `1c9bd94a557c05a36ca5b7b5a67bf5ed45b018e0894ec47ef420840beb9afcdd` |
@@ -189,8 +189,8 @@ time. Re-runs may not return the same model.
 | status | item |
 |---|---|
 | **measured, in this report** | layer 0.1/0.2 public set (six model rows + two baselines); layer 0.1 full corpus (one model row + baselines, with temporal split and margin buckets); content-free layer-3 baseline bars |
-| **proposal / not validated — no numbers may be quoted** | layer 1 vote-type dictionary (v0.1.1-draft, maintainer hand-coding pending — `docs/layer1-agreement-report.md`); layer 2 coalition time series (spec stage); layer 3 predictive backtest as a model task (protocol + baselines only, no model row); claim-verification lane `claimverify/0.1` (synthetic-template fixtures only); counterfactual input-reliance spike (perturbation pipeline + Lean spec only); v0.4 outcome lane (Basal re-run only, held out); Senat mirror (suspended) |
-| **roadmap** | freeze layer-1 dictionary after hand-coding → leakage check; layer-2 spec; first layer-3 model row against the frozen `carry_last` / `kNN` bars; new model releases evaluated against the frozen prompt within the same metric version |
+| **proposal / not validated — no numbers may be quoted** | layer 1 vote-type dictionary (v0.1.1-draft, coding in progress: agent coding (Mistral Vibe) pass 1 coded 200/200, code-vs-pass1 kappa 0.9409, pass 2 eligible 2026-12-27 — `docs/layer1-agreement-report.md`); layer 2 coalition time series (spec stage); layer 3 predictive backtest as a model task (protocol + baselines only, no model row); claim-verification lane `claimverify/0.1` (synthetic-template fixtures only); counterfactual input-reliance spike (perturbation pipeline + Lean spec only); v0.4 outcome lane (Basal re-run only, held out); Senat mirror (suspended) |
+| **roadmap** | freeze layer-1 dictionary after both coding passes and the agreement report → leakage check; layer-2 spec; first layer-3 model row against the frozen `carry_last` / `kNN` bars; new model releases evaluated against the frozen prompt within the same metric version |
 
 ## 9. Reproduce
 
@@ -242,14 +242,14 @@ repo (every file sha256-verified against the card manifest).
 
 | criterion | status |
 |---|---|
-| repository commit, benchmark, metric, fixture-set, scorer versions identified | §2; release commit = tagged commit (tag `v0.5.0-pilot` to be created at publication) |
+| repository commit, benchmark, metric, fixture-set, scorer versions identified | §2; release commit = the commit tagged `v0.5.0-pilot` |
 | all published rows refer to validated scorecards with stable provenance | rescore-check green on all eight public cards; 9B verified in CI from its HF card + committed raw tar; sha256 in §10 |
 | at least one baseline per published layer | §5: layers 0.1/0.2 covered; layer 3 has frozen baselines; layers with no frozen task (layer 1, claimverify) disclosed as having no suitable baseline |
 | all compared rows share fixture set, task, schema, scorer | §3 rows: set hash, prompt hash, schema 1.4, harness 0.9.2 identical; §4 is a separate population, not compared |
 | no ranking across metric versions or task layers | §1, §7; v0.4 lane held out |
 | model identity, provider/version limits, parameters, inference date per row | §6 |
-| README presents sample counts, exclusions, known limitations, contamination | this draft (§3 sample, §7 limitations) is the proposed README front matter |
-| CI green on the exact release commit | to confirm on the tagged SHA at publication |
+| README presents sample counts, exclusions, known limitations, contamination | README «Public pilot report» front matter (scope, measured summary, §3 sample, §7 limitations, measured/proposed/roadmap); full report: `docs/public-report.md` |
+| CI green on the exact release commit | to confirm on the tagged SHA at publication (step 3) |
+| owner approves the public report before publication | **approved 2026-12-20** (owner, issue #6) |
 | README distinguishes measured results, unvalidated proposals, roadmap | §8 |
 | scope statement: understanding of decisions, official definitions, apolitical; no rhetoric/ideology scoring | §1 opening paragraph |
-| owner approves the public report before publication | **pending** |
