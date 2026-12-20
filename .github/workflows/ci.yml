@@ -25,6 +25,8 @@ jobs:
       - run: python scripts/club_identity_check.py
       - run: python scripts/layer1_formula_buckets.py --check
       - run: python scripts/layer1_coverage.py --check
+      - run: python scripts/layer1_coding_sheets.py --check
+      - run: python scripts/layer1_agreement.py --check
       - run: python scripts/leakage_check.py
       - run: python scripts/claim_build.py --check
       - run: python scripts/claim_leakage_check.py

@@ -1,0 +1,24 @@
+{
+  "allowed_buckets": [
+    "appointment",
+    "bill_whole",
+    "committee_composition",
+    "dismissal",
+    "election",
+    "first_reading_rejection",
+    "re_enactment",
+    "rejection",
+    "resolution_whole",
+    "unspecified",
+    "wotum"
+  ],
+  "code_vs_pass1": null,
+  "code_vs_pass2": null,
+  "coded_both": 0,
+  "coded_pass1": 0,
+  "coded_pass2": 0,
+  "dictionary_version": "0.1.1-draft",
+  "pass1_vs_pass2": null,
+  "rows_total": 200,
+  "status": "pending_hand_coding"
+}
