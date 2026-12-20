@@ -54,9 +54,18 @@ $ python scripts/sejmbench.py score --submission results/<model>-<date>/ \
 $ python scripts/sejmbench.py score --submission results/<model>-<date>/ \
       --set term10 --out results/<model>-<date>.scorecard.json
 $ python scripts/sejmbench.py compare A.scorecard.json B.scorecard.json
-$ python scripts/sejmbench.py rescore-check 'results/*.scorecard.json'
+$ python scripts/sejmbench.py rescore-check 'results/*.scorecard.json' \
+      'results/*/SCORECARD-*.json'
 $ python scripts/sejmbench.py leaderboard [--check]
 ```
+
+Public model cards committed under a probe directory
+(`results/<probe>/SCORECARD-<tag>-public.json`) are accepted by the same
+rescore gate and enter the same leaderboard table as the top-level
+`results/*.scorecard.json` cards. When the card's `submission.files` paths
+live outside the repo, the card-adjacent raw tar
+`results/<probe>/SCORECARD-<tag>-public.raw.tar.gz` is the rescore source
+(per-file sha256 verified against the card manifest).
 
 ## Model identity and operational controls (v1.2, issue #12)
 

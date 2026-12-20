@@ -609,6 +609,34 @@ def test_parse_answer_v04_outcome_only_is_scored():
     assert scoring.parse_answer({"abstain": True})[0] == "abstain"
 
 
+def test_card_adjacent_tar_for_probe_dir_json_card(tmp_path):
+    """Probe-dir cards (SCORECARD-<tag>-public.json) resolve their raw tar as
+    <stem>.raw.tar.gz next to the card — the card-adjacent lookup is not tied
+    to the *.scorecard.json suffix."""
+    import hashlib
+    import io
+    import tarfile
+
+    payload = b'{"winner": "yes"}'
+    card = {"submission": {"kind": "model", "files": [
+        {"fixture": "a.json", "path": "../ops/out/x/a.json",
+         "sha256": hashlib.sha256(payload).hexdigest()},
+    ]}}
+    probe = tmp_path / "results" / "probe"
+    probe.mkdir(parents=True)
+    tar_path = probe / "SCORECARD-x-public.raw.tar.gz"
+    with tarfile.open(tar_path, "w:gz") as tf:
+        ti = tarfile.TarInfo("x/a.json")
+        ti.size = len(payload)
+        tf.addfile(ti, io.BytesIO(payload))
+    paths, _root, overrides = scoring._submission_paths_from_tar(
+        card, str(tmp_path), card_path="results/probe/SCORECARD-x-public.json")
+    assert len(paths) == 1
+    with open(paths[0], "rb") as fh:
+        assert fh.read() == payload
+    assert overrides == {"a.json": "../ops/out/x/a.json"}
+
+
 def test_score_item_v04_outcome_only_scores_against_headline():
     division = {"__gt__": {
         "seed_rule": {"winner": "yes", "tie": False},

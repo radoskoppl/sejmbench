@@ -483,7 +483,11 @@ def _render_table(rows) -> str:
 
 def cmd_leaderboard(args) -> int:
     manifest = scoring.load_manifest(_ROOT)
-    paths = sorted(glob.glob(os.path.join(_ROOT, "results", "*.scorecard.json")))
+    # accepted scorecards live at results/*.scorecard.json; the public model
+    # rows committed under results/<probe-dir>/ keep the SCORECARD-<tag>-public.json
+    # naming and are accepted into the same table
+    paths = sorted(glob.glob(os.path.join(_ROOT, "results", "*.scorecard.json")) +
+                   glob.glob(os.path.join(_ROOT, "results", "*", "SCORECARD-*.json")))
     cards, rows = [], []
     for p in paths:
         card = _load_scorecard(p)

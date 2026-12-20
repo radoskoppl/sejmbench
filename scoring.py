@@ -1037,7 +1037,9 @@ def _submission_paths_from_tar(card: dict, repo_root: str, card_path: str | None
     rescore never runs on substitute data. Missing tar or any mismatch is a
     hard error. When the submission dir lives outside the repo (the m3
     checkpoint card references an ATX scratch dir), the card-adjacent tar
-    results/<card-basename>.raw.tar.gz is tried as well.
+    results/<directory-of-card>/<card-stem>.raw.tar.gz is tried as well,
+    where the stem is the card basename minus `.scorecard.json` or `.json`
+    (the probe-dir `SCORECARD-<tag>-public.json` cards use the latter).
     """
     import tarfile
     import tempfile
@@ -1051,9 +1053,13 @@ def _submission_paths_from_tar(card: dict, repo_root: str, card_path: str | None
     candidates = [os.path.join(repo_root, dirs[0] + ".raw.tar.gz")]
     if card_path:
         base = os.path.basename(card_path)
-        if base.endswith(".scorecard.json"):
-            candidates.append(os.path.join(repo_root, os.path.dirname(card_path) or "results",
-                                           base[: -len(".scorecard.json")] + ".raw.tar.gz"))
+        # card-adjacent tar: <card-stem>.raw.tar.gz for both naming families
+        # (*.scorecard.json and the probe-dir SCORECARD-<tag>-public.json cards)
+        for suffix in (".scorecard.json", ".json"):
+            if base.endswith(suffix):
+                candidates.append(os.path.join(repo_root, os.path.dirname(card_path) or "results",
+                                               base[: -len(suffix)] + ".raw.tar.gz"))
+                break
     tar_path = next((c for c in candidates if os.path.exists(c)), None)
     if tar_path is None:
         raise SystemExit("cannot rescore: per-item files missing and none of %s found"

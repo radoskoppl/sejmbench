@@ -31,7 +31,7 @@ jobs:
       - run: python scripts/claim_build.py --check
       - run: python scripts/claim_leakage_check.py
       - run: python scripts/fetch_scorecards.py
-      - run: python scripts/sejmbench.py rescore-check "results/*.scorecard.json"
+      - run: python scripts/sejmbench.py rescore-check "results/*.scorecard.json" "results/*/SCORECARD-*.json"
       - run: python scripts/sejmbench.py leaderboard --check
 
   lean-spec:

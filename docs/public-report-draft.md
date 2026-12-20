@@ -208,9 +208,14 @@ Paired comparisons (bootstrap, seed 20261027, shared fixtures only):
 `results/cross-model-public-2026-12-08/`. The qwen4-max vs majority-class
 comparison is committed as `COMPARE-qwen4max-vs-majority.json`.
 
-The public leaderboard (`results/leaderboard.jsonl` + README table) currently
-contains the two baselines only. Merging the model rows into it is part of
-the publication step, pending owner approval.
+The public leaderboard (`results/leaderboard.jsonl` + README table) carries
+all eight public rows: six model rows plus the two baselines. The model
+scorecards live under `results/qwencloud-probe-2026-12-08/`
+(`SCORECARD-<tag>-public.json`); their per-item raw responses are committed
+as card-adjacent `SCORECARD-<tag>-public.raw.tar.gz` archives (all six), and
+for the three probe runs also as submission directories. `rescore-check`
+reads the tars when the card's original submission paths lie outside the
+repo (every file sha256-verified against the card manifest).
 
 ## 10. Artifact hashes (sha256)
 
@@ -226,6 +231,12 @@ the publication step, pending owner approval.
 | `results/baseline-random-public.scorecard.json` | `2a5b7a20db24eef30ff1a1b09949e7ed8924a30d768cf6b6de9b936fd261026e` |
 | `results/basal-9b-full.scorecard.json` (HF-hosted, fetched by CI) | `e02eb34c832fa1f178755127dc43c15a8e4fa5b3546ddfbed6f0317cd97b65cc` |
 | `results/basal-9b-full.raw.tar.gz` | `bdcc7d2e6c3e26a1ad07c9a2eb34c3ed47ce3475a13d112d2cc8f84ad4244620` |
+| `results/qwencloud-probe-2026-12-08/SCORECARD-bielik-minitron-public.raw.tar.gz` | `19b4e984efa4d3cb7075ad8b987522f32a27c79d6caef7c2dd18430d4bdc3512` |
+| `results/qwencloud-probe-2026-12-08/SCORECARD-jev-public.raw.tar.gz` | `43d82636edc73d040614a41ea3c029579da12b53fd01a4fe583868ad9e8229a5` |
+| `results/qwencloud-probe-2026-12-08/SCORECARD-qwen4-35b-public.raw.tar.gz` | `dfa5d4c0a0ef84e767f873c237942d1d0b1c9574a88e0eba4f2e1565c67cd741` |
+| `results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen36-35b-a3b-public.raw.tar.gz` | `6fd378a1bf8bb4d52a655d0d8b07f4c1b16c8facfbb6a5ef85acac5efc29ffcb` |
+| `results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen38-flash-public.raw.tar.gz` | `2a9d6c6f4c9c9aa16d700f1bd23fe740996c41b5e8f66abeb27753c75bcc4a74` |
+| `results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen4-max-public.raw.tar.gz` | `fb96ad6825e422af9bd719184fe511dcf27e929fc88b4411fefab4277b680a3c` |
 
 ## 11. Release-gate checklist (issue #6)
 

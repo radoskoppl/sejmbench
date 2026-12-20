@@ -121,6 +121,12 @@ merged with these rows.
 |---|---|---|---|---|---|---|---|---|
 | baseline:majority-class\* | public | 51 | 0.7059 [0.5714, 0.8367] | 0.5385 [0.3077, 0.7692] | 0.7383 | 0.4019 [0.3296, 0.4740] | 0.1112 [0.0812, 0.1438] | [results/baseline-majority-class-public.scorecard.json](results/baseline-majority-class-public.scorecard.json) |
 | baseline:random\* | public | 51 | 0.5686 [0.4314, 0.7021] | 0.6923 [0.4615, 0.9231] | 0.6777 | 0.4435 [0.4125, 0.4737] | 0.4294 [0.3962, 0.4626] | [results/baseline-random-public.scorecard.json](results/baseline-random-public.scorecard.json) |
+| bielik-minitron-7b-v3.0-instruct GGUF Q4_K_M (llama.cpp CPU, spark-27b7) | public | 51 | 0.7451 [0.6200, 0.8627] | 0.5385 [0.3077, 0.7692] | 0.7568 | 0.4014 [0.3616, 0.4439] | 0.4751 [0.4307, 0.5186] | [results/qwencloud-probe-2026-12-08/SCORECARD-bielik-minitron-public.json](results/qwencloud-probe-2026-12-08/SCORECARD-bielik-minitron-public.json) |
+| jev-latest (typesafe systemone, API) | public | 51 | 0.8039 [0.6863, 0.9167] | 0.5385 [0.3077, 0.7692] | 0.7846 | n/a | n/a | [results/qwencloud-probe-2026-12-08/SCORECARD-jev-public.json](results/qwencloud-probe-2026-12-08/SCORECARD-jev-public.json) |
+| qwen4-35b-a3b (QwenCloud, API) | public | 51 | 0.8627 [0.7636, 0.9444] | 0.6154 [0.3846, 0.8462] | 0.8538 | 0.0227 [0.0143, 0.0334] | 0.1143 [0.0774, 0.1589] | [results/qwencloud-probe-2026-12-08/SCORECARD-qwen4-35b-public.json](results/qwencloud-probe-2026-12-08/SCORECARD-qwen4-35b-public.json) |
+| qwen3.6-35b-a3b (QwenCloud, API) | public | 51 | 0.7647 [0.6415, 0.8800] | 0.5385 [0.3077, 0.7692] | 0.7661 | 0.0864 [0.0578, 0.1224] | 0.2294 [0.1704, 0.2954] | [results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen36-35b-a3b-public.json](results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen36-35b-a3b-public.json) |
+| qwen3.8-flash (QwenCloud, API) | public | 51 | 0.7843 [0.6667, 0.9000] | 0.5385 [0.3077, 0.7692] | 0.7754 | 0.1307 [0.0909, 0.1742] | 0.4495 [0.3537, 0.5475] | [results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen38-flash-public.json](results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen38-flash-public.json) |
+| qwen4-max (QwenCloud, API) | public | 51 | 0.8824 [0.7885, 0.9608] | 0.9231 [0.7692, 1.0000] | 0.6308 | 0.0606 [0.0420, 0.0818] | 0.0851 [0.0606, 0.1119] | [results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen4-max-public.json](results/qwencloud-probe-2026-12-08/SCORECARD-qwenprobe-qwen4-max-public.json) |
 <!-- LEADERBOARD:END -->
 
 ## Principles
