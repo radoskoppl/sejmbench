@@ -249,7 +249,7 @@ repo (every file sha256-verified against the card manifest).
 | no ranking across metric versions or task layers | §1, §7; v0.4 lane held out |
 | model identity, provider/version limits, parameters, inference date per row | §6 |
 | README presents sample counts, exclusions, known limitations, contamination | README «Public pilot report» front matter (scope, measured summary, §3 sample, §7 limitations, measured/proposed/roadmap); full report: `docs/public-report.md` |
-| CI green on the exact release commit | to confirm on the tagged SHA at publication (step 3) |
+| CI green on the exact release commit | both jobs (test, lean-spec) completed + success on the tagged `v0.5.0-pilot` commit (check-runs API on the tagged SHA; run links in issue #6) |
 | owner approves the public report before publication | **approved 2026-12-20** (owner, issue #6) |
 | README distinguishes measured results, unvalidated proposals, roadmap | §8 |
 | scope statement: understanding of decisions, official definitions, apolitical; no rhetoric/ideology scoring | §1 opening paragraph |

@@ -275,7 +275,7 @@ accepted by CI; schema in issue #4).
 | fixture set | `CODEBOOK.md` §11 | v0.3.1 |
 | pipeline / harness | `VERSION` | 0.9.2 |
 | scorecard schema | `docs/scorecard-schema.md` | 1.4 |
-| release | git tags | — |
+| release | git tags | [v0.5.0-pilot](https://github.com/radoskoppl/sejmbench/releases/tag/v0.5.0-pilot) |
 
 ## Contamination policy
 
