@@ -85,10 +85,17 @@ def main():
                     help="output dir for submissions (default <cf-dump>/run)")
     ap.add_argument("--model-id", default="counterfactual run (local basal)")
     ap.add_argument("--limit", type=int, default=0, help="stop after N items (smoke)")
+    ap.add_argument("--jsonl", default=None,
+                    help="path to the divisions JSONL (default <cf-dump>/divisions_cf.jsonl; "
+                         "point at divisions_cf_v2.jsonl for the issue #22 class-balanced V2 pool)")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="load the population, report count + well-formedness, then exit "
+                         "without contacting the server (preflight: verify the pool loads "
+                         "before committing GPU window time)")
     args = ap.parse_args()
 
     out = args.out or os.path.join(args.cf_dump, "run")
-    jsonl_path = os.path.join(args.cf_dump, "divisions_cf.jsonl")
+    jsonl_path = args.jsonl or os.path.join(args.cf_dump, "divisions_cf.jsonl")
     if not os.path.exists(jsonl_path):
         raise SystemExit(f"missing {jsonl_path} — run scripts/cf_build.py first")
 
@@ -97,6 +104,19 @@ def main():
         for line in fh:
             rows.append(json.loads(line))
     print(f"population: {len(rows)} items", file=sys.stderr)
+
+    if args.dry_run:
+        # Preflight: confirm the pool loads and every row carries the fields the
+        # run loop needs (term/sitting/votingNumber for the item_id + payload,
+        # votes for the record lines). No server contact, no output written.
+        required = ("term", "sitting", "votingNumber", "votes")
+        bad = [i for i, d in enumerate(rows) if not all(k in d for k in required)]
+        print(f"dry-run: population {len(rows)} items; well-formed {len(rows) - len(bad)}; "
+              f"malformed {len(bad)}", file=sys.stderr)
+        if bad:
+            print(f"dry-run: malformed row indices (missing one of {required}): {bad[:10]}",
+                  file=sys.stderr)
+        return
 
     os.makedirs(out, exist_ok=True)
     t_start = time.time()
